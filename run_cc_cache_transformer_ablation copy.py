@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-Custom Fault-Tolerant Ablation Benchmarking Script
-Datasets: email-Eu-core-temporal-Dept1 through Dept4, calls, CollegeMsg
-Hops: Fixed at 2 for all variations
+Custom Fault-Tolerant Cache Ablation Benchmarking Script
+Runs flat and layered cache configurations based on optimal JSON parameters.
 Target Executable: train_self_supervised.py
 """
 
@@ -16,28 +15,45 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-# Base configurations for all datasets
+# Base configurations for the datasets
 EXPERIMENT_CONFIGS = [
-    "-d email-Eu-core-temporal-Dept1 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    "-d email-Eu-core-temporal-Dept2 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    "-d email-Eu-core-temporal-Dept3 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    "-d email-Eu-core-temporal-Dept4 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    # "-d calls --use_memory --embedding_module identity --n_runs 10 --n_epoch 50",
-    # "-d CollegeMsg --use_memory --embedding_module graph_attention --n_runs 10 --n_epoch 50",
+    # "-d email-Eu-core-temporal-Dept1 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    # "-d email-Eu-core-temporal-Dept2 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    # "-d email-Eu-core-temporal-Dept3 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    # "-d email-Eu-core-temporal-Dept4 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    "-d calls --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    "-d CollegeMsg --use_memory --embedding_module graph_attention --n_runs 5 --n_epoch 50",
 ]
 
-VARIATIONS = [
-    {
-            "suffix": "trans-nocache-meanpool-bce-lastaggr-spatiotemporal",
-            "flags": "--link_pred_module transformer --pooling mean --loss bce --aggregator last --use_temporal_decay --lambda_decay 0.55"
+# Base arguments for the target transformer architecture
+BASE_FLAGS = "--link_pred_module transformer --pooling mean --loss bce --aggregator last"
+SUFFIX_BASE = "trans-meanpool-bce-lastaggr"
+
+# Cache parameters mapped from global_flat_summary_flat.json and global_layered_summary_layered.json
+DATASET_CACHE_CONFIGS = {
+    "email-Eu-core-temporal-Dept1": {
+        "flat": "--use_cache --flat_cache_max 105 --ttl 74919.0",
+        "layered": "--use_layered_cache --layered_cache_h1 25 --layered_cache_h2 96 --ttl 74919.0"
     },
-]
+    "email-Eu-core-temporal-Dept2": {
+        "flat": "--use_cache --flat_cache_max 105 --ttl 71945.5",
+        "layered": "--use_layered_cache --layered_cache_h1 45 --layered_cache_h2 90 --ttl 71945.5"
+    },
+    "email-Eu-core-temporal-Dept3": {
+        "flat": "--use_cache --flat_cache_max 105 --ttl 166451.5",
+        "layered": "--use_layered_cache --layered_cache_h1 45 --layered_cache_h2 90 --ttl 166451.5"
+    },
+    "email-Eu-core-temporal-Dept4": {
+        "flat": "--use_cache --flat_cache_max 105 --ttl 38687.5",
+        "layered": "--use_layered_cache --layered_cache_h1 35 --layered_cache_h2 99 --ttl 38687.5"
+    }
+}
 
 POST_PROCESSING_COMMANDS = [
-    "python -m evaluation.statistical_evaluation --csv detailed_ablation_summary.csv",
+    "python -m evaluation.statistical_evaluation --csv cache_ablation_summary.csv",
 ]
 
-def send_ntfy_notification(topic: str, message: str, title: str = "TGNTrainingStatus", tags: str = None):
+def send_ntfy_notification(topic: str, message: str, title: str = "tgntgntgntraining", tags: str = None):
     if not topic:
         return
     try:
@@ -105,13 +121,27 @@ def create_result_zip(zip_filename: Path, logs_dir: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpu", type=str, default="0", help="CUDA GPU ID to run on.")
-    parser.add_argument("--dataset_filter", type=str, default=None, help="String to filter which datasets to run (e.g., 'calls', 'Dept1', 'CollegeMsg').")
-    parser.add_argument("--n_hops", type=int, default=2, help="Enclosing subgraph hop depth (Forced to 2 per spec).")
+    parser.add_argument("--dataset_filter", type=str, default=None, help="String to filter which datasets to run (e.g., 'Dept1').")
+    parser.add_argument("--n_hops", type=int, default=2, help="Enclosing subgraph hop depth.")
     parser.add_argument("--skip-eval", action="store_true", help="Skip post-processing evaluation.")
     parser.add_argument("--dry-run", action="store_true", help="Print commands without executing.")
-    parser.add_argument("--logs-dir", type=str, default="ablation_experiment_logs")
-    parser.add_argument("--ntfy-topic", type=str, default="TGNTrainingStatus", help="ntfy.sh topic to receive push notifications.")
+    parser.add_argument("--logs-dir", type=str, default="ablation_cache_logs")
+    parser.add_argument("--ntfy-topic", type=str, default="tgntgntgntraining", help="ntfy.sh topic to receive push notifications.")
+    parser.add_argument("--test-ntfy", action="store_true", help="Send a test ntfy push and wait for user confirmation before executing.")
     args = parser.parse_args()
+
+    if args.test_ntfy:
+        print(f"Sending test ntfy notification to topic '{args.ntfy_topic}'...")
+        send_ntfy_notification(
+            topic=args.ntfy_topic, 
+            message="🔔 This is a test notification from the Cache Ablation script. The webhook is working correctly.", 
+            title="TGN Alert Test", 
+            tags="bell"
+        )
+        response = input("Did you receive the notification? Continue running experiments? (y/n): ")
+        if response.lower() != 'y':
+            print("Exiting as requested.")
+            sys.exit(0)
 
     env = os.environ.copy()
     env["CUDA_VISIBLE_DEVICES"] = args.gpu
@@ -119,7 +149,7 @@ def main():
 
     logs_path = Path(args.logs_dir)
     logs_path.mkdir(parents=True, exist_ok=True)
-    zip_output_name = Path(f"ablation_bundle_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip")
+    zip_output_name = Path(f"ablation_cache_bundle_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip")
 
     base_configs = EXPERIMENT_CONFIGS
     if args.dataset_filter is not None:
@@ -128,18 +158,27 @@ def main():
     selected_tasks = []
     for base_cmd in base_configs:
         dataset_name = base_cmd.split("-d ")[1].split(" ")[0]
+        cache_opts = DATASET_CACHE_CONFIGS.get(dataset_name)
         
-        for var in VARIATIONS:
-            prefix = f"{dataset_name}-{var['suffix']}"
-            cmd = f"{base_cmd} --prefix {prefix} --n_hops {args.n_hops} {var['flags']}"
-            selected_tasks.append((prefix, cmd))
+        if not cache_opts:
+            print(f"[WARNING] No cache configurations found for dataset: {dataset_name}. Skipping.")
+            continue
+
+        # Flat Configuration Task
+        prefix_flat = f"{dataset_name}-{SUFFIX_BASE}-flat"
+        cmd_flat = f"{base_cmd} --prefix {prefix_flat} --n_hops {args.n_hops} {BASE_FLAGS} {cache_opts['flat']}"
+        selected_tasks.append((prefix_flat, cmd_flat))
+
+        # Layered Configuration Task
+        prefix_layered = f"{dataset_name}-{SUFFIX_BASE}-layered"
+        cmd_layered = f"{base_cmd} --prefix {prefix_layered} --n_hops {args.n_hops} {BASE_FLAGS} {cache_opts['layered']}"
+        selected_tasks.append((prefix_layered, cmd_layered))
 
     total_tasks = len(selected_tasks)
     success_count, failed_tasks = 0, []
 
     print(f"==================================================")
-    print(f"Total Ablation Runs Scheduled: {total_tasks}")
-    print(f"Matrix: {len(VARIATIONS)} Variations x {len(base_configs)} Dataset(s)")
+    print(f"Total Cache Ablation Runs Scheduled: {total_tasks}")
     print(f"Targeting Executable: train_self_supervised.py")
     print(f"==================================================")
 
