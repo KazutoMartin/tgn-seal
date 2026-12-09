@@ -22,15 +22,15 @@ EXPERIMENT_CONFIGS = [
     # "-d email-Eu-core-temporal-Dept2 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
     # "-d email-Eu-core-temporal-Dept3 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
     # "-d email-Eu-core-temporal-Dept4 --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    "-d calls --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
-    "-d CollegeMsg --use_memory --embedding_module graph_attention --n_runs 5 --n_epoch 50",
+    # "-d calls --use_memory --embedding_module identity --n_runs 5 --n_epoch 50",
+    "-d CollegeMsg --use_memory --embedding_module graph_attention --n_runs 1 --n_epoch 50",
 ]
 
 VARIATIONS = [
-    {
-        "suffix": "trans-nocache-meanpool-focal-lastaggr",
-        "flags": "--link_pred_module transformer --pooling mean --loss focal --aggregator last"
-    },
+    # {
+    #     "suffix": "trans-nocache-meanpool-focal-lastaggr",
+    #     "flags": "--link_pred_module transformer --pooling mean --loss focal --aggregator last"
+    # },
     {
             "suffix": "trans-nocache-meanpool-bce-lastaggr-spatiotemporal",
             "flags": "--link_pred_module transformer --pooling mean --loss bce --aggregator last --use_temporal_decay"
