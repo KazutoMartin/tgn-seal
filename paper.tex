@@ -1,0 +1,1431 @@
+
+(
+u
+,
+v
+,
+t
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(
+u
+,
+v
+,
+t
+)
+
+s
+i
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+u
+t
+
+
+
+m
+ˉ
+u
+(
+t
+)
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(
+u
+,
+v
+,
+t
+)
+
+
+
+
+
+
+
+
+
+
+
+2
+d
+m
+e
+m
++
+d
+e
+d
+g
+e
++
+d
+t
+i
+m
+e
+  
+  
+ 
+
+
+
+
+
+
+ϕ
+T
+G
+N
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Δ
+t
+j
+ 
+
+
+
+
+
+
+
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.symbols}
+\usepackage{xspace}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Framework name: change it here only.
+\newcommand{\swift}{ReSEAL\xspace}
+% Placeholder for values still to be filled in.
+\newcommand{\tbd}{\textcolor{red}{\textbf{TBD}}}
+
+% Colors of the two component families (used in the figures).
+\definecolor{sysblue}{HTML}{2F6DB5}
+\definecolor{lrnorange}{HTML}{D9822B}
+
+% Draws a 3D block for the architecture figures:
+% \cuboid{x}{y}{width}{height}{depth}{color}
+\newcommand{\cuboid}[6]{%
+  \fill[#6!22] (#1,#2) rectangle ++(#3,#4);
+  \fill[#6!45] (#1+#3,#2) -- ++(#5,#5) -- ++(0,#4) -- ++(-#5,-#5) -- cycle;
+  \fill[#6!8] (#1,#2+#4) -- ++(#5,#5) -- ++(#3,0) -- ++(-#5,-#5) -- cycle;
+  \draw[#6!70!black] (#1,#2) rectangle ++(#3,#4);
+  \draw[#6!70!black] (#1+#3,#2) -- ++(#5,#5) -- ++(0,#4) -- ++(-#5,-#5);
+  \draw[#6!70!black] (#1,#2+#4) -- ++(#5,#5) -- ++(#3,0);
+}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{Recency-Aware and Efficient Subgraph-Based Link Prediction on Continuous-Time Dynamic Graphs}
+
+\author{
+\IEEEauthorblockN{
+Matin Razaghi\IEEEauthorrefmark{1},
+Nafiseh Sadat Sajadi\IEEEauthorrefmark{1}\IEEEauthorrefmark{2},
+Behnam Bahrak\IEEEauthorrefmark{2}
+}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Department of Electrical and Computer Engineering, University of Tehran}, Tehran, Iran}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}\textit{Tehran Institute for Advanced Studies (TeIAS), Khatam University}, Tehran, Iran}
+}
+
+\maketitle
+
+\begin{abstract}
+\swift is a modular extension of TGN-SEAL that addresses its computational inefficiency and lack of temporal awareness in subgraph representations. TGN-SEAL combines the node memory of Temporal Graph Networks (TGNs) with SEAL's subgraph-based link prediction and performs well on sparse communication networks. We evaluate \swift's independently configurable components using a Transformer-based variant of TGN-SEAL.
+We first profile the training pipeline and find that subgraph extraction and labeling account for 87--89\% of training time, with Double-Radius Node Labeling (DRNL) alone accounting for approximately 40\%. Replacing DRNL with dense tensor operations preserves labels exactly and reduces epoch time by 21--25\%. To incorporate temporal information, we introduce an exponential decay mechanism that scales node representations according to the age of their most recent interaction within the subgraph. We derive the decay rate from a Hawkes process fitted to the training data, which reveals self-exciting dynamics in email streams even after accounting for weekly periodicity. This mechanism improves inductive average precision on all four datasets, although the gain is marginal on one.
+We further introduce a Transformer-based link scorer, a focal loss adapted to local subgraph density, and an attention-based message aggregator. Together with temporal decay, these components outperform TGN-SEAL in seven of eight evaluation settings. We also report a negative result: reciprocity-aware subgraph caching serves about two-thirds of subgraph lookups yet reduces training time by less than 5\% and yields no accuracy gain when combined with the other components, indicating that the training cost lies elsewhere.
+\end{abstract}
+
+\begin{IEEEkeywords}
+continuous-time dynamic graphs, link prediction, temporal graph networks, subgraph caching, graph transformers, Hawkes processes, focal loss
+\end{IEEEkeywords}
+
+%%==================================%%
+%% Introduction
+%%==================================%%
+
+\section{Introduction}
+\label{sec:intro}
+
+Many real-world systems, such as email, phone calls, and financial transactions, produce streams of timestamped interactions $e = (u, v, t)$. Continuous-time dynamic graphs (CTDGs) model such streams directly, without splitting them into snapshots \cite{kazemi2020representation}. A central task on CTDGs is to predict which links will appear next. In telecommunication and Call Detail Record (CDR) data \cite{sajadi2026hybrid}, link prediction supports bandwidth allocation and churn forecasting. In finance and security, it helps detect fraud \cite{lu2022bright}, money-laundering rings \cite{altman2023realistic}, and lateral movement in network intrusions \cite{king2022euler}. In biology and temporal knowledge graphs \cite{cai2024survey}, it supports drug discovery \cite{mayers2019time} and event forecasting.
+
+A link predictor on a CTDG must capture both how the graph evolves and its local structure. Temporal Graph Networks (TGNs) \cite{rossi2020temporal} address the first requirement by maintaining a memory vector for each node and updating it after every interaction. For the second, work on static graphs has shown that scoring a link from two independently computed node embeddings is insufficient, because the embeddings do not encode where the two nodes lie relative to each other. SEAL \cite{zhang2018link} resolves this by extracting a small $k$-hop subgraph around the candidate pair and labeling each node by its distances to the two endpoints with Double-Radius Node Labeling (DRNL). Such labeling provably makes graph neural networks (GNNs) more expressive for link prediction \cite{zhang2021labeling}. TGN-SEAL \cite{sajadi2026hybrid} combines the two ideas. It uses TGN's memory for the nodes and a SEAL-style subgraph classifier for the link, and it improves both accuracy and convergence on sparse communication networks.
+
+TGN-SEAL has two main limitations. The first is cost. For every candidate link, positive or negative, it extracts a subgraph, relabels its nodes, and computes DRNL labels on the CPU. The authors of TGN-SEAL identified this step as the main source of overhead \cite{sajadi2026hybrid}, and our measurements show that it accounts for $87$--$89\%$ of the training time. DRNL alone takes about $40\%$, mainly because it relies on general-purpose sparse shortest-path routines that are inefficient on such small graphs. The second limitation is that the subgraph classifier is blind to time. It sees which interactions occurred but not when, so it assigns the same score to a neighborhood that was active minutes ago and to one that has been inactive for months (Proposition~\ref{prop:invariance}). Three further issues remain. The Deep Graph Convolutional Neural Network (DGCNN) link scorer \cite{zhang2018dgcnn} keeps a fixed number of nodes per subgraph and discards the rest, the binary cross-entropy (BCE) loss weights easy and hard negatives equally \cite{lin2017focal}, and TGN's memory keeps only the last message of each node in a batch, so most of an interaction burst is lost.
+
+We address these issues with \swift, a set of components for subgraph-based link prediction on CTDGs, built on TGN-SEAL. To reduce training cost, we compute DRNL with dense tensor operations instead of sparse routines, which more than halves the labeling time. To make the link scorer aware of time, we scale the input of each subgraph node by a \emph{surviving-excitation weight} $w_i = \lambda^{a_i / \tau_{\text{scale}}}$, where $\lambda$ is a decay factor and $a_i$ is the time since the node's most recent interaction in the subgraph. This weight has the form of an exponential Hawkes kernel, so we fit a Hawkes process to the training data, both to test whether the streams are self-exciting and to set the decay rate. For the remaining issues, we replace the DGCNN with a Transformer that attends to all nodes of the subgraph, use a focal loss whose strength depends on subgraph density, and replace last-message aggregation with an attention-based aggregator. Finally, we test whether subgraph caching can save time. Emails are often answered quickly, so the subgraph needed to score a reply is usually close to the one already built for the original email. We propose two caches that exploit this reciprocity, a Flat Cache and a Layered Cache that stores each hop separately, and set their lifetime to the median reply time of each network.
+
+Our main contributions are:
+\begin{itemize}
+    \item We profile the training of subgraph-based dynamic link prediction and show that it is dominated by per-link labeling and subgraph construction on the CPU, whereas attention accounts for at most $2.4\%$ of the epoch.
+    \item We propose a vectorized DRNL that produces identical labels and reduces epoch time by $21$--$25\%$.
+    \item We propose a temporal decay with no learnable parameters for the subgraph encoder, relate it to Hawkes processes, and show that the email streams are self-exciting beyond their weekly rhythm. With the decay rate estimated from the training data, the decay improves the inductive average precision (AP) of the Transformer link scorer on all four datasets, recovering most of the inductive AP that the Transformer loses relative to TGN-SEAL and exceeding TGN-SEAL on two of them.
+    \item We combine the decay with a Transformer link scorer, a density-aware focal loss, and an attention-based memory aggregator. Although the Transformer alone lowers inductive AP, this combination outperforms TGN-SEAL in seven of eight settings.
+    \item We propose two reciprocity-aware subgraph caches. They serve about two-thirds of the lookups but save less than $5\%$ of the epoch time, and their accuracy gains vanish when they are combined with the other components. We report this negative result because it shows where the actual cost of training lies.
+\end{itemize}
+
+%%==================================%%
+%% Related Work
+%%==================================%%
+
+\section{Related Work}
+\label{sec:related}
+
+We review link prediction on static graphs and on CTDGs. For each line of work, we note the property that \swift builds on or the limitation that it addresses.
+
+\subsection{Link Prediction on Static Graphs}
+\label{sec:related_static}
+
+\subsubsection{Node-Embedding Methods}
+Graph embedding methods such as DeepWalk \cite{perozzi2014deepwalk}, node2vec \cite{grover2016node2vec}, and LINE \cite{tang2015line} learn low-dimensional node vectors that preserve topological proximity, using random walks or matrix factorization. Graph Autoencoders (GAEs) and Variational GAEs (VGAEs) \cite{kipf2016variational} replace these shallow encoders with GNNs, such as Graph Convolutional Networks (GCNs) \cite{kipf2017semi}, GraphSAGE \cite{hamilton2017inductive}, and Graph Attention Networks (GATs) \cite{velickovic2018graph}, and train them to reconstruct the adjacency matrix. These methods learn structural features from data instead of assuming them. Their limitation is that each node embedding is computed independently and the pair is scored only afterwards, for example by an inner product. The score therefore cannot reflect where the two nodes lie relative to each other, and non-isomorphic links can receive the same score \cite{srinivasan2020on}.
+
+\subsubsection{Subgraph-Based Methods}
+SEAL \cite{zhang2018link} scores a link from the $k$-hop enclosing subgraph $\mathcal{G}_{u,v}^{(k)}$ around the target pair $(u, v)$. Its $\gamma$-decaying heuristic theory justifies this local view for classical link prediction heuristics \cite{liben2007link}. First-order heuristics, such as Common Neighbors and Preferential Attachment \cite{barabasi1999emergence}, and second-order heuristics, such as Adamic-Adar \cite{adamic2003friends} and Resource Allocation \cite{zhou2009predicting}, can be computed from a 1- or 2-hop enclosing subgraph. Higher-order heuristics, such as the Katz index \cite{katz1953new}, rooted PageRank, and SimRank \cite{jeh2002simrank}, can be approximated from it with an error that decreases exponentially as the subgraph grows. A GNN trained on enclosing subgraphs can therefore learn a suitable heuristic from data instead of committing to a fixed structural pattern, such as strong homophily, that fails on many networks.
+
+Before message passing, SEAL labels each node $i$ of the subgraph with DRNL. The label $z_i \in \mathbb{N}$ is a hashing of the node's shortest-path distances $d_u$ and $d_v$ to the two targets inside the subgraph, where each distance is computed with the other target removed. Both targets receive the label $1$, and a node that cannot reach one of them receives $0$. Appendix~\ref{app:drnl} gives the exact definition.
+
+The labeling trick \cite{zhang2021labeling} and Distance Encoding (DE-GNN) \cite{li2020distance} explain why such labels help. A permutation-equivariant label that encodes each node's position relative to the targets breaks the structural symmetry between nodes. With such labels, GNNs can provably learn the most expressive structural representations of node sets under local $h$-isomorphism \cite{zhang2021labeling}. Neural Bellman-Ford Networks (NBFNet) \cite{zhu2021neural} follow a related idea and learn pair-conditioned representations of the paths between the two targets, which also outperforms node-level message passing.
+
+The price of this expressiveness is cost, because a subgraph must be extracted and labeled separately for every query. SUREL \cite{yin2022algorithm} reduces this cost by decomposing subgraphs into precomputed walks that are reused across queries, and ELPH and BUDDY \cite{chamberlain2023graph} avoid explicit subgraphs by propagating subgraph sketches as messages. All of these methods, however, operate on static graphs. They ignore when interactions occurred and therefore cannot distinguish a recently active neighborhood from a dormant one.
+
+\subsection{Link Prediction on Continuous-Time Dynamic Graphs}
+\label{sec:related_ctdg}
+
+Dynamic GNNs operate either on discrete-time dynamic graphs (DTDGs), which are sequences of graph snapshots, or on CTDGs, which are streams of timestamped events $e = (u, v, t)$ \cite{kazemi2020representation}. We focus on CTDGs and group existing models by how they represent the target pair and its history.
+
+\subsubsection{Memory-Based Models}
+\label{sec:related_memory}
+DyRep \cite{trivedi2019dyrep}, JODIE \cite{kumar2019jodie}, and TGN \cite{rossi2020temporal} maintain a state for each node that evolves in continuous time. TGN keeps a memory vector $\mathbf{s}_i(t)$ for each node $i$. For each batch of interactions, TGN aggregates the pending messages from earlier batches and updates the memory with a gated recurrent unit (GRU). The resulting memory states are used to predict the current batch, whose interactions generate messages for subsequent memory updates. An embedding step then maps the memory to a node embedding $\mathbf{x}_i$, either by the identity, $\mathbf{x}_i = \mathbf{s}_i$, or by graph attention over temporal neighbors with time encodings of the elapsed time $t - t_j$. TGL \cite{zhou2022tgl} scales such models to graphs with billions of edges through a parallel temporal neighbor sampler. Memory-based models summarize long interaction histories compactly, but two of their properties matter here. Most of them aggregate pending messages with a simple rule, such as keeping only the last message, which discards context during interaction bursts. In addition, like GAEs, they score a link from two node embeddings that are computed independently.
+
+\subsubsection{Memory-Free and Pair-Aware Models}
+TGAT \cite{xu2020inductive} keeps no node state and computes embeddings on the fly by attending over each node's temporal neighbors with a functional time encoding. GraphMixer \cite{cong2023graphmixer} replaces attention with an MLP-Mixer over the most recent links of a node. Both still produce node-level embeddings. CAWN \cite{wang2021ca}, NAT \cite{luo2022neighborhood}, PINT \cite{souza2022towards}, and DyGFormer \cite{yu2023dygformer} instead condition the representation on the target pair. CAWN encodes causal anonymous walks rooted at the two targets, NAT maintains per-node neighborhood representations from which joint features of the pair are built efficiently, PINT adds relative positional features to temporal message passing, and DyGFormer encodes the first-hop interaction sequences of both targets together with the co-occurrence of their neighbors. These models can be seen as temporal counterparts of the labeling trick. They derive pairwise information from sampled walks, cached neighborhoods, or first-hop sequences, however, rather than from a labeled multi-hop enclosing subgraph, which is the representation that \swift builds on.
+
+\subsubsection{Temporal Point Process Models}
+Temporal point processes have long been used to model interaction streams. Know-Evolve \cite{trivedi2017know} and DyRep \cite{trivedi2019dyrep} define the rate of an interaction as a function of learned node representations, and HTNE \cite{zuo2018embedding} models the order in which each node acquires new neighbors as a Hawkes process, in which earlier neighbors make later ones more likely. In these models, the intensity is learned jointly with the representation. We use a Hawkes process differently. It is not part of our model. Instead, we fit it to the training data to test whether the streams are self-exciting and to set the rate of a fixed, parameter-free decay on the inputs of a subgraph-based link scorer.
+
+\subsubsection{Subgraph-Based Temporal Models}
+\label{sec:tgnseal}
+TGN-SEAL \cite{sajadi2026hybrid} brings the subgraph-based view to CTDGs. For every candidate link $(u, v, t)$, it (i) obtains node embeddings from TGN memories using last-message aggregation and the identity embedding, (ii) extracts the $k$-hop enclosing subgraph $\mathcal{G}_{u,v}^{(k)}(t)$, (iii) computes DRNL labels, and (iv) scores the labeled subgraph with a DGCNN \cite{zhang2018dgcnn} trained with BCE.
+
+Extraction (step ii) is a sampled temporal breadth-first search (BFS). At each hop, it keeps the $n$ most recent temporal neighbors of every frontier node, counted back from the query time for the target nodes and from the time of the connecting edge for nodes reached at the previous hop. Each neighbor list is found by an $O(\log \deg(x))$ binary search over the time-sorted interactions of node $x$. The result is a hop-balanced tree that costs $O(n^k)$ neighbor lookups per candidate link. Labeling (step iii) relies on a general-purpose sparse shortest-path routine. For every candidate link, the subgraph edge list is converted into a compressed sparse row (CSR) matrix, two copies are made with one target removed from each by slicing out its row and column, a shortest-path search is run on each copy, and the removed node is reinserted into the resulting distance vectors. The DGCNN (step iv) handles subgraphs of different sizes with SortPooling. It sorts the node embeddings by a learned score, keeps a fixed number $K_{\text{sort}}$ of them, padding smaller subgraphs and truncating larger ones, and processes the sorted sequence with 1D convolutions.
+
+TGN-SEAL improves accuracy and convergence on sparse communication streams, but it inherits limitations from both of its parents. Its authors identify the extraction and processing of subgraphs as its main overhead \cite{sajadi2026hybrid}. Its link scorer receives no timestamps. SortPooling makes the readout depend on a node order and discards the nodes of large subgraphs. Finally, BCE weights all negatives equally, and last-message aggregation discards most of a burst.
+
+\textbf{Summary.} Static subgraph-based methods are expressive but costly and blind to time. Temporal models capture graph dynamics but mostly score a pair from node-level embeddings, and memory-based models lose bursts through last-message aggregation. TGN-SEAL combines the two lines of work, but it inherits the per-link cost of subgraph methods and a link scorer that cannot see time. Prior efficiency work, in turn, targets static subgraph learning or temporal message passing rather than subgraph-based link prediction on CTDGs. \swift addresses these gaps. It locates and reduces the dominant per-link cost, makes the link scorer aware of recency through a decay calibrated by a Hawkes analysis of the data, and replaces the DGCNN, BCE, and last-message aggregation with components that use every subgraph node, focus on hard negatives, and retain bursts.
+
+%%==================================%%
+%% Methodology
+%%==================================%%
+
+\section{Methodology}
+\label{sec:methodology}
+
+\swift follows the three steps of subgraph-based link prediction on CTDGs described in Section~\ref{sec:tgnseal}, namely subgraph extraction, node labeling, and link scoring, on top of a TGN memory. It has two goals: to remove the computational bottleneck of the per-link steps and to make the link scorer aware of time.
+
+\textbf{Notation.} A candidate link $(u, v, t)$ asks whether $u$ and $v$ interact at time $t$. Its $k$-hop enclosing subgraph $\mathcal{G}_{u,v}^{(k)}(t) = (V, E)$ contains the nodes within $k$ hops of $u$ or $v$, connected by past interactions $e \in E$ with timestamps $t_e < t$. We use $k = 2$ throughout. Each node $i \in V$ has a memory state $\mathbf{s}_i$, which also serves as its input embedding $\mathbf{x}_i = \mathbf{s}_i$ under the identity embedding, a DRNL label $z_i$, and an age $a_i$, the time since its most recent interaction in the subgraph (Section~\ref{sec:recency}). For each subgraph, the link scorer also reports its local edge density $D_{\text{local}}$ (Eq.~\eqref{eq:dlocal}), which sets the focusing strength of the loss.
+
+\textbf{Component families.} The components of \swift fall into two families:
+\begin{enumerate}
+    \item \textbf{Systems components} reduce the cost of per-link preprocessing while keeping the input of the link scorer identical or nearly identical. They are the \emph{vectorized DRNL} and the \emph{online subgraph cache}.
+    \item \textbf{Learning components} change what the link scorer sees or how it is trained, with the aim of improving accuracy. They are the \emph{dense Transformer link scorer}, the \emph{recency decay}, the \emph{density-aware focal loss}, and the \emph{attention-based message aggregator}.
+\end{enumerate}
+
+\textbf{Processing a batch.} Given a batch of timestamped interactions and uniformly sampled negative edges, \swift runs in five stages (Fig.~\ref{fig:architecture}):
+\begin{enumerate}
+    \item \textit{Memory update.} The pending messages from earlier batches are aggregated, either by keeping the last one or with the attention aggregator, and used to obtain the memory states for the current batch. No messages generated by the current batch are used to compute these states.
+    \item \textit{Subgraph retrieval.} The two endpoints of each candidate link are looked up separately. If an endpoint has a fresh cache, its neighborhood is read from the cache. Otherwise, the $k$-hop extraction is run from that endpoint and its cache is rebuilt. The enclosing subgraph is the union of the two results.
+    \item \textit{Structural encoding.} DRNL labels are computed with vectorized tensor operations. If the recency decay is enabled, it scales the input of each node by its surviving-excitation weight.
+    \item \textit{Link scoring.} The labeled subgraphs are padded into dense tensors and passed to the dense Transformer link scorer, which returns a link logit and $D_{\text{local}}$ for each subgraph.
+    \item \textit{Loss and cache update.} The focal loss is computed from the logits and $D_{\text{local}}$. After the backward pass and memory detachment, each new edge is pushed into the fresh caches of the nodes it affects (Section~\ref{sec:buffer_mgmt}).
+\end{enumerate}
+Figure~\ref{fig:architecture} also marks where each stage runs. Stages 2 and 3 run once per candidate link on the CPU and, as Section~\ref{sec:results_efficiency} shows, dominate the training time.
+
+Each component connects to the pipeline through a small interface: a subgraph edge set, a vector of node labels, a set of pending messages, or a per-sample loss weight. The cache and the vectorized DRNL therefore apply to any subgraph-based link predictor, the attention aggregator to any memory-based CTDG model that buffers messages per node (e.g., TGN, JODIE, or DyRep), and the focal loss to any binary link predictor that can report a local intensity statistic. The following subsections describe each component in detail.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\sffamily,
+  stage/.style={draw=black!75, thick, rounded corners=3pt, fill=white, minimum width=3.1cm, minimum height=1.05cm, align=center, font=\sffamily\bfseries\small},
+  comp/.style={thick, rounded corners=2pt, minimum width=3.1cm, minimum height=0.9cm, align=center, font=\sffamily\footnotesize},
+  sys/.style={comp, draw=sysblue, fill=sysblue!15},
+  lrn/.style={comp, draw=lrnorange, fill=lrnorange!20},
+  bas/.style={comp, draw=black!45, dashed, fill=white, text=black!70},
+  flow/.style={->, thick},
+  lab/.style={font=\sffamily\scriptsize, text=black!80, align=center}
+]
+% Pipeline stages
+\node[stage] (s1) at (0,0)    {1. Memory\\update};
+\node[stage] (s2) at (4.9,0)  {2. Subgraph\\retrieval};
+\node[stage] (s3) at (9.8,0)  {3. Structural\\encoding};
+\node[stage] (s4) at (14.7,0) {4. Link\\scoring};
+\node[stage] (s5) at (19.6,0) {5. Loss and\\cache update};
+
+% Inputs to the batch pipeline
+\node[lab, anchor=east] (pending) at (-2.4,0)
+    {Pending messages\\from earlier batches};
+\draw[flow] (pending) -- (s1);
+
+\node[lab, draw=black!45, fill=white, rounded corners=2pt,
+      inner sep=4pt, text width=3.3cm] (queries) at (4.9,1.65)
+    {Current candidate links $(u,v,t)$\\+ sampled negatives};
+\draw[flow] (queries.south) -- (s2.north);
+
+% Memory states bypass subgraph retrieval and enter structural encoding
+\coordinate (memleft) at ($(s1.north)+(0,2.35)$);
+\coordinate (memright) at ($(s3.north)+(0,2.35)$);
+\draw[flow] (s1.north) -- (memleft) -- (memright) -- (s3.north);
+\node[lab, fill=white, inner sep=2pt] at (2.15,2.85)
+    {memory states $\mathbf{s}_i$};
+
+% Main data flow
+\draw[flow] (s2) -- node[lab, above]{edge set} node[lab, below]{$E$} (s3);
+\draw[flow] (s3) -- node[lab, above]{node inputs} node[lab, below]{$\tilde{\mathbf{x}}_i$} (s4);
+\draw[flow] (s4) -- node[lab, above]{logit $\ell$,} node[lab, below]{$D_{\text{local}}$} (s5);
+
+% Components of each stage
+\node[lrn, below=0.6cm of s1] (c1)  {Attention message\\aggregator};
+\node[bas, below=0.3cm of c1] (b1)  {GRU memory\\updater};
+\node[sys, below=0.6cm of s2] (c2)  {Online subgraph cache\\(Flat / Layered)};
+\node[bas, below=0.3cm of c2] (b2)  {$k$-hop temporal BFS\\(on a cache miss)};
+\node[sys, below=0.6cm of s3] (c3a) {Vectorized DRNL};
+\node[lrn, below=0.3cm of c3a] (c3b) {Recency decay\\$w_i = e^{-\beta a_i}$};
+\node[lrn, below=0.6cm of s4] (c4)  {Dense Transformer\\link scorer};
+\node[bas, below=0.3cm of c4] (b4)  {Mean pooling\\+ MLP readout};
+\node[lrn, below=0.6cm of s5] (c5a) {Density-aware\\focal loss};
+\node[sys, below=0.3cm of c5a] (c5b) {Push new edges\\into fresh caches};
+\foreach \s/\c in {s1/c1, s2/c2, s3/c3a, s4/c4, s5/c5a} \draw[black!50] (\s) -- (\c);
+
+% Cache feedback
+\draw[flow, sysblue, dashed] (c5b.south) |- (7.35,-4.45) |- (c2.east);
+\node[lab, text=sysblue, anchor=north] at (13.5,-4.5)
+    {cache maintenance after each batch (Section~\ref{sec:buffer_mgmt})};
+
+% Hardware bands
+\begin{scope}[on background layer]
+  \node[fit=(s1)(b1), inner sep=7pt, fill=black!3, draw=black!35, dotted, rounded corners=4pt,
+        label={[lab, anchor=south]north:{\textbf{GPU}: batched neural computation}}] {};
+  \node[fit=(s2)(b2)(s3)(c3b), inner sep=7pt, fill=black!10, draw=black!45, rounded corners=4pt,
+        label={[lab, anchor=south]north:{\textbf{CPU}: once per candidate link, $82$--$85\%$ of the epoch time}}] {};
+  \node[fit=(s4)(b4)(s5)(c5b), inner sep=7pt, fill=black!3, draw=black!35, dotted, rounded corners=4pt,
+        label={[lab, anchor=south]north:{\textbf{GPU}: batched neural computation}}] {};
+\end{scope}
+
+% Legend
+\begin{scope}[shift={(0.6,-5.5)}]
+  \node[sys, minimum width=0.5cm, minimum height=0.3cm] (l1) at (0,0) {};
+  \node[lab, anchor=west] at (0.4,0) {Systems component (cheaper preprocessing, same or nearly the same input)};
+  \node[lrn, minimum width=0.5cm, minimum height=0.3cm] (l2) at (9.3,0) {};
+  \node[lab, anchor=west] at (9.7,0) {Learning component (changes the input or the training)};
+  \node[bas, minimum width=0.5cm, minimum height=0.3cm] (l3) at (16.3,0) {};
+  \node[lab, anchor=west] at (16.7,0) {Standard pipeline step};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Overview of \swift. At the beginning of each batch, Stage 1 aggregates only messages buffered from previously processed interactions and produces the memory states $\mathbf{s}_i$ used by Stage 3. The current candidate links and sampled negatives enter Stage 2, which retrieves their temporal enclosing subgraphs and passes the edge sets $E$ to Stage 3. Blue boxes are systems components, orange boxes are learning components, and dashed boxes are standard pipeline steps that \swift keeps. Stages 2 and 3 run once per candidate link on the CPU and dominate the training time (Section~\ref{sec:results_efficiency}), while the neural computation of stages 1, 4, and 5 runs batched on the GPU. Raw messages generated from the current batch are buffered for a subsequent memory update only after the current-batch node embeddings have been computed, so they do not affect predictions for that batch. After each batch, new edges are also pushed into the caches used by Stage 2.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Vectorized Double-Radius Node Labeling}
+\label{sec:drnl}
+
+DRNL (Appendix~\ref{app:drnl}) requires two shortest-path distances for every node, each computed with the other target excluded. Sparse labeling (Section~\ref{sec:tgnseal}) is slow for a simple reason. The subgraphs have only a few dozen to a few hundred nodes, so building, slicing, and copying sparse structures costs more than the search itself. Because this is repeated for every positive and negative candidate, sparse labeling takes about $40\%$ of the training time (Section~\ref{sec:results_efficiency}).
+
+\subsubsection{Vectorized Frontier Expansion}
+We instead run the BFS as a frontier expansion on a dense boolean adjacency matrix $\mathbf{A} \in \{0, 1\}^{N \times N}$ of the subgraph, using tensor operations. For the subgraph edge set $\mathcal{E}$, we set $\mathbf{A}[i, j] = 1$ for all $(i, j) \in \mathcal{E} \cup \mathcal{E}^{\top}$. To compute distances to $u$ without passing through $v$, we do not remove $v$ from $\mathbf{A}$. Instead, we mark $v$ as visited in a boolean vector $\mathbf{V} \in \{0, 1\}^N$ before the search starts, so that the search never enters it:
+\begin{equation}
+\mathbf{V}[u] \leftarrow 1, \quad \mathbf{V}[v] \leftarrow 1, \quad \mathbf{d}_u[u] \leftarrow 0, \quad \mathbf{F}_0 = \{u\}.
+\end{equation}
+At each step $\ell = 1, 2, \dots$, the next frontier is computed for all nodes at once. It contains every unvisited node that is adjacent to at least one node of the current frontier:
+\begin{equation}
+\mathbf{F}_{\ell} = \Big( \bigvee_{i \in \mathbf{F}_{\ell-1}} \mathbf{A}[i, :] \Big) \land \neg \mathbf{V}.
+\end{equation}
+The distances and the visited vector are then updated in one vectorized step:
+\begin{equation}
+\mathbf{d}_u[\mathbf{F}_{\ell}] \leftarrow \ell, \quad \mathbf{V} \leftarrow \mathbf{V} \lor \mathbf{F}_{\ell}.
+\end{equation}
+The search stops when the frontier is empty. Because excluding a target can lengthen some paths, distances may exceed $k$. Running the same procedure with $u$ and $v$ swapped gives $\mathbf{d}_v$, and the closed form of DRNL (Eq.~\eqref{eq:drnl_closed_form}, Appendix~\ref{app:drnl}) then yields all labels $z_i$ at once, without a loop over nodes.
+
+\subsubsection{Equivalence and Cost}
+The frontier expansion is the same BFS with the same exclusion rule, so it produces exactly the labels of the sparse implementation, and the link scorer receives identical inputs. It replaces sparse-matrix construction, slicing, and two library calls with a few dense boolean operations per BFS step. It needs $O(N^2)$ memory per subgraph, which is negligible for $2$-hop subgraphs. In our implementation, these operations run on the CPU in the same process that builds the subgraph, so no data moves between devices. We do not expect labeling one subgraph at a time on the GPU to help, because every BFS step would launch several small kernels and wait for the host. A GPU version would have to label all subgraphs of a batch together, which we leave to future work.
+
+\subsection{Dense Transformer Link Scorer}
+\label{sec:transformer}
+
+We replace the DGCNN with a dense Transformer encoder, referred to as \emph{Dense Transformer} in the tables, so that the readout uses every node of the subgraph and does not depend on a node order (Fig.~\ref{fig:transformer}).
+
+\subsubsection{Dense Self-Attention over the Subgraph}
+Each DRNL label $z_i$ is mapped to a learned embedding $\mathbf{Z}_{\text{emb}}(z_i)$, which is added to the input embedding of node $i$:
+\begin{equation}
+\mathbf{x}'_i = \mathbf{x}_i + \mathbf{Z}_{\text{emb}}(z_i),
+\label{eq:node_input}
+\end{equation}
+where $\mathbf{x}_i = \mathbf{s}_i$ under the identity embedding. The subgraphs of a batch are zero-padded to the size $N_{\max}$ of the largest one and stacked into a single dense tensor, together with boolean masks that mark the padded positions. A stack of $L$ multi-head self-attention layers then lets every node attend to every other node of its subgraph. No node is discarded, and the result does not depend on the order of the nodes.
+
+Attention is not restricted to the edges of the subgraph. Apart from the padding mask, the link scorer receives no adjacency information, so it sees the topology only through the DRNL labels. This distinguishes it from Graph Transformers that restrict attention to graph neighbors and add Laplacian positional encodings \cite{dwivedi2020generalization}. Our link scorer behaves more like a set encoder over DRNL-labeled nodes.
+
+The Dense Transformer is a modeling change, not a speed optimization. It trains at the same speed as the DGCNN, and its padded tensors require more memory (Section~\ref{sec:results_efficiency}). It is also the attention computation through which the recency decay acts (Section~\ref{sec:recency}).
+
+\subsubsection{Pooling and Local Interaction Intensity}
+After the $L$ self-attention layers, we average the embeddings of the valid (non-padded) nodes of each subgraph using the padding mask. The pooled vector passes through a Multi-Layer Perceptron (MLP) with ReLU activations and dropout, which outputs the link logit.
+
+In the same forward pass, the link scorer computes the \emph{local subgraph edge density}, a simple measure of local interaction intensity that sets the focal loss (Section~\ref{sec:focal}). With $|V_{\text{sub}}|$ the number of valid nodes and $|E_{\text{sub}}|$ the number of interaction events in the subgraph,
+\begin{equation}
+D_{\text{local}} = \frac{|E_{\text{sub}}|}{|V_{\text{sub}}|(|V_{\text{sub}}| - 1)},
+\label{eq:dlocal}
+\end{equation}
+that is, the number of events divided by the number of possible directed edges between the nodes. Because $\mathcal{G}$ is a temporal multigraph in which two nodes can interact many times, $|E_{\text{sub}}|$ counts interaction events rather than unique edges, and $D_{\text{local}}$ can exceed $1$ during bursts.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\sffamily\scriptsize,
+  gnode/.style={circle, draw=black!70, inner sep=0pt, minimum size=0.26cm},
+  head/.style={signal, signal to=east, signal from=west, fill=sysblue!80!black, text=white, font=\sffamily\scriptsize\bfseries, minimum height=0.42cm, inner xsep=4pt},
+  lab/.style={align=center, font=\sffamily\scriptsize, text=black!85}
+]
+% Section headers
+\node[head, minimum width=3.7cm] at (1.85,2.55) {Input};
+\node[head, minimum width=4.4cm] at (6.1,2.55) {Encoder ($L$ layers)};
+\node[head, minimum width=2.9cm] at (9.95,2.55) {Readout};
+% Enclosing subgraph (darker = more recently active)
+\node[gnode, fill=lrnorange, label={[lab]left:$u$}] (u) at (0.1,1.25) {};
+\node[gnode, fill=lrnorange, label={[lab]left:$v$}] (v) at (0.1,0.05) {};
+\node[gnode, fill=black!65] (b) at (0.75,0.65) {};
+\node[gnode, fill=black!35] (a) at (1.25,1.55) {};
+\node[gnode, fill=black!10] (c) at (1.3,-0.25) {};
+\node[gnode, fill=black!20] (d) at (1.55,0.75) {};
+\draw (u)--(v) (u)--(b) (v)--(b) (u)--(a) (a)--(b) (v)--(c) (c)--(b) (a)--(d);
+\node[lab] at (0.8,-0.85) {enclosing subgraph\\(shade $\propto w_i$)};
+% Node inputs and decay
+\node[draw, rounded corners=2pt, fill=black!4, lab, minimum width=1.55cm, minimum height=0.6cm] (xin) at (2.9,1.05) {$\mathbf{s}_i + \mathbf{Z}_{\text{emb}}(z_i)$};
+\node[circle, draw, thick, inner sep=0.5pt, font=\small] (times) at (2.9,0.15) {$\times$};
+\node[draw=lrnorange, thick, rounded corners=2pt, fill=lrnorange!20, lab] (wi) at (2.9,-0.6) {decay $w_i$};
+\draw[->] (1.75,0.75) -- (xin.west);
+\draw[->] (xin) -- (times);
+\draw[->] (wi) -- (times);
+% Padded tensor and attention layers
+\cuboid{4.1}{-0.35}{0.5}{1.75}{0.32}{black}
+\node[lab] at (4.45,-0.85) {padded batch\\$N_{\max} \times d$\\+ mask};
+\draw[->] (times.east) -- (4.1,0.15);
+\cuboid{5.8}{-0.35}{0.5}{1.75}{0.32}{sysblue}
+\node[lab] at (6.15,-0.85) {self-attention\\+ LN, layer $1$};
+\draw[->] (4.92,0.5) -- (5.8,0.5);
+\node[font=\normalsize] at (7.05,0.5) {$\cdots$};
+\cuboid{7.5}{-0.35}{0.5}{1.75}{0.32}{sysblue}
+\node[lab] at (7.85,-0.85) {self-attention\\+ LN, layer $L$};
+% Readout
+\cuboid{9.2}{-0.35}{0.14}{1.75}{0.14}{lrnorange}
+\node[lab] at (9.35,-0.85) {masked\\mean pool};
+\draw[->] (8.32,0.5) -- (9.2,0.5);
+\node[draw, thick, rounded corners=2pt, fill=lrnorange!20, minimum height=0.9cm, lab] (mlp) at (10.25,0.5) {MLP};
+\draw[->] (9.48,0.5) -- (mlp.west);
+\node[circle, draw, thick, inner sep=1pt] (logit) at (11.15,0.5) {$\ell$};
+\draw[->] (mlp) -- (logit);
+\node[lab] at (11.15,-0.85) {link\\logit};
+% Density branch
+\node[draw, rounded corners=2pt, fill=black!4, lab] (dl) at (2.9,-1.85) {$D_{\text{local}}$ (Eq.~\eqref{eq:dlocal})};
+\draw[->] (0.8,-1.2) |- (dl.west);
+\draw[->] (dl.east) -- node[lab, above]{sets the focusing strength $\gamma_i$} (8.3,-1.85) node[lab, anchor=west]{focal loss};
+\end{tikzpicture}%
+}
+\caption{The dense Transformer link scorer. Each node input combines the memory state and the DRNL embedding and is scaled by the decay weight $w_i$. The subgraphs of a batch are padded to $N_{\max}$ nodes and passed through $L$ self-attention layers in which every node attends to every valid node of its subgraph. Masked mean pooling and an MLP give the link logit. The local edge density $D_{\text{local}}$ of each subgraph sets the focusing strength of the focal loss.}
+\label{fig:transformer}
+\end{figure}
+
+\subsection{Recency Decay}
+\label{sec:recency}
+
+SEAL's $\gamma$-decaying heuristic theory \cite{zhang2018link} explains why a small enclosing subgraph suffices: the contribution of a node to a link heuristic decays exponentially with its hop distance from the target pair. This is a statement about distance in the graph. In a CTDG, the relevance of a neighborhood also depends on \emph{when} its interactions occurred. We first show that the link scorer cannot observe how old the interactions in the subgraph are. We then introduce a decay that exposes this age, relate it to a self-exciting point process, and test whether the interaction streams actually behave like one. The proofs of all propositions in this subsection are given in Appendix~\ref{app:proofs}.
+
+\subsubsection{The Link Scorer Cannot Observe Elapsed Time}
+Every edge $e \in E$ of the enclosing subgraph is an interaction that occurred before the query, at some time $t_e < t$. Because the link scorer operates on nodes rather than edges, we summarize the edge timestamps per node. Each node $i \in V$ is assigned the time of its most recent interaction among the extracted edges,
+\begin{equation}
+    t_i = \max_{e \in E,\; i \in e} t_e .
+    \label{eq:node_time}
+\end{equation}
+If $i$ has no incident edge in $E$, which can only occur for a target node without interaction history, we set $t_i = t$. The \emph{age} of node $i$ is the time between its most recent interaction in the subgraph and the query,
+\begin{equation}
+    a_i = t - t_i \ge 0 .
+    \label{eq:age}
+\end{equation}
+For example, if a neighbor of $u$ last exchanged an email three days before the query, its age is three days.
+
+The age never reaches the link scorer. Each node enters it as $\mathbf{x}'_i = \mathbf{s}_i + \mathbf{Z}_{\text{emb}}(z_i)$ (Eq.~\eqref{eq:node_input}). The DRNL label $z_i$ depends only on which edges are in $E$, not on when they occurred. The memory $\mathbf{s}_i$ changes only when node $i$ interacts and therefore does not depend on the query time $t$. The link scorer itself receives neither $t$ nor any edge timestamp. The same holds for the DGCNN, which receives the edge set but not the edge times.
+
+\begin{proposition}[Temporal invariance without decay]
+\label{prop:invariance}
+Let $f_0$ be any link predictor whose input consists only of the node embeddings $\mathbf{x}_i$, the DRNL labels $z_i$, and the edge set $E$ without timestamps, such as the DGCNN or the Dense Transformer without decay. Consider a query $(u, v, t)$ and a later query $(u, v, t + \delta)$, $\delta > 0$, such that no interaction occurs in $(t, t + \delta)$, so that the extracted subgraph and all memory states are identical for the two queries, and suppose that every node of the subgraph has at least one incident edge. Then, for every $\delta$,
+\begin{equation}
+    f_0\big(\mathcal{G}_{u,v}(t)\big) = f_0\big(\mathcal{G}_{u,v}(t + \delta)\big),
+\end{equation}
+although the age $a_i$ of every node has grown by $\delta$.
+\end{proposition}
+
+Thus, the link scorer assigns the same score to a neighborhood that was active a few minutes ago and to one that has been inactive for months. The memory does not resolve this. Because each update encodes the time since the node's previous update, $\mathbf{s}_i$ reflects how often and how burstily node $i$ interacted up to its last event, but not how long ago that event occurred. This activity profile is informative for nodes with long histories but carries little information for nodes with short histories, which dominate the inductive setting.
+
+\subsubsection{Formulation}
+We expose the age by scaling the input of each node with an exponentially decaying weight, which we call the \emph{surviving-excitation weight} of the node (Proposition~\ref{prop:markov} explains the name):
+\begin{equation}
+    w_i = \lambda^{\,a_i / \tau_{\text{scale}}} = e^{-\beta a_i},
+    \qquad
+    \beta = \frac{-\ln \lambda}{\tau_{\text{scale}}},
+    \label{eq:decay}
+\end{equation}
+\begin{equation}
+    \tilde{\mathbf{x}}_i = w_i \, \mathbf{x}'_i ,
+    \label{eq:decayed_input}
+\end{equation}
+where $\lambda \in (0, 1)$ is the \emph{decay factor}, which plays the role over time that the decaying factor $\gamma$ plays over hop distance in SEAL's $\gamma$-decaying theory, and $\tau_{\text{scale}}$ sets the time unit (here, $\tau_{\text{scale}} = 86{,}400$\,s, i.e., one day). The two hyperparameters matter only through the decay rate $\beta$, so we describe the decay by its \emph{half-life} $t_{1/2} = \ln 2 / \beta$, the age at which a node's input is scaled by one half. We evaluate two settings in Section~\ref{sec:results_ablation}, $\lambda = 0.9$ and $\lambda = 0.55$ per day, which correspond to half-lives of about $6.6$ and $1.16$ days. Section~\ref{sec:results_hawkes} explains how the second value is derived from the data. Nodes without incident edges, in particular target nodes without history, keep $w_i = 1$. The decay adds $O(|V|)$ work per subgraph and no learnable parameters.
+
+An alternative is TGN's graph-attention embedding (Section~\ref{sec:related_memory}), which exposes elapsed time through time encodings of $t - t_j$ but is replaced by the identity embedding in TGN-SEAL. Its time encoding is learned and applied per node, so nothing forces older interactions to receive less weight, and it requires a temporal neighbor lookup and an attention pass for every embedded node, up to $222$ nodes per candidate link in our setting. The decay, in contrast, is fixed, monotone in age, and calibrated from the data (Section~\ref{sec:results_hawkes}). It reweights all nodes of the enclosing subgraph relative to each other inside the link scorer and costs one multiplication per node.
+
+The exponential form has two useful properties. First, shifting the query time by $\delta$ multiplies all weights by the same factor $e^{-\beta \delta}$. The \emph{relative} weight of two nodes, $w_i / w_j = e^{-\beta (t_j - t_i)}$, therefore depends only on the time between their latest interactions and not on when the query is made. The exponential is the only continuous positive kernel with this property. Second, its cumulative effect can be updated exactly in $O(1)$ per event (Proposition~\ref{prop:markov}).
+
+\subsubsection{Effect on the Encoder}
+The decay is applied once, to the inputs of the Transformer. In the first self-attention layer, the key and value of node $j$ are affine functions of its decayed input $w_j \mathbf{x}'_j$, so as $w_j \to 0$ they shrink to their bias terms. A stale node therefore contributes neither its identity (memory embedding) nor its structural role (DRNL embedding), because Eq.~\eqref{eq:decayed_input} scales both together. Because $w_j$ varies smoothly with age, the decay acts as a differentiable soft mask over the subgraph. Unlike deleting stale nodes, it leaves the subgraph unchanged, so stale nodes still lie on the paths used to compute the DRNL labels of the other nodes. Appendix~\ref{app:encoder} works through the first attention layer in detail.
+
+\begin{proposition}[Recency becomes observable]
+\label{prop:observable}
+Let $f_\beta$ denote the predictor with decay rate $\beta > 0$, in evaluation mode. In the setting of Proposition~\ref{prop:invariance}, $f_\beta\big(\mathcal{G}_{u,v}(t + \delta)\big)$ depends on $\delta$ through the common factor $e^{-\beta\delta}$ applied to all node inputs, and
+\begin{equation}
+    \lim_{\delta \to \infty} f_\beta\big(\mathcal{G}_{u,v}(t + \delta)\big) = c_0 ,
+\end{equation}
+where $c_0$ is a constant that does not depend on the subgraph.
+\end{proposition}
+
+Proposition~\ref{prop:observable} is the counterpart of Proposition~\ref{prop:invariance}. With the decay, the structural evidence of a neighborhood is weighted by how recently it was active. As the neighborhood ages, its effect fades smoothly from full weight ($\delta = 0$) to a structure-free prior ($\delta \to \infty$) instead of remaining constant. When the nodes of a subgraph have different ages, the decay also changes their relative influence, so that the information mixed by attention comes mainly from recently active nodes.
+
+\subsubsection{Self-Exciting Process Interpretation}
+The weight in Eq.~\eqref{eq:decay} has the same form as the kernel of an exponential Hawkes process \cite{hawkes1971spectra}, the standard model for self-exciting event streams, in which every event temporarily makes further events more likely. In such a model, the conditional intensity of node $i$, i.e., its rate of new interactions at time $t$ given the entire past, is
+\begin{equation}
+    \phi_i(t) = \mu_i \, \psi(t) + \alpha_i \sum_{e \ni i,\; t_e < t} e^{-\beta (t - t_e)} .
+    \label{eq:hawkes}
+\end{equation}
+Here, $\mu_i$ is a background rate, $\psi(t)$ is a weekly activity profile (defined in Section~\ref{sec:hawkes_test}), and $\alpha_i$ sets how strongly each past interaction raises the rate. The ratio $\eta_i = \alpha_i / \beta$, called the branching ratio, is the expected number of interactions directly triggered by one interaction of node $i$. To connect this model to the link scorer, let $\xi_i(t) = \sum_{e \in E,\, i \in e} e^{-\beta (t - t_e)}$ be the excitation of node $i$ computed only from the interactions visible in the subgraph.
+
+\begin{proposition}[Decay as surviving excitation]
+\label{prop:markov}
+For every node $i$ with at least one incident edge,
+\begin{equation}
+    \xi_i(t) = w_i \, \xi_i(t_i)
+    \quad\text{and}\quad
+    w_i \le \xi_i(t) \le m_i w_i ,
+\end{equation}
+where $\xi_i(t_i)$ includes the interaction at $t_i$ and $m_i$ is the number of edges incident to $i$ in the subgraph.
+\end{proposition}
+
+Thus, $w_i$ is exactly the fraction of node $i$'s visible excitation that survives until the query, counted from its last interaction, and, up to a factor of at most $m_i$, it equals the current excitation itself. This multiplicative update is what allows exponential Hawkes processes to be computed recursively on streams \cite{ozaki1979maximum}. Under this model, the decay weights each node by how much of the excitation from its recent activity remains at query time.
+
+The same model also bounds how much history a temporally local view can ignore. The resulting bound is a temporal counterpart of SEAL's $\gamma$-decaying theory, and we refer to it as \emph{$\lambda$-decaying history truncation}.
+
+\begin{proposition}[$\lambda$-decaying history truncation]
+\label{prop:truncation}
+Suppose node $i$ has at most $N_\Delta$ interactions in any time window of length $\Delta$. Then the contribution of interactions older than a horizon $T$ to its excitation in Eq.~\eqref{eq:hawkes}, written with the decay factor ($e^{-\beta x} = \lambda^{x / \tau_{\text{scale}}}$), satisfies
+\begin{equation}
+    \sum_{e \ni i,\, t - t_e \ge T} \lambda^{(t - t_e) / \tau_{\text{scale}}} \le \frac{N_\Delta \, \lambda^{T / \tau_{\text{scale}}}}{1 - \lambda^{\Delta / \tau_{\text{scale}}}} .
+\end{equation}
+\end{proposition}
+
+The error from ignoring all interactions older than $T$ therefore shrinks as $\lambda^{T / \tau_{\text{scale}}} = 2^{-T/t_{1/2}}$, i.e., it halves with every half-life. For the target nodes, the bound applies directly to the truncated view used by the extraction, which keeps only their $n$ most recent interactions. The interactions it leaves out are older than those it keeps, so if the kept ones span an age of at least $T$, the omitted ones add at most the above bound to the node's excitation. Because the truncation is by count rather than by age, this guarantee holds only when the kept interactions do span such a horizon. For the other nodes, the extraction also omits interactions that are newer than the edge through which the node was reached (Section~\ref{sec:tgnseal}), so the bound does not cover them.
+
+\subsubsection{Testing for Self-Excitation}
+\label{sec:hawkes_test}
+This interpretation is meaningful only if the interaction streams are indeed self-exciting, i.e., if each interaction makes further interactions more likely in the near future. Bursts alone are not sufficient evidence. Email activity follows a strong daily and weekly rhythm, and such a rhythm produces bursts even when interactions do not influence each other \cite{malmgren2008poissonian}. We therefore test for self-excitation only \emph{after} accounting for the rhythm. To do so, we fit three nested models, each adding one mechanism to the previous one: a constant rate, a rate that follows the weekly rhythm, and a rate that also responds to past interactions through the exponential kernel. The last two models differ only in the kernel term, so any improvement from the second to the third can be attributed to self-excitation rather than to the rhythm.
+
+We use only the \emph{training split} of each benchmark, so that no validation or test information influences the design of the decay. For every node with at least 30 interactions in this split, we take the sequence of its interaction times $t_{i,1} < t_{i,2} < \dots < t_{i,N_i}$. Interactions of a node that share a timestamp, such as one email sent to several recipients, are merged into a single event, because they are one action rather than a chain of reactions.
+
+To describe the weekly rhythm, we use a profile $\psi(t)$ with one value for each of the $168$ hours of a week. Let $b(t) = \lfloor (t \bmod T_{\text{wk}}) / 3600 \rfloor \in \{0, \dots, 167\}$ be the hour-of-week bin of time $t$ (in seconds, with $T_{\text{wk}} = 604{,}800$\,s), and let $c_b$ be the number of training interactions in bin $b$, summed over all weeks and all nodes of the benchmark. Then
+\begin{equation}
+    \psi(t) = \frac{c_{b(t)} + 1}{\frac{1}{168} \sum_{b'=0}^{167} \left( c_{b'} + 1 \right)} ,
+    \label{eq:profile}
+\end{equation}
+where adding one to each count avoids zero rates in empty bins. The profile has mean one over the week. For example, $\psi(t) = 3$ means that interactions in that hour are three times as frequent as on average.
+
+Each model specifies the intensity $\phi_i(t)$ of node $i$, i.e., its expected number of interactions per unit time at time $t$, given its past:
+\begin{align}
+    \text{M0:}\quad & \phi_i(t) = \mu_i , \label{eq:m0}\\
+    \text{M1:}\quad & \phi_i(t) = \mu_i \, \psi(t) , \label{eq:m1}\\
+    \text{M2:}\quad & \phi_i(t) = \mu_i \, \psi(t) + \alpha_i \!\!\sum_{t_{i,r} < t}\!\! e^{-\beta (t - t_{i,r})} . \label{eq:m2}
+\end{align}
+M0 is a Poisson process with a constant rate. In M1, the rate follows the weekly rhythm, but interactions remain independent of each other. This seasonal Poisson model depends on the clock, not on the node's past. M2 is the Hawkes model of Eq.~\eqref{eq:hawkes}. Each past interaction adds $\alpha_i$ to the rate, and this extra rate decays with the same exponential kernel as the weight in Eq.~\eqref{eq:decay}. Since M1 is M2 with $\alpha_i = 0$ and M0 is M1 with $\psi(t) = 1$, comparing M1 with M0 measures the effect of the rhythm, and comparing M2 with M1 measures the effect of the kernel alone.
+
+To test whether excitation occurs on more than one time scale, we also extend M2 to a sum of $J$ exponential kernels, with decay rates $\beta_1 > \dots > \beta_J$ shared by all nodes:
+\begin{equation}
+    \phi_i(t) = \mu_i \, \psi(t) + \sum_{j=1}^{J} \alpha_{i,j} \!\!\sum_{t_{i,r} < t}\!\! e^{-\beta_j (t - t_{i,r})} , \quad J \in \{1, 2, 3\},
+    \label{eq:multiexp}
+\end{equation}
+where component $j$ has half-life $t_{1/2,j} = \ln 2 / \beta_j$ and branching ratio $\eta_{i,j} = \alpha_{i,j} / \beta_j$. We use this multi-exponential model only to describe the time scales present in the data. The decay itself uses the single kernel of Eq.~\eqref{eq:decay}, whose rate we match to the slow component, the only one that still varies over the ages of most nodes in the subgraph (Section~\ref{sec:results_hawkes}).
+
+A slow component can also arise without any excitation if a node's activity level changes over months. A node that is busy in one month and quiet in the next produces clusters that resemble a slow echo. As a control, we refit Eq.~\eqref{eq:multiexp} with a drifting baseline, in which $\mu_i$ is replaced by a separate rate for each window of 30 days (and, in a second run, 90 days). A slow component that remains supported under this baseline cannot be explained by changing activity levels.
+
+We fit all models by maximum likelihood on the training split. The rates $\mu_i$ and excitation strengths $\alpha_{i,j}$ are fitted per node, whereas the decay rates $\beta_j$ are shared by all nodes of a benchmark and are found by profile likelihood over a logarithmic grid of half-lives from one minute to 60 days, which also gives their 95\% confidence intervals. Because a richer model always fits at least as well as a simpler one nested within it, we compare models with the Akaike information criterion (AIC), which charges for every added parameter. We report $\Delta\text{AIC}$ as the AIC of the richer model minus that of the simpler one, so a negative $\Delta\text{AIC}$ means that the added mechanism improves the fit by more than its extra parameters can explain. Since a model can win every comparison and still describe the data poorly, we also check the fit itself with the time-rescaling theorem \cite{brown2002time}. It rescales each inter-event time to the number of interactions that the model expected in that interval, and these rescaled inter-event times follow a unit exponential distribution if the model is correct. We report their Kolmogorov--Smirnov (KS) distance from this distribution, where $0$ indicates a perfect fit. As a simple description of the raw data, we report the burstiness $B$ of the inter-event times \cite{goh2008burstiness}, which is $0$ for a Poisson process and positive for a bursty stream. Appendix~\ref{app:hawkes} gives the likelihood, the confidence intervals, AIC, the time-rescaling check, and $B$ in full.
+
+Before applying this procedure to the benchmarks, we validated it on synthetic streams with known parameters. It recovered the decay rate and branching ratio of a simulated Hawkes process, and it found no self-excitation in a stream generated by the seasonal Poisson model M1, which is bursty but has no excitation. We call the streams self-exciting if, on every benchmark, M2 is preferred over M1 by AIC and also has a smaller KS distance. We consider a component of the multi-exponential kernel genuine if it is preferred by AIC and remains supported under the drifting baseline. Section~\ref{sec:results_hawkes} reports the results.
+
+\subsection{Density-Aware Focal Loss}
+\label{sec:focal}
+
+\subsubsection{Motivation}
+In link prediction, many sampled negatives are easy. Their endpoints are far apart in the graph, and the model quickly learns to reject them. BCE gives every prediction the same weight, so the summed loss of thousands of easy negatives can dominate the gradient and prevent the model from learning finer structural patterns. Focal loss \cite{lin2017focal} addresses this by multiplying BCE by $(1 - p_t)^\gamma$, where $p_t$ is the predicted probability of the true class. When the model is confident and correct ($p_t \to 1$), this factor drives the loss of the example toward zero, so the gradient comes mostly from hard examples.
+
+In preliminary experiments, however, a single fixed $\gamma$ performed poorly. Real-world graphs are structurally uneven. Active hub nodes sit inside dense subgraphs, whereas low-degree nodes sit in sparse, isolated ones. We therefore let the focusing strength depend on the local structure of each candidate link. In a dense subgraph, negative pairs are surrounded by many interactions and are hard to distinguish from true links, so the loss should behave like BCE ($\gamma \approx 0$). In a sparse subgraph, most negatives are trivial, and strong focusing (e.g., $\gamma \approx 2$) is needed to keep them from flooding the gradient.
+
+\subsubsection{Formulation}
+For a candidate link $i$ with label $y_i \in \{0, 1\}$ and predicted probability $p_i = \sigma(\ell_i)$, where $\ell_i$ is the logit of the link scorer, let $p_{t,i} = p_i$ if $y_i = 1$ and $p_{t,i} = 1 - p_i$ otherwise. The loss of sample $i$ is
+\begin{equation}
+\mathcal{L}_{\text{focal},i} = -\alpha_{t,i} \, (1 - p_{t,i})^{\gamma_i} \log p_{t,i},
+\label{eq:focal}
+\end{equation}
+where $\alpha_{t,i} = \alpha$ for positives and $1 - \alpha$ for negatives is a class-balancing factor. We use $\alpha = 0.5$, so both classes are weighted equally. With $\gamma_i = 0$, Eq.~\eqref{eq:focal} reduces to BCE, up to the constant factor $\alpha$. Unlike the original focal loss, which uses one $\gamma$ for all samples, we set the focusing parameter $\gamma_i$ separately for each sample from its local subgraph edge density $D_{\text{local},i}$ (Eq.~\eqref{eq:dlocal}), using a smooth, decreasing (flipped) sigmoid:
+\begin{equation}
+\gamma_i = \gamma_{\min} + (\gamma_{\max} - \gamma_{\min}) \cdot \Big(1 - \sigma\big(s \cdot (D_{\text{local},i} - d_0)\big)\Big),
+\end{equation}
+where the slope $s$ controls the sharpness of the transition and $d_0$ sets its location. Because $D_{\text{local},i}$ can exceed $1$ during intense bursts, the mapping must remain well behaved for large values. For $D_{\text{local},i} \gg d_0$, the sigmoid saturates and $\gamma_i$ smoothly approaches $\gamma_{\min}$, so very dense bursts fall back to BCE without numerical problems. In all experiments (Table~\ref{tab:ap_ablation}), we use $s = 10$, $d_0 = 0.5$, $\gamma_{\min} = 0$, and $\gamma_{\max} = 2$ (Fig.~\ref{fig:gamma_mapping}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\columnwidth]{images/focal_gamma_mapping_academic.pdf}
+\caption{Mapping from the local subgraph edge density $D_{\text{local}}$ to the focal parameter $\gamma$ ($d_0 = 0.5$, $s = 10$). Sparse subgraphs receive strong focusing, while dense subgraphs fall back to BCE ($\gamma \approx 0$).}
+\label{fig:gamma_mapping}
+\end{figure}
+
+\subsection{Attention-Based Memory Message Aggregation}
+\label{sec:attn_aggr}
+
+With last-message aggregation (Section~\ref{sec:related_memory}), a node $u$ that receives several messages within a batch updates its memory using only the message associated with the most recent interaction, $\mathbf{m}_u(t_{\text{last}})$. This rule is inexpensive, but it discards the other pending messages and their contextual and temporal information.
+
+Let $\mathcal{M}_u^{(b)} = \{\mathbf{m}_{u,1}, \ldots, \mathbf{m}_{u,n_u^{(b)}}\}$ denote the raw messages for node $u$ that remain pending when batch $b$ begins. These messages were generated by previously processed interactions and have not yet been incorporated into the node's memory. The memory state used to compute the embeddings for batch $b$ is obtained by aggregating these pending messages; messages generated by the current batch are not part of this set.
+
+Each raw message $\mathbf{m}_{u,j}$ concatenates the memory states of the two endpoints, the edge features, and a TGN time encoding:
+\[
+\mathbf{m}_{u,j}
+=
+\left[
+\mathbf{s}_u
+\Vert
+\mathbf{s}_{v_j}
+\Vert
+\mathbf{e}_j
+\Vert
+\phi_{\mathrm{TGN}}(\Delta t_{u,j})
+\right],
+\]
+where $v_j$ is the other endpoint of the interaction, $\mathbf{e}_j$ denotes its edge features, and $\phi_{\mathrm{TGN}}$ is the time encoder. The elapsed time is measured from the node's last memory update before the current batch:
+$\Delta t_{u,j} = t_j - t_u^{\mathrm{prev},b}$,
+where $t_j$ is the interaction timestamp and $t_u^{\mathrm{prev},b}$ is the timestamp of node $u$'s last memory update before batch $b$. Thus, later interactions in the same batch have larger $\Delta t_{u,j}$; the time difference is not measured backward from the end of the burst.
+
+If $d_{\mathrm{mem}}$, $d_{\mathrm{edge}}$, and $d_{\mathrm{time}}$ denote the dimensions of the memory, edge-feature, and time-encoding vectors, respectively, the raw-message dimension is
+$d_m = 2d_{\mathrm{mem}} + d_{\mathrm{edge}} + d_{\mathrm{time}}$.
+The time-encoding dimension is the output dimension of the TGN time encoder.
+
+A small MLP scores each pending message. It first projects the $d_m$-dimensional message to a hidden representation of width $d_h = d_m/2$, applies a ReLU, and projects the result to a scalar:
+\begin{equation}
+g_{u,j}^{(b)} =
+\mathbf{W}_2
+\max\!\left(0, \mathbf{W}_1 \mathbf{m}_{u,j} + \mathbf{b}_1\right)
++ b_2,
+\end{equation}
+where $\mathbf{W}_1 \in \mathbb{R}^{d_h \times d_m}$ and
+$\mathbf{W}_2 \in \mathbb{R}^{1 \times d_h}$.
+
+A softmax over the pending messages of the same node turns these scores into normalized weights:
+\begin{equation}
+\pi_{u,j}^{(b)} =
+\frac{\exp(g_{u,j}^{(b)})}
+{\sum_{r=1}^{n_u^{(b)}} \exp(g_{u,r}^{(b)})},
+\end{equation}
+and the aggregated message is their weighted sum:
+\begin{equation}
+\bar{\mathbf{m}}_u^{(b)} =
+\sum_{j=1}^{n_u^{(b)}} \pi_{u,j}^{(b)} \mathbf{m}_{u,j}.
+\end{equation}
+
+Because the aggregator weights all pending messages, it can combine their different contents and elapsed-time encodings instead of retaining only the latest one. The MLP can therefore learn which messages are more informative based on their content and timing, rather than relying only on their order. The normalized weighted sum is, however, a content- and time-weighted average, not an explicit representation of burst cardinality: since the weights sum to one, duplicating an identical message any number of times leaves the aggregate unchanged. Consequently, the aggregator captures the relative context of pending messages but does not independently encode their number.
+
+The aggregated message $\bar{\mathbf{m}}_u^{(b)}$ is assigned the timestamp of the most recent original interaction among the aggregated messages. To preserve causality, messages generated from the current batch are buffered for a subsequent memory update only after the current-batch node embeddings have been computed. Although this buffering takes place before the decoder evaluates the batch, the decoder uses the already computed embeddings and does not consume the newly buffered messages.
+\subsection{Reciprocity-Aware Online Subgraph Caching}
+\label{sec:caching}
+
+\subsubsection{Intuition: Reciprocity and Temporal Locality}
+Human communication is reciprocal. An email is often answered, a message receives a response, and a phone call is often returned. In email, instant messaging, and telephone networks, this creates strong temporal locality. When node $u$ sends a message to $v$ at time $t_1$, $v$ is likely to reply with $(v \to u, t_1 + \Delta t)$ shortly afterwards. Since little time passes between the two events, the $k$-hop neighborhoods of $u$ and $v$ barely change, and the enclosing subgraph needed to score the reply is almost the same as the one already built for the original message.
+
+Subgraph-based link predictors ignore this and rebuild the enclosing subgraph from scratch for every event. We instead exploit it. The neighborhoods extracted for $(u \to v)$ are stored in per-node caches $\mathcal{C}_u(t)$ and $\mathcal{C}_v(t)$, and the subgraph for the reply $(v \to u)$ is built from the union of these cached neighborhoods instead of rerunning the extraction.
+
+\subsubsection{Problem Formulation}
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{T})$ be a CTDG in which events $e = (u, v, t) \in \mathcal{E}$ arrive in order at times $t \in \mathcal{T}$, between a source node $u \in \mathcal{V}$ and a target node $v \in \mathcal{V}$. To score a candidate link $(u, v)$ at time $t$, the $k$-hop extraction builds the enclosing subgraph $\mathcal{G}_{u,v}^{(k)}(t)$ from the events observed before $t$ with the sampled temporal BFS of Section~\ref{sec:tgnseal} ($n = 10$ neighbors per hop), at a cost of $O(n^k)$ neighbor lookups per candidate link. Because this extraction is repeated for every candidate link, it is a natural target for reuse. The goal of the cache is to answer most endpoint lookups from small per-node buffers instead of rerunning the extraction, while keeping the returned subgraph $\hat{\mathcal{G}}_{u,v}^{(k)}(t)$ close to the one the extraction would produce.
+
+\subsubsection{Flat Time-To-Live Cache}
+The simpler design, the \emph{Flat Cache}, keeps one bounded first-in-first-out (FIFO) queue $\mathcal{C}_u(t)$ of capacity $C_{\max}$ for each node $u \in \mathcal{V}$. New edges are appended at the tail, and when the queue is full, the oldest edge is removed from the head. Appendix~\ref{app:cache_impl} describes how the buffers are implemented.
+
+\paragraph{Inactivity-Based Time-To-Live}
+Freshness is tracked per node, not per edge. Each node cache $\mathcal{C}_x$ has a single freshness timestamp $\rho_x$, and a lookup for $x$ at time $t$ is a \emph{cache hit} only if the time since $\rho_x$ lies within the time-to-live (TTL) horizon $\tau_{\text{TTL}}$:
+\begin{equation}
+0 \le t - \rho_x \le \tau_{\text{TTL}}.
+\end{equation}
+The timestamp $\rho_x$ is set to $t$ when $\mathcal{C}_x$ is rebuilt after a miss, and to the event time whenever a new edge is pushed into $\mathcal{C}_x$. A hit does not change $\rho_x$. Individual edges are never removed because of their age. They leave the cache only through FIFO eviction or when the whole node cache is rebuilt. The horizon $\tau_{\text{TTL}}$ therefore limits how long a node's cache can remain inactive before it is rebuilt, not the age of the edges it stores. If a node's neighborhood keeps receiving pushes more often than every $\tau_{\text{TTL}}$, its cache never expires and can hold edges older than $\tau_{\text{TTL}}$.
+
+A \emph{cache miss} occurs when $x$ has no cache yet or its cache is stale. In that case, the $k$-hop extraction is run from $x$, and $\mathcal{C}_x$ is rebuilt from its output. The rebuild brings the cache back in line with the true topology and limits how far it can drift, but it is also subject to the capacity limit, so the lookup returns the contents of the bounded buffer(s) rather than the raw extraction. The two endpoints of a candidate link are looked up independently, so $u$ may hit while $v$ misses, in which case only $\mathcal{C}_v$ is rebuilt. For this reason, we define the \emph{cache hit rate} as the fraction of per-endpoint lookups served from the cache, not the fraction of candidate links. Fig.~\ref{fig:cache_retrieval} gives the full procedure.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.95\columnwidth}
+\begin{algorithmic}[1]
+\REQUIRE Candidate link $(u, v, t)$, node caches $\mathcal{C}_x$ with freshness timestamps $\rho_x$, horizon $\tau_{\text{TTL}}$
+\ENSURE Enclosing subgraph $\hat{\mathcal{G}}_{u,v}^{(k)}(t)$
+\STATE $\hat{\mathcal{E}} \leftarrow \emptyset$
+\FOR{each endpoint $x \in \{u, v\}$}
+    \IF{$\mathcal{C}_x$ exists \AND $0 \le t - \rho_x \le \tau_{\text{TTL}}$}
+        \STATE $\hat{\mathcal{E}} \leftarrow \hat{\mathcal{E}} \cup \mathcal{C}_x$ \COMMENT{hit, $\rho_x$ unchanged}
+    \ELSE
+        \STATE Rebuild $\mathcal{C}_x$ from $\textsc{Extract}_k(x, t)$ \COMMENT{miss, capacity-truncated}
+        \STATE $\rho_x \leftarrow t$
+        \STATE $\hat{\mathcal{E}} \leftarrow \hat{\mathcal{E}} \cup \mathcal{C}_x$
+    \ENDIF
+\ENDFOR
+\RETURN subgraph formed by the unique edges of $\hat{\mathcal{E}}$
+\end{algorithmic}
+\end{minipage}
+\caption{Cache-assisted enclosing subgraph retrieval. Each endpoint is looked up independently, and a fresh cache counts as a hit even if it is empty. $\textsc{Extract}_k$ is the $k$-hop temporal extraction ($n$ most recent neighbors per hop), and edges are deduplicated by edge index before scoring. Section~\ref{sec:buffer_mgmt} describes cache maintenance after each batch.}
+\label{fig:cache_retrieval}
+\end{figure}
+
+\paragraph{Cache Bloat}
+Because all edges share one FIFO buffer regardless of their hop distance, the Flat Cache suffers from \emph{cache bloat} in dense or bursty networks: a burst of edges at one hop distance evicts the edges at the other, and a rebuild from an extraction larger than $C_{\max}$ can lose the hop balance of the extracted tree (Appendix~\ref{app:cache_impl}).
+
+\subsubsection{Hop-Partitioned Layered Cache}
+To avoid cache bloat, the \emph{Hop-Partitioned Layered Cache} (or simply \emph{Layered Cache}) splits the cache of each node $u \in \mathcal{V}$ into independent FIFO buffers, one per hop:
+\begin{equation}
+\mathcal{C}_u(t) = \left\{ \mathcal{C}_u^{(1)}(t), \mathcal{C}_u^{(2)}(t), \dots, \mathcal{C}_u^{(k)}(t) \right\},
+\end{equation}
+where each layer $\ell \in \{1, \dots, k\}$ is a bounded FIFO buffer with its own capacity $C_\ell$. With $k = 2$, there are two layers. Layer $\ell$ holds the edges incident to nodes at distance $\ell-1$ from $u$. Keeping direct interactions in $\mathcal{C}_u^{(1)}(t)$ separate from multi-hop traffic in $\mathcal{C}_u^{(2)}(t)$ confines each burst to the layer where it occurs, so 1-hop bursts cannot evict 2-hop context, and vice versa. For the same reason, truncation during a rebuild affects only the layer that overflows, and the hop balance of the extracted tree is largely preserved. When a node moves from the 2-hop to the 1-hop neighborhood of $u$, its Layer~2 entries are kept rather than purged (\emph{node inter-freezing}, Appendix~\ref{app:cache_impl}).
+
+\subsubsection{Cache Maintenance}
+\label{sec:buffer_mgmt}
+
+After each batch, every new edge $(a, b, t')$ is pushed into the fresh caches of the nodes whose $k$-hop extraction it can enter, which we find with a $(k-1)$-hop temporal neighbor expansion from $\{a, b\}$, and each push resets the freshness timestamp of the receiving cache to $t'$ (Appendix~\ref{app:cache_impl}).
+
+\subsubsection{Calibrating Cache Lifetime and Capacity}
+\label{sec:cache_calibration}
+
+We measure how well a cached subgraph reproduces the subgraph returned by the $k$-hop extraction by its \emph{structural fidelity}, an $F_2$ score of edge-level precision and recall that weights recall more heavily, because a missing edge likely harms a subgraph-based predictor more than an extra one (Appendix~\ref{app:cache}).
+
+\paragraph{Limitations of a Fixed Horizon}
+The simplest choice is a fixed horizon for every dataset, such as $\tau_{\text{TTL}} = 86{,}400$~s (one day). A fixed value, however, ignores how fast each network interacts. Even across our four email departments, the median reply time ranges from about $10.7$ to $46.2$ hours (Table~\ref{tab:optimal_capacity_sweeps} in Appendix~\ref{app:cache}). When $\tau_{\text{TTL}}$ is long relative to the pace of a network, node caches rarely remain inactive long enough to expire, and pushes keep resetting $\rho_x$ for active nodes. Since a miss is the only event that rebuilds a cache from the $k$-hop extraction, few misses let the cache contents drift away from the reference subgraph.
+
+\paragraph{Dynamic Median (P50) Pair Reply Time}
+We therefore set the horizon per dataset, based on the reciprocity that motivates the cache. For each interaction $(u \to v, t)$ that is later answered, the pair reply time is the delay until the first interaction in the opposite direction:
+\begin{equation}
+\Delta t_{uv} = \min \left\{ t' - t \;\middle|\; (v, u, t') \in \mathcal{E},\; t' > t \right\}.
+\end{equation}
+The horizon is the median of this distribution, $\tau_{\text{TTL}} = \Delta t_{P50}$. A node that has been inactive for longer than a typical reply delay is unlikely to be in an ongoing exchange, so its cached neighborhood is unlikely to be reused by a reply, and it is rebuilt from the $k$-hop extraction on its next lookup. Nodes that remain active within this horizon continue to be served from, and updated in, their caches.
+
+\paragraph{Capacity Selection}
+A node's buffer holds the output of its last rebuild plus every edge pushed into it since then, and it is rebuilt only after more than $\tau_{\text{TTL}}$ without a push. The buffer therefore grows while a node remains active, and FIFO eviction occurs only when the rebuilt extraction plus the subsequent pushes exceed the capacity. The rebuilt extraction itself has at most about $n + n^2$ edges for $k = 2$ ($110$ edges for $n = 10$). When we sweep the capacity ($C_{\max}$ for the Flat Cache and $C_1$ for the Layered Cache) under the dynamic horizon, $F_2$ first rises sharply and then levels off (Fig.~\ref{fig:plateau} in Appendix~\ref{app:cache}). The plateau begins once the capacity exceeds the number of edges that most nodes collect between two inactivity-triggered rebuilds, beyond which extra capacity is rarely used. We choose the smallest capacity at the start of the plateau, which keeps extraction latency low without sacrificing structural fidelity. For the Layered Cache, we do not sweep the 2-hop capacity separately but set $C_2 = \operatorname{round}(C_1 M)$, where the \emph{temporal branching factor} $M$ is the ratio of the peak (95th-percentile) active 2-hop edge volume to the peak active 1-hop edge volume within $\tau_{\text{TTL}}$, estimated in one pass over the stream (Appendix~\ref{app:cache}). The 2-hop buffer is thus sized for how fast active neighborhoods grow with hop depth during peak traffic, when cache bloat occurs. With the selected capacities, both caches reach an $F_2$ of $0.85$ to $0.88$ on all four departments, and the hit rate changes by less than $0.25$ percentage points across the capacity sweep, because hits depend only on the freshness timestamps (Appendix~\ref{app:cache}).
+
+\subsubsection{Flat versus Layered Caching}
+The two designs reach almost the same hit rate, because hits and misses depend only on the freshness timestamps $\rho_x$, which both designs update identically. They differ in the structure they retain. On a rebuild, the Flat Cache truncates the extraction in one shared buffer, whereas the Layered Cache confines truncation to individual layers. During maintenance, the Flat Cache loses older multi-hop edges through FIFO eviction, whereas in the Layered Cache, 2-hop edges no longer compete with 1-hop edges for space. We evaluate both variants as separate configurations in Section~\ref{sec:results}.
+
+%%==================================%%
+%% Results
+%%==================================%%
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Data.} We use the four department-level streams (Email Dept 1--4) of the email-Eu-core-temporal network \cite{paranjape2017motifs} from the Stanford Network Analysis Project (SNAP) collection \cite{snapnets}. They contain $309$, $162$, $89$, and $142$ nodes and $61{,}046$, $46{,}772$, $12{,}216$, and $48{,}141$ timestamped emails, collected over about $803$ days. As in TGN-SEAL \cite{sajadi2026hybrid}, each stream is split chronologically into training, validation, and test sets at the $70\%$ and $85\%$ quantiles of its timestamps. For the inductive setting, we select with a fixed seed a number of nodes equal to $10\%$ of all nodes, among those that interact at least once in the validation or test period, and remove all of their interactions from the training set. The inductive validation edges are the validation edges with at least one endpoint that never appears in the training set. Each positive event is paired with one negative destination, drawn uniformly from the destinations of the training set during training and from those of the whole stream during evaluation. Evaluation negatives use fixed seeds, so every configuration is evaluated on the same negatives.
+
+\textbf{Training.} The TGN part uses a $172$-dimensional memory, a GRU memory updater, an identity message function, and the identity embedding. All models are trained with Adam (learning rate $10^{-4}$, batch size $200$, gradient clipping at norm $1$) for at most $50$ epochs, with early stopping on transductive validation AP and a patience of five epochs. Only $2$ of the $220$ runs reached the epoch limit. Enclosing subgraphs use $k = 2$ hops and the $n = 10$ most recent neighbors per hop. The Dense Transformer has $L = 2$ layers, $2$ attention heads, a model width of $172$ (equal to the memory size), a feed-forward width of $32$, and an MLP readout with $32$ hidden units. Dropout is $0.1$ everywhere. The focal loss uses the settings of Section~\ref{sec:focal}.
+
+\textbf{Ablation protocol.} We evaluate the components in an ablation study. All components except the vectorized DRNL are evaluated on top of the Dense Transformer link scorer, because the decay acts on its inputs and $D_{\text{local}}$, which sets the focal loss, is computed inside it. Whether the other components also help the DGCNN or other link scorers remains to be tested.
+
+\textbf{Metrics.} We follow the evaluation protocol of TGN-SEAL \cite{sajadi2026hybrid}. In each run, the Average Precision (AP) on the validation split is computed after every training epoch, separately for transductive and inductive (new-node) edges, and then averaged over all epochs of the run. Appendix~\ref{app:details} gives the measurement definitions, the reproduction check of the baseline, and the hardware and software used.
+
+\subsection{Computational Efficiency}
+\label{sec:results_efficiency}
+
+We measured the training time of one epoch, the per-link preprocessing latency and cache hit rate (Table~\ref{tab:extraction_latency}), and the DRNL latency per subgraph. Together, they yield a breakdown of the epoch time (Table~\ref{tab:epoch_breakdown}). The full epoch times and per-subgraph DRNL latencies of every configuration are given in Tables~\ref{tab:epoch_time} and~\ref{tab:drnl_latency} in Appendix~\ref{app:extra}.
+
+\textbf{Epoch time.} Replacing the DGCNN and the sparse DRNL with the Dense Transformer and the vectorized DRNL shortens an epoch by $21$--$25\%$ (Table~\ref{tab:epoch_breakdown}). A cache adds only a small further saving of $1.1$--$4.7\%$ relative to the uncached Dense Transformer (Table~\ref{tab:epoch_time}), so the total saving with the Flat Cache is $24$--$29\%$.
+
+\textbf{Where the training time goes.} Multiplying the per-link latencies of Table~\ref{tab:extraction_latency} by the number of links per epoch gives the breakdown in Table~\ref{tab:epoch_breakdown}. In TGN-SEAL, per-link preprocessing takes $87$--$89\%$ of each epoch, and DRNL alone takes $38$--$40\%$. The labeling time saved by the vectorized DRNL matches the measured drop in epoch time almost exactly (e.g., $40.2$\,s and $40.6$\,s on Dept 1), so nearly the entire speedup comes from faster labeling. The rest of the epoch (TGN embeddings, memory updates, the link scorer, and the optimizer step) grows by only $0.3$--$0.6$\,s with the Dense Transformer, which therefore does not make training faster by itself. The same accounting also predicts the savings of the cache. The lower per-link latency of the Flat Cache adds up to $0.9$--$4.3$\,s per epoch, close to the measured $1.0$--$3.8$\,s.
+
+\begin{table*}[htbp]
+\caption{Epoch-Time Breakdown (s per Epoch, Share of the Epoch in Parentheses). \emph{Per-Link Preprocessing} Is the Per-Link Latency of Table~\ref{tab:extraction_latency} Times $400$ Links per Step and the Number of Steps per Epoch ($177$, $111$, $34$, $117$, $172$, and $197$, in Column Order). \emph{DRNL} Is the Corresponding Part of Table~\ref{tab:drnl_latency} (Appendix~\ref{app:extra}). \emph{Rest} Is the Remainder of the Epoch (TGN Embeddings, Memory Updates, Link Scorer, and Optimizer Step).}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Component} & \textbf{Email Dept 1} & \textbf{Email Dept 2} & \textbf{Email Dept 3} & \textbf{Email Dept 4} & \textbf{CollegeMsg} & \textbf{Calls} \\
+\hline
+ & Epoch & $173.5$ & $104.9$ & $32.5$ & $112.2$ & $369.0$ & $174.6$ \\
+Baseline TGN-SEAL & Per-link preprocessing & $151.2$ ($87\%$) & $90.7$ ($87\%$) & $29.1$ ($89\%$) & $97.3$ ($87\%$) & $148.3$ ($40\%$) & $144.4$ ($83\%$) \\
+(DGCNN + Sparse DRNL) & \quad of which DRNL & $66.8$ ($38\%$) & $41.7$ ($40\%$) & $13.0$ ($40\%$) & $44.4$ ($40\%$) & $69.0$ ($19\%$) & $76.0$ ($44\%$) \\
+ & Rest & $22.3$ ($13\%$) & $14.1$ ($13\%$) & $3.5$ ($11\%$) & $14.9$ ($13\%$) & $220.7$ ($60\%$) & $30.2$ ($17\%$) \\
+\hline
+ & Epoch & $132.9$ & $78.8$ & $25.8$ & $83.9$ & $332.5$ & $123.3$ \\
+Dense Transformer & Per-link preprocessing & $110.0$ ($83\%$) & $64.4$ ($82\%$) & $21.8$ ($85\%$) & $68.6$ ($82\%$) & $112.6$ ($34\%$) & $92.2$ ($75\%$) \\
+(Vectorized DRNL, No Cache) & \quad of which DRNL & $26.6$ ($20\%$) & $16.5$ ($21\%$) & $5.9$ ($23\%$) & $16.9$ ($20\%$) & $31.1$ ($9\%$) & $25.5$ ($21\%$) \\
+ & Rest & $22.9$ ($17\%$) & $14.4$ ($18\%$) & $4.0$ ($15\%$) & $15.3$ ($18\%$) & $220.0$ ($66\%$) & $31.2$ ($25\%$) \\
+\hline
+\end{tabular}%
+}
+\label{tab:epoch_breakdown}
+\end{center}
+\end{table*}
+
+\textbf{Per-link preprocessing and the cache.} The cache saves little time even though it serves most lookups. The per-link latency (Table~\ref{tab:extraction_latency}) covers the whole construction of a labeled enclosing subgraph: neighborhood retrieval, removal of duplicate edges, node relabeling, computation of node timestamps, and DRNL labeling. Both caches serve about two-thirds of the endpoint lookups, yet, excluding DRNL, they lower the per-link cost by only $6$--$8\%$ (Flat) and $4$--$6\%$ (Layered). The Layered Cache is slightly slower than the Flat Cache because it must assemble several buffers. The savings are small because a hit replaces only the neighborhood retrieval, whereas deduplication, relabeling, and node timestamps still run for every link. With $n = 10$ neighbors per hop and $k = 2$, the sampled retrieval is a bounded number of binary-search lookups and therefore only a small part of the per-link cost. A hit can even return more edges than the extraction it replaces, because cached buffers grow with every push, which enlarges the subgraph that has to be built afterwards. Pushing new edges into the caches is cheap ($0.011$--$0.015$\,ms per event). Thus, although TGN-SEAL attributes its overhead to subgraph extraction and processing \cite{sajadi2026hybrid}, at this scale the cost lies in labeling and subgraph construction rather than in neighborhood retrieval, and the cache matters mainly through its effect on accuracy (Section~\ref{sec:results_ablation}). Whether caching saves more for deeper ($k = 3$) or wider subgraphs, for which TGN-SEAL reports $2.7\times$ longer epochs than for $k = 2$ \cite{sajadi2026hybrid}, remains to be tested.
+
+\begin{table*}[htbp]
+\caption{Per-Link Structural Preprocessing Latency (ms, Mean $\pm$ Std over 5 Runs) and Cache Hit Rate (\% of Endpoint Lookups). \emph{Total} Is the Measured Time to Build One Labeled Enclosing Subgraph, Including Neighborhood Retrieval (On-the-Fly BFS or Cache Lookup), Subgraph Construction (Edge Deduplication, Node Relabeling, and Node Timestamps), and DRNL Labeling. \emph{Excluding DRNL} Subtracts the DRNL Latency of Table~\ref{tab:drnl_latency} (Appendix~\ref{app:extra}) Measured in the Same Runs. A Dash Indicates a Configuration That Was Not Evaluated.}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
+\hline
+\textbf{Metric} & \textbf{Configuration} & \textbf{Email Dept 1} & \textbf{Email Dept 2} & \textbf{Email Dept 3} & \textbf{Email Dept 4} & \textbf{CollegeMsg} & \textbf{Calls} \\
+\hline
+ & Baseline (BFS + Sparse DRNL) & $2.135 \pm 0.002$ & $2.044 \pm 0.003$ & $2.137 \pm 0.001$ & $2.079 \pm 0.003$ & $2.156 \pm 0.022$ & $1.833 \pm 0.004$ \\
+Total & No Cache (BFS + Vectorized DRNL) & $1.554 \pm 0.001$ & $1.450 \pm 0.001$ & $1.602 \pm 0.003$ & $1.465 \pm 0.000$ & $1.636 \pm 0.010$ & $1.170 \pm 0.001$ \\
+ & Flat Cache + Vectorized DRNL & $1.493 \pm 0.000$ & $1.381 \pm 0.001$ & $1.536 \pm 0.002$ & $1.377 \pm 0.001$ & -- & -- \\
+ & Layered Cache + Vectorized DRNL & $1.520 \pm 0.001$ & $1.387 \pm 0.001$ & $1.523 \pm 0.001$ & $1.399 \pm 0.001$ & -- & -- \\
+\hline
+ & Baseline (BFS) & $1.192 \pm 0.001$ & $1.104 \pm 0.001$ & $1.181 \pm 0.001$ & $1.131 \pm 0.001$ & $1.153 \pm 0.012$ & $0.868 \pm 0.002$ \\
+Excluding DRNL & No Cache (BFS) & $1.179 \pm 0.000$ & $1.079 \pm 0.001$ & $1.167 \pm 0.001$ & $1.105 \pm 0.000$ & $1.184 \pm 0.007$ & $0.846 \pm 0.000$ \\
+ & Flat Cache & $1.111 \pm 0.000$ & $1.011 \pm 0.000$ & $1.091 \pm 0.001$ & $1.012 \pm 0.000$ & -- & -- \\
+ & Layered Cache & $1.137 \pm 0.000$ & $1.016 \pm 0.000$ & $1.098 \pm 0.001$ & $1.037 \pm 0.000$ & -- & -- \\
+\hline
+Hit rate (\%) & Flat Cache & $66.88 \pm 0.01$ & $65.17 \pm 0.01$ & $64.58 \pm 0.01$ & $64.95 \pm 0.01$ & -- & -- \\
+ & Layered Cache & $66.88 \pm 0.01$ & $65.18 \pm 0.01$ & $64.57 \pm 0.02$ & $64.95 \pm 0.01$ & -- & -- \\
+\hline
+\end{tabular}%
+}
+\label{tab:extraction_latency}
+\end{center}
+\end{table*}
+
+\textbf{DRNL latency.} The dense implementation lowers the DRNL latency per subgraph by $53$--$62\%$ on all datasets and cache configurations, from $0.94$--$0.96$\,ms to $0.36$--$0.45$\,ms (Table~\ref{tab:drnl_latency} in Appendix~\ref{app:extra}).
+
+\textbf{Attention.} Attention takes only a small part of the epoch. Even at the largest possible padded subgraph size ($222$ nodes for $k = 2$ and $n = 10$), the attention of both layers (forward and backward) takes at most $2.4\%$ of the epoch, so a fused kernel such as FlashAttention \cite{dao2022flashattention} could save very little (Appendix~\ref{app:details}).
+
+\textbf{Memory.} The cost of the Dense Transformer is memory. Without a cache, its padded tensors need $3.5$--$5.2$ times the peak GPU memory of the DGCNN ($356$--$590$\,MB versus $98$--$128$\,MB), and a cache raises the peak further on Dept 1, 3, and 4, to at most $720$\,MB. These values remain far below the memory of current GPUs.
+
+\subsection{Self-Excitation of the Interaction Streams}
+\label{sec:results_hawkes}
+
+We now report the test of Section~\ref{sec:hawkes_test}, namely whether the benchmark streams are self-exciting and on which time scales. Between 57 and 173 nodes per benchmark met the inclusion criterion of at least 30 training interactions. Table~\ref{tab:hawkes_nested} compares the nested models. The time scales of the multi-exponential kernel (Table~\ref{tab:hawkes_scales}) and the profile likelihood of its slowest component (Fig.~\ref{fig:hawkes_slow}) are given in Appendix~\ref{app:extra}.
+
+\begin{table*}[htbp]
+\caption{Nested Model Comparison on the Training Split. $B$: Burstiness of Node Inter-Event Times ($0$ for a Poisson Process). $\Delta$AIC (Rhythm): Seasonal Poisson M1 versus Constant-Rate Poisson M0. $\Delta$AIC (Kernel): Hawkes M2 versus Seasonal Poisson M1, Which Differ Only by the Exponential Kernel. Negative Values Favor the Richer Model. KS: Kolmogorov--Smirnov Distance of the Rescaled Inter-Event Times from $\operatorname{Exp}(1)$ ($0$ Is a Perfect Fit) for M0, M1, M2, and the Three-Exponential Kernel. $t_{1/2}$ and $\bar{\eta}$: Half-Life and Event-Weighted Mean Branching Ratio of M2.}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+\hline
+ & & \multicolumn{2}{c|}{\textbf{$\Delta$AIC}} & \multicolumn{4}{c|}{\textbf{KS distance}} & \multicolumn{2}{c|}{\textbf{Hawkes M2}} \\
+\cline{3-10}
+\textbf{Dataset} & $B$ & \textbf{Rhythm} & \textbf{Kernel} & \textbf{M0} & \textbf{M1} & \textbf{M2} & \textbf{3-exp} & $t_{1/2}$ & $\bar{\eta}$ \\
+\hline
+Email Dept 1 & $0.34$ & $-70{,}336$ & $-47{,}130$ & $0.347$ & $0.246$ & $0.045$ & $0.031$ & $25.8$\,min & $0.36$ \\
+\hline
+Email Dept 2 & $0.35$ & $-34{,}928$ & $-34{,}538$ & $0.347$ & $0.269$ & $0.038$ & $0.029$ & $28.7$\,min & $0.41$ \\
+\hline
+Email Dept 3 & $0.32$ & $-16{,}356$ & $-10{,}666$ & $0.344$ & $0.253$ & $0.096$ & $0.046$ & $11.8$\,min & $0.26$ \\
+\hline
+Email Dept 4 & $0.38$ & $-51{,}749$ & $-29{,}378$ & $0.360$ & $0.242$ & $0.060$ & $0.029$ & $8.6$\,min & $0.30$ \\
+\hline
+\end{tabular}
+\label{tab:hawkes_nested}
+\end{center}
+\end{table*}
+
+\begin{table}[htbp]
+\caption{Median Node and Edge Ages in the Enclosing Subgraphs (Days) and Share of Nodes Whose Decay Weight Is Below $0.01$, Measured on $5{,}000$ Training Events per Benchmark and Their Negatives}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{4}{c|}{\textbf{Median age (days)}} & \multicolumn{2}{c|}{\textbf{$w < 0.01$, $\lambda = 0.55$}} & \multicolumn{2}{c|}{\textbf{$w < 0.01$, $\lambda = 0.9$}} \\
+\cline{2-9}
+\textbf{Dataset} & \textbf{Target} & \textbf{1-hop} & \textbf{2-hop} & \textbf{Edges} & \textbf{1-hop} & \textbf{2-hop} & \textbf{1-hop} & \textbf{2-hop} \\
+\hline
+Email Dept 1 & $0.19$ & $1.71$ & $6.71$ & $7.71$ & $16.8\%$ & $44.4\%$ & $3.4\%$ & $10.2\%$ \\
+\hline
+Email Dept 2 & $0.14$ & $1.09$ & $4.68$ & $6.81$ & $12.1\%$ & $33.2\%$ & $2.7\%$ & $7.3\%$ \\
+\hline
+Email Dept 3 & $0.73$ & $4.70$ & $12.99$ & $15.25$ & $34.1\%$ & $66.3\%$ & $4.7\%$ & $14.7\%$ \\
+\hline
+Email Dept 4 & $0.09$ & $0.85$ & $3.97$ & $5.17$ & $10.4\%$ & $32.5\%$ & $1.9\%$ & $7.2\%$ \\
+\hline
+\end{tabular}%
+}
+\label{tab:node_ages}
+\end{center}
+\end{table}
+
+\subsubsection{The Streams Are Self-Exciting Beyond Their Weekly Rhythm}
+All four streams are bursty and have a strong weekly rhythm (Table~\ref{tab:hawkes_nested}). The busiest hour of the week is $175$ to $618$ times more active than the quietest one, and adding the hour-of-week profile improves the fit considerably. The rhythm alone, however, does not explain the burstiness. Under the seasonal Poisson model M1, the KS distance is still $0.24$ to $0.27$, only moderately below that of the constant-rate model.
+
+Adding the exponential kernel closes most of this gap. M2 is preferred over M1 by AIC on every benchmark and lowers the KS distance to between $0.04$ and $0.10$. Since M1 and M2 differ only in the kernel term, this improvement stems from self-excitation and not from the rhythm. According to the fitted branching ratios, between $26\%$ and $41\%$ of interactions are triggered by earlier interactions of the same node, and no node is supercritical ($\eta_i < 1$ for all nodes). Controlling for the rhythm matters. Without the weekly profile, the kernel also absorbs the rhythm, and the branching ratio is overestimated ($0.41$ to $0.54$). Both criteria of Section~\ref{sec:hawkes_test} are therefore met on all four benchmarks.
+
+\subsubsection{Excitation Operates on Three Consistent Time Scales}
+Each additional exponential component is preferred by AIC on every benchmark, and with three components the KS distance drops further (Tables~\ref{tab:hawkes_nested} and~\ref{tab:hawkes_scales}). The fitted half-lives are consistent across the four departments: about $2$ to $3.5$ minutes, $45$ to $60$ minutes, and $1$ to $1.5$ days. A natural interpretation is that these correspond to reply chains, working sessions, and the continuation of a correspondence from one day to the next. The slow component accounts for $5\%$ to $16\%$ of the triggered interactions. On Dept 1, 2, and 4, the slow component remains supported when node activity levels are allowed to change every 30 or 90 days, so it reflects genuine excitation rather than changing activity. On Dept 3, the smallest benchmark, the drifting baseline absorbs it, and the result is inconclusive.
+
+The model describes the streams well, though not perfectly. Under the three-exponential kernel, the rescaled inter-event times still have a burstiness of $0.08$ to $0.11$, where a perfect fit would give $0$. This points to structure that the model does not capture, such as heavier-tailed reaction times.
+
+\subsubsection{Implications for the Recency Decay}
+These results support the premise of the recency decay. The streams are self-exciting, so how recently a node interacted carries information about its future activity, and once the weekly rhythm is accounted for, an exponential kernel, which is the form of the weight in Eq.~\eqref{eq:decay}, describes this excitation well.
+
+The results also show which part of the excitation matters for the link scorer. The decay weights each node by its age $a_i$ (Eq.~\eqref{eq:age}), the time since its newest edge in the subgraph. Table~\ref{tab:node_ages} shows that node ages are much shorter than edge ages but, apart from the target nodes, still range from hours to weeks. At least three quarters of the 1-hop nodes are older than about two hours, and at least $90\%$ of the 2-hop nodes are older than about five hours. At these ages, the fast component gives essentially zero weight, and the medium component, with a half-life of about an hour, has decayed to a small fraction of its initial weight. Only the slow component still separates recently active nodes from less active ones. On Dept 1, 2, and 4, its half-life of about one day is close to the median age of 1-hop nodes, so the decay with $\lambda = 0.55$ spreads the weights of these nodes widely (median weight $0.36$--$0.60$), whereas $\lambda = 0.9$ distinguishes them much less (median weight $0.84$--$0.91$). Minute- and hour-scale timing can reach the model only through the TGN memory, whose updates encode the time between a node's consecutive interactions.
+
+This is also why the decay uses the slow kernel alone rather than the full three-exponential one, which would be dominated by the fast component and suppress almost every node not active within the last few hours (Appendix~\ref{app:single_kernel}). The slow kernel is not mild either. With $\lambda = 0.55$, a third to two-thirds of the 2-hop nodes receive a weight below $0.01$ and are thus almost removed, about four times as many as with $\lambda = 0.9$ (Table~\ref{tab:node_ages}). In effect, the data-derived decay retains the target nodes and their recently active neighbors and discards much of the older 2-hop context. This effect is strongest on Dept 3, the least active benchmark, whose nodes are the oldest, and which is also the benchmark on which the decay helps least.
+
+We therefore expect the decay to help most in the inductive setting. New nodes have short histories, so their memory states say little about how they interact, and the age of their interactions, which the decay provides, is one of the few temporal signals available for them. The ablation agrees with this expectation. With the data-derived rate, the decay improves inductive AP on all four benchmarks while changing transductive AP by at most $0.010$ (Section~\ref{sec:results_ablation}).
+
+We evaluate two settings of the decay. The first, $\lambda = 0.9$ per day ($t_{1/2} \approx 6.6$ days), was chosen empirically. It lies outside the 95\% interval of the fitted slow component on every benchmark (Fig.~\ref{fig:hawkes_slow} in Appendix~\ref{app:extra}), so it retains structural information $4.4$ to $6.5$ times longer than the slowest self-exciting time scale. The second setting takes the decay rate directly from the fitted slow component. The four 95\% intervals overlap between $1.09$ and $1.22$ days, and a half-life of about $1.16$ days, which lies in all four, corresponds to $\lambda = 2^{-1/1.16} \approx 0.55$ per day. With this setting, the decay rate is no longer a tuned hyperparameter but a quantity estimated from the training data alone. Sections~\ref{sec:results_ablation} and~\ref{sec:results_convergence} compare the two settings.
+
+\subsection{Ablation Study on Predictive Performance}
+\label{sec:results_ablation}
+
+To measure the contribution of each component, we add it alone to the Dense Transformer Base, with all other components disabled, so that any difference from the base can be attributed to that component. We then evaluate three combinations of components. Table~\ref{tab:ap_ablation} reports transductive and inductive AP under the protocol of Section~\ref{sec:setup}.
+
+\textbf{Dense Transformer Base.} Compared with the DGCNN baseline, the Dense Transformer improves transductive AP on all four benchmarks, by up to $0.025$, but lowers inductive AP on all four, by up to $0.044$. One possible reason, which we have not tested, is how the two link scorers use the edges of the subgraph. The DGCNN applies graph convolutions, so each node's representation is built from the nodes it is actually connected to. The Transformer lets every node attend to every other node, connected or not, and learns about the structure only through the DRNL labels, i.e., each node's distances to the two targets. A new node's own memory carries little information. In the DGCNN, it can still collect information from its neighbors, whereas in the Transformer it attends to all nodes alike and cannot tell which of them are its neighbors. The vectorized DRNL, used in all Dense Transformer configurations, does not affect AP.
+
+\textbf{Subgraph caches.} The two caches behave quite differently. The Flat Cache keeps transductive AP within $0.005$ of the base on Dept 1, 2, and 4, improves inductive AP on Dept 2 and 4, and leaves it unchanged within one standard deviation on Dept 1. On Dept 3, the smallest and least active benchmark (about $137$ interactions per node, compared with $198$ to $339$ on the others), it improves both settings substantially, by $0.041$ transductive and $0.085$ inductive AP. This is the best result on that benchmark and the largest gain of any single component in our experiments. The Layered Cache stays within $0.006$ of the base on Dept 1, 2, and 4 and drops on Dept 3. We do not have an explanation for the gain on Dept 3. Structural fidelity does not explain it. Dept 3 has the highest $F_2$ of all departments (Table~\ref{tab:optimal_capacity_sweeps} in Appendix~\ref{app:cache}), and with the fewest interactions per node, its caches likely receive the fewest pushes. The two caches also have almost the same fidelity there, yet they move AP in opposite directions. Identifying the cause, for example by counting how many edges each cache evicts, is left to future work, and until then this gain should be treated with caution.
+
+\textbf{Attention aggregator and focal loss.} The attention aggregator improves transductive AP over the base on all four benchmarks, most on Dept 4, where it is second only to the decay with $\lambda = 0.55$. It also improves inductive AP on Dept 1 and 4, which is consistent with its ability to retain information from bursts that the last-message rule discards, but it leaves inductive AP essentially unchanged on Dept 2 and lowers it on Dept 3. The density-aware focal loss keeps transductive AP within $0.002$ of the base and raises inductive AP on Dept 1, 3, and 4. Its main effect is on convergence (Section~\ref{sec:results_convergence}).
+
+\textbf{Recency decay.} With $\lambda = 0.9$, the decay improves both transductive and inductive AP on Dept 1, 2, and 4 and gives the best transductive AP on Dept 1. Its inductive gains are consistent with recency weighting helping nodes with little interaction history. On Dept 1, its inductive gain ($0.042$) exceeds those of the cache, the aggregator, and the focal loss. On Dept 3, it lowers transductive AP slightly, leaves inductive AP unchanged, and stays well behind the Flat Cache.
+
+The data-derived setting ($\lambda = 0.55$) matches or beats $\lambda = 0.9$ in six of the eight columns of Table~\ref{tab:ap_ablation}, including all four inductive ones. It raises inductive AP over the base on all four benchmarks, by $0.013$ to $0.049$, although the gain on Dept 3 is within one standard deviation. It gives the best inductive AP of all single components on Dept 1, the best of all configurations on Dept 2, and the best transductive AP on Dept 2 and 4. Its inductive AP exceeds that of the DGCNN baseline on Dept 1 and 2, but not on Dept 3 and 4.
+
+\textbf{Combinations of components.} We evaluate three combinations, all with $\lambda = 0.55$: (A) the Flat Cache, the attention aggregator, and the focal loss, (B) the same plus the decay, and (C) the attention aggregator, the focal loss, and the decay, without the cache. The gains of the Flat Cache do not carry over to these combinations. Combination (A) is below the Flat Cache alone in inductive AP on Dept 2, 3, and 4, and on Dept 3 it even falls below the base in both settings. Adding the decay to (A) raises inductive AP on all four benchmarks, but the result, (B), is still below (C) on Dept 1, 2, and 3 in both settings, most clearly on Dept 3. On Dept 4, the two are within $0.004$. Combination (C) gives the best inductive AP on Dept 1 and beats the DGCNN baseline in seven of the eight columns, in transductive AP by $0.014$ to $0.020$ on all four benchmarks and in inductive AP on Dept 1, 2, and 3. It is below the baseline only in inductive AP on Dept 4. Several of these margins, notably inductive AP on Dept 3, are within one standard deviation. Combination (C) is within $0.005$ of the decay alone in every column, so most of its gain over the base comes from the decay. We therefore recommend (C), together with the vectorized DRNL, as the default configuration of \swift.
+
+\begin{table*}[htbp]
+\caption{Predictive Performance: Average Precision (AP, Mean $\pm$ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. Rows (B) and (C) Use $\lambda = 0.55$. Bold Marks the Best Value per Column. CollegeMsg Uses Three Distinct Completed Runs for Attention Alone and Decay at $\lambda=0.9$, and Two for Decay at $\lambda=0.55$ Alone. All Other Estimates Use Five Runs. The Lower Panel Lists Only Evaluated Configurations.}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{Email Dept 1}} & \multicolumn{2}{c|}{\textbf{Email Dept 2}} & \multicolumn{2}{c|}{\textbf{Email Dept 3}} & \multicolumn{2}{c|}{\textbf{Email Dept 4}} \\
+\cline{2-9}
+\textbf{Configuration} & \textbf{T} & \textbf{I} & \textbf{T} & \textbf{I} & \textbf{T} & \textbf{I} & \textbf{T} & \textbf{I} \\
+\hline
+Baseline TGN-SEAL & $0.928 \pm 0.003$ & $0.923 \pm 0.002$ & $0.924 \pm 0.001$ & $0.936 \pm 0.001$ & $0.780 \pm 0.006$ & $0.791 \pm 0.007$ & $0.900 \pm 0.002$ & $\mathbf{0.906} \pm 0.004$ \\
+\hline
+Dense Transformer Base & $0.939 \pm 0.002$ & $0.879 \pm 0.006$ & $0.932 \pm 0.002$ & $0.929 \pm 0.003$ & $0.805 \pm 0.004$ & $0.775 \pm 0.021$ & $0.907 \pm 0.002$ & $0.886 \pm 0.005$ \\
+\hline
+\multicolumn{9}{|l|}{\textit{Single components, each added alone to the Dense Transformer Base}} \\
+\hline
+Flat Cache & $0.944 \pm 0.002$ & $0.881 \pm 0.005$ & $0.935 \pm 0.001$ & $0.938 \pm 0.002$ & $\mathbf{0.846} \pm 0.004$ & $\mathbf{0.860} \pm 0.015$ & $0.906 \pm 0.001$ & $0.900 \pm 0.002$ \\
+\hline
+Layered Cache & $0.939 \pm 0.005$ & $0.878 \pm 0.006$ & $0.928 \pm 0.001$ & $0.924 \pm 0.005$ & $0.790 \pm 0.003$ & $0.768 \pm 0.010$ & $0.901 \pm 0.001$ & $0.887 \pm 0.003$ \\
+\hline
+Attention Aggregator & $0.944 \pm 0.002$ & $0.887 \pm 0.007$ & $0.934 \pm 0.002$ & $0.930 \pm 0.003$ & $0.808 \pm 0.004$ & $0.764 \pm 0.019$ & $0.916 \pm 0.002$ & $0.892 \pm 0.005$ \\
+\hline
+Density-Aware Focal Loss & $0.941 \pm 0.001$ & $0.888 \pm 0.007$ & $0.932 \pm 0.001$ & $0.930 \pm 0.001$ & $0.804 \pm 0.004$ & $0.790 \pm 0.011$ & $0.909 \pm 0.001$ & $0.889 \pm 0.003$ \\
+\hline
+Recency Decay ($\lambda = 0.9$) & $\mathbf{0.947} \pm 0.001$ & $0.921 \pm 0.003$ & $0.939 \pm 0.000$ & $0.944 \pm 0.001$ & $0.800 \pm 0.003$ & $0.776 \pm 0.005$ & $0.913 \pm 0.001$ & $0.900 \pm 0.002$ \\
+\hline
+Recency Decay ($\lambda = 0.55$) & $0.943 \pm 0.001$ & $0.928 \pm 0.003$ & $\mathbf{0.941} \pm 0.001$ & $\mathbf{0.950} \pm 0.001$ & $0.797 \pm 0.002$ & $0.788 \pm 0.016$ & $\mathbf{0.917} \pm 0.000$ & $0.901 \pm 0.004$ \\
+\hline
+\multicolumn{9}{|l|}{\textit{Combinations of components on the Dense Transformer Base (decay with $\lambda = 0.55$)}} \\
+\hline
+(A) Flat Cache + Attention Aggregator + Focal Loss & $0.943 \pm 0.000$ & $0.883 \pm 0.006$ & $0.930 \pm 0.001$ & $0.930 \pm 0.002$ & $0.787 \pm 0.004$ & $0.728 \pm 0.013$ & $0.908 \pm 0.003$ & $0.892 \pm 0.006$ \\
+\hline
+(B) Flat Cache + Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $0.938 \pm 0.001$ & $0.921 \pm 0.002$ & $0.935 \pm 0.000$ & $0.938 \pm 0.001$ & $0.771 \pm 0.003$ & $0.745 \pm 0.001$ & $0.915 \pm 0.001$ & $0.903 \pm 0.002$ \\
+\hline
+(C) Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $0.944 \pm 0.001$ & $\mathbf{0.932} \pm 0.001$ & $0.940 \pm 0.001$ & $0.947 \pm 0.002$ & $0.800 \pm 0.003$ & $0.793 \pm 0.006$ & $0.914 \pm 0.002$ & $0.899 \pm 0.002$ \\
+\hline
+\end{tabular}%
+}
+\par\smallskip
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{CollegeMsg}} & \multicolumn{2}{c|}{\textbf{Calls}} \\
+\cline{2-5}
+\textbf{Configuration} & \textbf{T} & \textbf{I} & \textbf{T} & \textbf{I} \\
+\hline
+Baseline TGN-SEAL & $0.772 \pm 0.014$ & $0.744 \pm 0.015$ & $\mathbf{0.965} \pm 0.003$ & $\mathbf{0.957} \pm 0.002$ \\
+\hline
+Dense Transformer Base & $0.823 \pm 0.005$ & $0.795 \pm 0.008$ & $0.905 \pm 0.006$ & $0.839 \pm 0.010$ \\
+\hline
+Attention Aggregator & $0.824 \pm 0.003$ & $0.798 \pm 0.001$ & $0.909 \pm 0.005$ & $0.846 \pm 0.010$ \\
+\hline
+Density-Aware Focal Loss & $0.823 \pm 0.011$ & $0.790 \pm 0.014$ & $0.900 \pm 0.005$ & $0.840 \pm 0.010$ \\
+\hline
+Recency Decay ($\lambda = 0.9$) & $\mathbf{0.886} \pm 0.004$ & $\mathbf{0.883} \pm 0.005$ & $0.936 \pm 0.004$ & $0.908 \pm 0.004$ \\
+\hline
+Recency Decay ($\lambda = 0.55$) & $0.881 \pm 0.001$ & $0.878 \pm 0.002$ & $0.922 \pm 0.004$ & $0.895 \pm 0.004$ \\
+\hline
+(C) Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $0.877 \pm 0.007$ & $0.876 \pm 0.006$ & $0.914 \pm 0.004$ & $0.897 \pm 0.005$ \\
+\hline
+\end{tabular}
+\label{tab:ap_ablation}
+\end{center}
+\end{table*}
+
+\subsection{Convergence Dynamics}
+\label{sec:results_convergence}
+
+We also compare the number of epochs each configuration needs to converge, as determined by early stopping on transductive validation AP with a patience of five epochs (Table~\ref{tab:convergence_epochs}).
+
+\textbf{Dense Transformer Base.} The Dense Transformer converges faster than the DGCNN baseline on Dept 1, 3, and 4, most clearly on Dept 4 ($20.4$ vs.\ $34.0$ epochs), and slower on Dept 2.
+
+\textbf{Subgraph caches.} On Dept 3 and 4, both caches converge in fewer epochs than the uncached base, most clearly the Flat Cache on Dept 3 ($15.4$ vs.\ $21.0$ epochs). On Dept 1 and 2, the Layered Cache converges in fewer epochs than the Flat Cache, but the differences are within one standard deviation.
+
+\textbf{Attention aggregator and focal loss.} The attention aggregator slows convergence on Dept 1, 2, and 4, by up to $12$ epochs on Dept 1, and leaves it unchanged on Dept 3. This is consistent with its extra learnable parameters, which must learn how to weight bursts of messages, whereas the last-message rule has no parameters. The density-aware focal loss converges faster than the base on Dept 2, 3, and 4 and slightly slower on Dept 1, within one standard deviation. This matches the purpose of the loss. By shrinking the loss of easy negatives that the model already classifies correctly, it keeps them from flooding the gradient and lets the optimizer focus on hard examples.
+
+\textbf{Recency decay.} With $\lambda = 0.9$, the decay converges in about as many epochs as the base, slightly more on Dept 1--3 and the fewest of all configurations on Dept 4. It also has the lowest run-to-run variation on Dept 1 ($\pm 1.47$ vs.\ $\pm 6.07$ epochs for the base) and slows training much less than the attention aggregator. At this rate, the decay therefore adds no real optimization cost. With $\lambda = 0.55$, convergence varies more between departments. It is the fastest single component on Dept 2, close to the base on Dept 3 and 4, and slower on Dept 1, where one run needed $47$ epochs.
+
+\textbf{Combinations of components.} On Dept 1, all three combinations converge more slowly than the base but faster than the attention aggregator alone. On Dept 4, all three converge faster than the base. On Dept 2, the two combinations that include the decay, (B) and (C), converge faster than the base, and (B) is the fastest of all configurations.
+
+\begin{table*}[htbp]
+\caption{Epochs Until Early Stopping or the Epoch Limit (Mean $\pm$ Std). Single-Component Rows Add Only That Component to the Dense Transformer Base. Rows (A)--(C) Are the Combinations of Table~\ref{tab:ap_ablation}, with $\lambda = 0.55$ for the Decay. Bold Marks the Fewest Epochs per Column. CollegeMsg Uses Three Distinct Completed Runs for Attention Alone and Decay at $\lambda=0.9$, and Two for Decay at $\lambda=0.55$ Alone. All Other Estimates Use Five Runs. A Dash Indicates a Configuration That Was Not Evaluated.}
+\begin{center}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Email Dept 1} & \textbf{Email Dept 2} & \textbf{Email Dept 3} & \textbf{Email Dept 4} & \textbf{CollegeMsg} & \textbf{Calls} \\
+\hline
+Baseline TGN-SEAL (DGCNN + Last-Message + BCE) & $28.2 \pm 14.69$ & $14.8 \pm 3.12$ & $26.0 \pm 9.51$ & $34.0 \pm 3.03$ & $\mathbf{35.0} \pm 6.23$ & $20.4 \pm 9.52$ \\
+\hline
+Dense Transformer Base & $\mathbf{25.0} \pm 6.07$ & $20.0 \pm 10.51$ & $21.0 \pm 4.56$ & $20.4 \pm 3.26$ & $47.2 \pm 3.49$ & $19.8 \pm 6.88$ \\
+\hline
+\multicolumn{7}{|l|}{\textit{Single components, each added alone to the Dense Transformer Base}} \\
+\hline
+Flat Cache & $29.4 \pm 7.66$ & $23.6 \pm 10.07$ & $\mathbf{15.4} \pm 3.07$ & $19.2 \pm 1.72$ & -- & -- \\
+\hline
+Layered Cache & $26.4 \pm 8.01$ & $22.0 \pm 7.07$ & $19.0 \pm 3.10$ & $18.4 \pm 3.38$ & -- & -- \\
+\hline
+Attention Aggregator & $37.2 \pm 9.91$ & $27.6 \pm 12.75$ & $20.8 \pm 5.84$ & $28.4 \pm 4.32$ & $45.0 \pm 4.55$ & $18.6 \pm 6.15$ \\
+\hline
+Density-Aware Focal Loss & $27.0 \pm 6.54$ & $16.2 \pm 5.49$ & $19.0 \pm 4.24$ & $17.0 \pm 3.52$ & $38.4 \pm 8.64$ & $\mathbf{18.0} \pm 4.38$ \\
+\hline
+Recency Decay ($\lambda = 0.9$) & $27.8 \pm 1.47$ & $22.4 \pm 4.32$ & $25.0 \pm 6.26$ & $\mathbf{14.8} \pm 2.04$ & $44.3 \pm 8.01$ & $20.2 \pm 6.52$ \\
+\hline
+Recency Decay ($\lambda = 0.55$) & $33.4 \pm 9.05$ & $14.6 \pm 0.80$ & $23.0 \pm 7.24$ & $23.0 \pm 3.79$ & $46.5 \pm 3.50$ & $18.2 \pm 3.25$ \\
+\hline
+\multicolumn{7}{|l|}{\textit{Combinations of components (decay with $\lambda = 0.55$)}} \\
+\hline
+(A) Flat Cache + Attention Aggregator + Focal Loss & $30.8 \pm 5.46$ & $20.8 \pm 6.31$ & $22.4 \pm 6.02$ & $18.4 \pm 7.09$ & -- & -- \\
+\hline
+(B) Flat Cache + Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $31.8 \pm 10.32$ & $\mathbf{10.8} \pm 1.47$ & $21.4 \pm 4.32$ & $15.6 \pm 5.28$ & -- & -- \\
+\hline
+(C) Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $30.6 \pm 5.68$ & $15.6 \pm 1.85$ & $23.4 \pm 2.94$ & $15.6 \pm 4.41$ & $44.0 \pm 8.07$ & $20.4 \pm 5.54$ \\
+\hline
+\end{tabular}%
+}
+\label{tab:convergence_epochs}
+\end{center}
+\end{table*}
+
+%%==================================%%
+%% Discussion
+%%==================================%%
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Where to optimize.} The profiling in Section~\ref{sec:results_efficiency} shows that training a subgraph-based CTDG model is limited by per-link preprocessing on the CPU, not by the neural network. Efficiency work should therefore target how subgraphs are built and labeled. A faster attention kernel or a lighter link scorer would save little, and a subgraph cache pays off only when neighborhood retrieval is a large share of the per-link cost, which it is not for $2$-hop subgraphs with $10$ neighbors per hop. For the same reason, the Dense Transformer should be judged by its accuracy rather than its speed, and its cost is GPU memory rather than time. After our changes, subgraph retrieval and construction still take about $60\%$ of the epoch and labeling $20$--$23\%$, and both process one subgraph at a time. The most promising next step is to batch them, by building subgraphs with vectorized operations and labeling all subgraphs of a batch together on the GPU.
+
+\textbf{Recency and inductive generalization.} The recommended configuration relies chiefly on the decay, since combination (C) is within $0.005$ of the decay alone in every column (Section~\ref{sec:results_ablation}). The benefit of the decay is concentrated where the model has the least temporal information. New nodes have short histories, so their memories say little about how they interact, and the age of their interactions is one of the few temporal signals available for them. This is consistent with the data-derived rate improving inductive AP on all four benchmarks while changing transductive AP by at most $0.010$. The same rate also has a cost. Because it is matched to the day-scale component of the excitation, it gives a weight below $0.01$ to a third to two-thirds of the 2-hop nodes (Table~\ref{tab:node_ages}), so much of the older 2-hop context is effectively discarded. This cost is largest on Dept 3, whose nodes are the oldest, and the decay helps least there. On Dept 3 and 4, neither the decay alone nor (C) clearly exceeds the inductive AP of the DGCNN baseline. The decay thus trades older structural context for recency, a trade that pays off on the more active benchmarks but less on the least active one.
+
+\textbf{Flat versus Layered caching.} The two caches reach the same hit rate and almost the same structural fidelity, yet they affect accuracy differently. On its own, the Flat Cache improves inductive AP on Dept 2, 3, and 4, whereas the Layered Cache degrades on Dept 3, the least active benchmark. The gains of the Flat Cache, however, disappear when it is combined with the learning components. With the attention aggregator and the focal loss, AP on Dept 3 falls below the base, and adding the cache to combination (C) lowers AP on Dept 1, 2, and 3. We have not tested why. One hypothesis is that a cache hit can return more edges than the extraction it replaces (Section~\ref{sec:results_efficiency}). The cached subgraphs then have a different local edge density $D_{\text{local}}$, which sets the focusing parameter of the focal loss, and possibly different node ages, which the decay weights. Since both combinations with the cache also contain the attention aggregator, we cannot rule out that the aggregator is involved as well. A run with only the cache and the focal loss would separate the two effects.
+
+\textbf{Limitations and scope.} Our evaluation covers four department-level streams of a single email network. Because the cache horizon, the cache capacities, and the decay rate are estimated from each network's own training data, the calibration procedure carries over to other interaction networks unchanged. We have not yet tested whether the gains carry over as well, which matters because messaging and phone networks such as CollegeMsg \cite{panzarasa2009patterns} and Reality Mining \cite{eagle2006reality} differ from email in reply delays, reciprocity, and activity rhythm. Other limitations lie in the design itself. Subgraphs are still constructed one link at a time on the CPU, which remains the dominant cost (Table~\ref{tab:epoch_breakdown}). The decay summarizes each node by the age of its newest edge and therefore cannot distinguish a single recent interaction from a recent burst (Proposition~\ref{prop:markov}). The Dense Transformer sees topology only through the DRNL labels and loses inductive AP relative to the DGCNN. We also cannot yet explain the gain of the Flat Cache on Dept 3 or why the cache combines poorly with the learning components, and many differences between configurations are within one standard deviation over five runs.
+
+%%==================================%%
+%% Conclusion
+%%==================================%%
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Subgraph-based link prediction is more expressive than scoring a link from independent node embeddings, but on continuous-time dynamic graphs it has been expensive to train and blind to the age of the interactions it encodes. We presented \swift, a set of components that addresses both problems for TGN-SEAL. Profiling showed that training is dominated not by the neural network but by building and labeling a subgraph for every candidate link ($87$--$89\%$ of the epoch, about $40\%$ for labeling alone). A vectorized DRNL reduces epoch time by $21$--$25\%$. We proved that the link scorer cannot observe how old the interactions in a subgraph are and exposed this age with an exponential decay. A Hawkes-process analysis of the training data showed that the streams are self-exciting beyond their weekly rhythm and supplied the time scale of the decay, which then improves inductive AP on all four benchmarks, although only marginally on one. The remaining limitations of the baseline, namely node truncation in the DGCNN, uniform weighting of negatives, and the loss of bursts in the memory, are addressed by a dense Transformer link scorer, a density-aware focal loss, and an attention-based aggregator. The Transformer and the aggregator improve transductive accuracy, and the focal loss mainly speeds up convergence. Together with the decay, these components outperform TGN-SEAL in seven of eight settings. Reusing subgraphs across reciprocal events, by contrast, saves less than $5\%$ of the epoch time, and adding the cache to the best combination lowers AP on three of the four benchmarks.
+
+Several directions remain open: building subgraphs in a vectorized way and labeling whole batches on the GPU, tuning the parameters of the focal loss ($s$, $d_0$, $\gamma_{\min}$, and $\gamma_{\max}$), which we kept fixed in all experiments, designing predictors that use the hop transitions recorded by the Layered Cache, understanding why the Flat Cache does not combine well with the learning components, and evaluating \swift on other interaction networks.
+
+%%==================================%%
+%% References
+%%==================================%%
+
+\bibliographystyle{IEEEtran}
+\bibliography{references-v2}
+
+%%==================================%%
+%% Appendix
+%%==================================%%
+
+\appendices
+\section{Double-Radius Node Labeling}
+\label{app:drnl}
+
+DRNL assigns each node $i$ of the enclosing subgraph $\mathcal{G}_{u,v}^{(k)}$ an integer label $z_i$ computed from its shortest-path distances to the two targets, where paths through the other target are not allowed:
+\begin{align}
+d(i, u) &= \text{dist}\big(i, u \mid \mathcal{G}_{u,v}^{(k)} \setminus \{v\}\big), \nonumber\\
+d(i, v) &= \text{dist}\big(i, v \mid \mathcal{G}_{u,v}^{(k)} \setminus \{u\}\big).
+\label{eq:drnl_dist}
+\end{align}
+With $d_u = d(i, u)$, $d_v = d(i, v)$, and $d = d_u + d_v$, the pair of distances is mapped to a unique integer by
+\begin{equation}
+\label{eq:drnl_closed_form}
+z_i = 1 + \min(d_u, d_v) + \left\lfloor \tfrac{d}{2} \right\rfloor \left( \left\lfloor \tfrac{d}{2} \right\rfloor + (d \bmod 2) - 1 \right).
+\end{equation}
+The two targets receive $z_u = z_v = 1$, and a node that cannot reach one of them ($d_u = \infty$ or $d_v = \infty$) receives $z_i = 0$.
+
+\section{Proofs of the Propositions}
+\label{app:proofs}
+
+This appendix proves the propositions of Section~\ref{sec:recency}. The notation is that of Section~\ref{sec:recency}: $t_i$ is the time of node $i$'s most recent interaction in the subgraph (Eq.~\eqref{eq:node_time}), $a_i = t - t_i$ is its age (Eq.~\eqref{eq:age}), and $w_i = e^{-\beta a_i}$ is its decay weight (Eq.~\eqref{eq:decay}).
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:invariance}]
+Because no interaction occurs in $(t, t + \delta)$, the two queries see the same past, so the extracted edge set $E$, the node timestamps $t_i$ in Eq.~\eqref{eq:node_time}, and the memories $\mathbf{s}_i$ are the same for both. The DRNL labels $z_i$ depend only on $E$, and the embeddings $\mathbf{x}_i = \mathbf{s}_i$ only on the memories, so both are also the same. Since $f_0$ receives nothing else, it produces the same output for both queries.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:observable}]
+In the setting of Proposition~\ref{prop:invariance}, the node timestamps $t_i$ are fixed, so the age of every node grows by $\delta$. By Eq.~\eqref{eq:decay}, every weight is therefore multiplied by $e^{-\beta \delta}$, and by Eq.~\eqref{eq:decayed_input}, so is every node input $\tilde{\mathbf{x}}_i$. As $\delta \to \infty$, all node inputs tend to the zero vector. In evaluation mode, the network is a continuous function of its inputs, so its output tends to its value on a set of identical zero inputs. On such a set, every node has the same query, key, and value in the first layer, so every node receives the same attention output, and by induction the same holds in every layer, regardless of the number of nodes. Masked mean pooling therefore returns the same vector for any subgraph size, and the readout of this vector is a constant $c_0$ that does not depend on the subgraph.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:markov}]
+By Eq.~\eqref{eq:node_time}, $t_e \le t_i$ for every edge $e$ incident to $i$, so each term of $\xi_i(t)$ factors as $e^{-\beta(t - t_e)} = e^{-\beta(t - t_i)}\, e^{-\beta(t_i - t_e)}$. Summing over the incident edges gives $\xi_i(t) = e^{-\beta(t - t_i)}\, \xi_i(t_i) = w_i\, \xi_i(t_i)$. For the bounds, $\xi_i(t_i)$ contains the term $e^{0} = 1$ of the interaction at $t_i$ and at most $m_i$ terms, each at most $1$, so $1 \le \xi_i(t_i) \le m_i$. Multiplying by $w_i$ gives $w_i \le \xi_i(t) \le m_i w_i$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:truncation}]
+Partition the ages $[T, \infty)$ into windows $[T + q\Delta, T + (q + 1)\Delta)$, $q = 0, 1, \dots$. By assumption, each window contains at most $N_\Delta$ interactions of node $i$, and since $\lambda < 1$, each of them contributes at most $\lambda^{(T + q \Delta) / \tau_{\text{scale}}}$. Hence
+\begin{align*}
+\sum_{e \ni i,\, t - t_e \ge T} \lambda^{(t - t_e) / \tau_{\text{scale}}}
+&\le N_\Delta \, \lambda^{T / \tau_{\text{scale}}} \sum_{q=0}^{\infty} \left(\lambda^{\Delta / \tau_{\text{scale}}}\right)^{q} \\
+&= \frac{N_\Delta \, \lambda^{T / \tau_{\text{scale}}}}{1 - \lambda^{\Delta / \tau_{\text{scale}}}} .
+\end{align*}
+\end{IEEEproof}
+
+\section{Effect of the Decay on the Self-Attention Layer}
+\label{app:encoder}
+
+This appendix details the effect of the recency decay on the encoder, which Section~\ref{sec:recency} summarizes. The decay is applied once, to the inputs of the Transformer. The first self-attention layer therefore computes, for node $i$,
+\begin{equation}
+    \mathbf{o}_i = \sum_{j \in V} \operatorname{softmax}_j\!\left( \frac{\mathbf{q}_i^{\top} \mathbf{k}_j}{\sqrt{d_{\text{head}}}} \right) \mathbf{v}_j ,
+\end{equation}
+with $\mathbf{q}_i = \mathbf{W}_Q \tilde{\mathbf{x}}_i + \mathbf{b}_Q$, $\mathbf{k}_j = w_j \mathbf{W}_K \mathbf{x}'_j + \mathbf{b}_K$, and $\mathbf{v}_j = w_j \mathbf{W}_V \mathbf{x}'_j + \mathbf{b}_V$, followed by a residual connection and layer normalization (LN), $\operatorname{LN}(\tilde{\mathbf{x}}_i + \mathbf{W}_O \mathbf{o}_i + \mathbf{b}_O)$. The decay changes this computation in three ways. First, as $w_j \to 0$, the key and value of node $j$ shrink to the biases $\mathbf{b}_K$ and $\mathbf{b}_V$. A stale node therefore contributes neither its identity (memory embedding) nor its structural role (DRNL embedding), because Eq.~\eqref{eq:decayed_input} scales both together. Second, before normalization, the representation of a stale node $i$ is dominated by the context $\mathbf{W}_O \mathbf{o}_i$ that it receives from recent nodes rather than by its own scaled input, and the following layers operate on these context-dominated representations. Third, because $w_j$ varies smoothly with age, the decay acts as a differentiable soft mask over the subgraph. Unlike deleting stale nodes, it leaves the subgraph unchanged, so stale nodes still lie on the paths used to compute the DRNL labels of the other nodes. Through the biases, the network can also learn how much attention stale nodes should still receive.
+
+\section{Details of the Self-Excitation Test}
+\label{app:hawkes}
+
+This appendix gives the estimation and goodness-of-fit procedures summarized in Section~\ref{sec:hawkes_test}.
+
+\textbf{Likelihood.} For a node observed on the interval $(t_{i,1}, T_{\text{train}}]$, where $T_{\text{train}}$ is the end of the training split, the log-likelihood of an intensity $\phi_i$ is
+\begin{equation}
+    \mathcal{L}_i = \sum_{r=2}^{N_i} \log \phi_i(t_{i,r}) - \int_{t_{i,1}}^{T_{\text{train}}} \phi_i(t)\, dt .
+    \label{eq:loglik}
+\end{equation}
+The first term rewards a high intensity at the times when interactions occurred, and the second penalizes a high intensity when nothing occurred. For exponential kernels, both terms can be computed in a single pass over the events with the recursion of \cite{ozaki1979maximum}.
+
+\textbf{Profile likelihood and confidence intervals.} The rates $\mu_i$ and excitation strengths $\alpha_{i,j}$ are fitted per node, whereas the decay rates $\beta_j$ are shared by all nodes of a benchmark. For each candidate $\beta$ on a logarithmic grid of half-lives from one minute to 60 days, we fit all node-specific parameters and record the total log-likelihood $\sum_i \mathcal{L}_i$. The best $\beta$ on the grid is then refined. Its 95\% confidence interval contains all values whose total log-likelihood lies within $1.92$ of the maximum (half of the $95\%$ quantile of the $\chi^2_1$ distribution).
+
+\textbf{Model comparison.} The Akaike information criterion is $\text{AIC} = 2p - 2\sum_i \mathcal{L}_i$, where $p$ is the number of parameters. It rewards a better fit but charges for every added parameter.
+
+\textbf{Goodness of fit.} By the time-rescaling theorem \cite{brown2002time}, if the model is correct, the number of interactions that it expects between each pair of consecutive interactions,
+\begin{equation}
+    \tau_{i,r} = \int_{t_{i,r-1}}^{t_{i,r}} \phi_i(t)\, dt ,
+    \label{eq:rescaled}
+\end{equation}
+is independent across pairs and follows a unit exponential distribution. We measure the KS distance between the distribution of all $\tau_{i,r}$ and $\operatorname{Exp}(1)$.
+
+\textbf{Burstiness.} The burstiness of a sequence of inter-event times \cite{goh2008burstiness} is $B = (\sigma - m) / (\sigma + m)$, where $m$ and $\sigma$ are their mean and standard deviation. A Poisson process has $B = 0$, and $B > 0$ indicates a bursty stream.
+
+\section{Cache Implementation Details}
+\label{app:cache_impl}
+
+This appendix gives the implementation details of the caches summarized in Section~\ref{sec:caching}.
+
+\textbf{Buffers.} We implement every buffer, in both the Flat and the Layered Cache, as a block-allocated double-ended queue (a doubly linked list of fixed-size blocks). It supports $O(1)$ insertion and removal at both ends, so appending an edge and evicting the oldest one take constant time, unlike an array, where removing the head requires shifting all entries. Removing an entry from the middle, however, requires an $O(C)$ scan of a buffer with capacity $C$.
+
+\textbf{Cache bloat.} The Flat Cache is simple, but because all edges share one FIFO buffer regardless of their hop distance, it suffers from \emph{cache bloat} in dense or bursty networks. Bloat appears in three ways. When a hub node has a burst of direct interactions, its queue fills with 1-hop edges, and FIFO eviction pushes out the older 2-hop edges on which higher-order structure depends. Conversely, if $u$ is connected to a hub $h \in \mathcal{N}_1(u)$, a burst at $h$ floods the 2-hop neighborhood $\mathcal{N}_2(u)$, and as these edges stream into $u$'s cache, they push out $u$'s direct and most relevant neighbors. Finally, when a miss rebuilds the cache from an extraction larger than $C_{\max}$, the single buffer keeps only part of it, and the hop balance of the extracted BFS tree may be lost.
+
+\textbf{Node inter-freezing.} A key design question for the Layered Cache is what happens when a node's hop distance changes. Suppose node $w$ is first recorded as a 2-hop neighbor of $u$ in $\mathcal{C}_u^{(2)}$ and later interacts with $u$ directly at time $t$, which makes it a 1-hop neighbor. Under \emph{node inter-freezing}, $w$'s entries are not removed from $\mathcal{C}_u^{(2)}$. They are kept (frozen) there, and the new edge $(u, w, t)$ is added to Layer~1.
+
+We chose this design for two reasons. The first is cost. Our buffers can be updated in constant time only at their two ends, so purging such nodes from the higher layers on every event would require $O(C_\ell)$ scans and erode the speedup that the cache is meant to provide. The second is context. The frozen Layer~2 entries record how $w$ approached $u$ through the surrounding network before the two interacted directly. Together with the new Layer~1 entry, they capture the transition of $w$ from the 2-hop to the 1-hop neighborhood of $u$, which a model could learn from.
+
+The current predictor, however, cannot see this transition. Edges are deduplicated by edge index before scoring, and the predictor does not know which layer an edge came from, so the frozen entries add no information to its input. In the current pipeline, inter-freezing only keeps Layer~2 full and thereby affects which older entries are evicted. Architectures that use layer membership or hop-transition history could exploit it (Section~\ref{sec:conclusion}).
+
+\textbf{Cache maintenance.} Keeping the caches up to date requires more than a single append. When a new edge $(a, b, t')$ arrives, we first find the nodes whose caches it affects. The $k$-hop extraction of a node $x$ collects the edges of nodes up to $k-1$ hops away from $x$. Nodes at hop $k$ appear only as endpoints of these edges, and their own edges are not added. A new edge $(a, b)$ can therefore enter the extraction of $x$ only if $a$ or $b$ is within $k-1$ hops of $x$, so we find the affected nodes with a $(k-1)$-hop temporal neighbor expansion from $\{a, b\}$. Like the $k$-hop extraction, this expansion follows only the $n$ most recent neighbors of each node, so the set of updated nodes approximates, but does not always match, the set of nodes whose own extraction would contain the new edge. For every affected node $x$ whose cache is still fresh, the edge is appended to $\mathcal{C}_x$, and $\rho_x$ is set to $t'$. In the Layered Cache, the edge goes to layer $\delta_x + 1$, where $\delta_x$ is the hop distance of $x$ from $\{a, b\}$ in this expansion. Thus $a$ and $b$ receive the edge in Layer~1, and their neighbors receive it in Layer~2. With $k = 2$, the expansion goes one level beyond $\{a, b\}$, so only Layers~1 and~2 receive pushed edges. Affected nodes whose caches are missing or stale are not updated and are rebuilt on their next lookup. Pushes are applied after each batch, so a cache rebuilt during the batch may already contain the pushed edge. Such duplicates are removed by edge index before scoring, but they still occupy buffer capacity. A push costs only a shallow expansion of $O(n^{k-1})$ lookups, whereas every miss still runs the full $k$-hop extraction, so the cache saves the full extraction only on hits.
+
+\section{Cache Calibration Details}
+\label{app:cache}
+
+This appendix defines the structural fidelity metric and the temporal branching factor used in Section~\ref{sec:cache_calibration} and reports the selected cache parameters and the resulting structural fidelity.
+
+\textbf{Structural fidelity.} To measure how well a cached subgraph $\hat{\mathcal{G}}_{u,v}^{(k)}(t)$ reproduces the subgraph $\mathcal{G}_{u,v}^{(k)}(t)$ returned by the $k$-hop extraction, we use edge-level precision (the fraction of cached edges that are in the reference) and recall (the fraction of reference edges that the cache recovers). Because we assume that a missing edge harms a subgraph-based predictor more than an extra one, we weight recall more heavily through the $F_2$ score:
+\begin{equation}
+F_2 = 5 \cdot \frac{\text{Precision} \cdot \text{Recall}}{4 \cdot \text{Precision} + \text{Recall}}.
+\end{equation}
+All three quantities are computed per candidate subgraph and then averaged over candidates, so the reported mean $F_2$ is not the $F_2$ of the reported mean precision and recall.
+
+\textbf{Temporal branching factor.} Instead of choosing the size of the higher-order layer arbitrarily, we scale the 2-hop capacity relative to the 1-hop capacity by the empirical temporal branching factor $M$ of the network:
+\begin{equation}
+C_2 = \operatorname{round}\left(C_1 \cdot M\right).
+\end{equation}
+The factor $M$ describes how fast active neighborhoods grow with hop depth within the horizon $\tau_{\text{TTL}}$. We estimate it with a single chronological pass over the stream:
+\begin{enumerate}
+    \item \textit{Sampling.} Take the timestamps $t$ at which a focal node $u$ starts an interaction.
+    \item \textit{1-hop volume ($H_1$).} Count the edges between $u$ and its direct neighbors that are active in the window $[t - \tau_{\text{TTL}}, t]$.
+    \item \textit{2-hop volume ($H_2$).} For each active 1-hop neighbor $v \in \mathcal{N}_1(u)$, count the active 1-hop edges of $v$ in the same window, excluding self-loops, and sum these counts.
+    \item \textit{Peak ratio.} Take the 95th percentile (P95) of both volumes over the stream and compute
+    \begin{equation}
+    M = \frac{H_2^{P95}}{H_1^{P95}}.
+    \end{equation}
+\end{enumerate}
+Using the 95th percentile sizes the buffers for peak rather than average traffic, since cache bloat occurs during peaks. For example, $M = 3.83$ on Email Dept 1 means that, during peak traffic, the active 2-hop volume is $3.83$ times the active 1-hop volume, so the 2-hop buffer is made correspondingly larger.
+
+\textbf{Selected parameters and structural fidelity.} All cache configurations in Section~\ref{sec:results} use the horizon and capacities calibrated as described in Section~\ref{sec:cache_calibration}. Table~\ref{tab:optimal_capacity_sweeps} lists the selected parameters and the resulting fidelity. The dynamic P50 horizon ranges from about $10.7$\,h on Dept 4 to $46.2$\,h on Dept 3. For the Flat Cache, the sweep selects the same capacity on all four departments. For the Layered Cache, the selected capacities differ between departments, and the ratio $C_2 / C_1$ follows the temporal branching factor $M$.
+
+Fig.~\ref{fig:plateau} shows both sweeps on Dept 1. As the capacity grows, recall rises and precision falls, because a larger buffer recovers more reference edges but also retains more extra ones. Both level off at the start of the plateau ($C_{\max} = 105$ and $C_1 = 25$). Beyond this point, $F_2$ improves by less than $0.006$, while extraction latency keeps rising slightly. The hit rate changes by less than $0.25$ percentage points across the whole sweep, which confirms that hits depend only on the freshness timestamps and not on capacity.
+
+Both caches reach an $F_2$ score between $0.85$ and $0.88$, with recall at or above precision in all but one configuration. The Layered Cache is slightly more faithful than the Flat Cache on every department, and both caches are most faithful on Dept 3.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/plateau_flat.pdf}\\[-2pt]
+{\footnotesize (a) Flat Cache: sweep of $C_{\max}$.}\\[6pt]
+\includegraphics[width=\textwidth]{images/plateau_layered.pdf}\\[-2pt]
+{\footnotesize (b) Layered Cache ($M = 3.83$): sweep of $C_1$, with $C_2 = \operatorname{round}(C_1 M)$.}
+\caption{Capacity sweeps on Email Dept 1 under the dynamic P50 horizon ($\tau_{\text{TTL}} = 74{,}919$\,s). The panels show, as a function of capacity, the structural fidelity ($F_2$), the edge-level intersection over union (IoU) between cached and reference subgraphs, the cache hit rate, recall, precision, and the extraction latency. Red dashed lines mark the plateau onset, which is the selected capacity, and orange dotted lines mark the peak $F_2$.}
+\label{fig:plateau}
+\end{figure*}
+
+\begin{table*}[htbp]
+\caption{Selected Cache Parameters and Structural Fidelity Under the Dynamic P50 Horizon. Precision, Recall, and $F_2$ Are Means of Per-Subgraph Values}
+\begin{center}
+\begin{tabular}{|l|c|l|c|c|c|c|}
+\hline
+\textbf{Dataset} & \textbf{$\tau_{\text{TTL}}$ (s)} & \textbf{Cache} & \textbf{Capacities} & \textbf{Precision} & \textbf{Recall} & \textbf{$F_2$} \\
+\hline
+Email Dept 1 & 74,919.0 & Flat & $C_{\max} = 105$ & 0.8378 & 0.8655 & 0.8505 \\
+Email Dept 1 & 74,919.0 & Layered & $C_1 = 25, C_2 = 96$ & 0.8446 & 0.8659 & 0.8521 \\
+\hline
+Email Dept 2 & 71,945.5 & Flat & $C_{\max} = 105$ & 0.8465 & 0.8774 & 0.8659 \\
+Email Dept 2 & 71,945.5 & Layered & $C_1 = 45, C_2 = 90$ & 0.8673 & 0.8744 & 0.8679 \\
+\hline
+Email Dept 3 & 166,451.5 & Flat & $C_{\max} = 105$ & 0.8663 & 0.8891 & 0.8795 \\
+Email Dept 3 & 166,451.5 & Layered & $C_1 = 45, C_2 = 90$ & 0.8885 & 0.8868 & 0.8823 \\
+\hline
+Email Dept 4 & 38,687.5 & Flat & $C_{\max} = 105$ & 0.8626 & 0.8709 & 0.8650 \\
+Email Dept 4 & 38,687.5 & Layered & $C_1 = 35, C_2 = 99$ & 0.8689 & 0.8747 & 0.8694 \\
+\hline
+\end{tabular}
+\label{tab:optimal_capacity_sweeps}
+\end{center}
+\end{table*}
+
+\section{Experimental Details}
+\label{app:details}
+
+\textbf{Reproduction of the baseline.} Under the evaluation protocol of Section~\ref{sec:setup}, our DGCNN baseline reproduces the published TGN-SEAL results \cite{sajadi2026hybrid} to within $0.007$ AP on all four departments.
+
+\textbf{Measurements.} Epoch time is the training time of one epoch, excluding validation. Operator latencies are wall-clock times per call, averaged over all calls in an epoch and over the epochs of a run. GPU memory is the peak memory reserved by PyTorch. All results are reported as the mean and population standard deviation over five independent runs.
+
+\textbf{Attention timing.} PyTorch's fused attention kernels cannot be used for our link scorer, because it runs in 32-bit precision with padding masks and a per-head dimension of $86$. Attention therefore runs on the reference kernel. To bound its cost, we timed the attention of both layers (forward and backward) in isolation on synthetic inputs of the largest possible padded subgraph size ($222$ nodes for $k = 2$ and $n = 10$).
+
+\textbf{Hardware and software.} All experiments run on a server with an AMD EPYC 7773X CPU and NVIDIA RTX A6000 GPUs ($48$\,GB), with one GPU per run. The implementation uses PyTorch 2.5.1 with CUDA 12.1 and PyTorch Geometric 2.8.0.
+
+\section{Additional Results}
+\label{app:extra}
+
+\subsection{Training and Labeling Time}
+Table~\ref{tab:epoch_time} gives the single-epoch training time of every configuration, and Table~\ref{tab:drnl_latency} gives the per-subgraph DRNL latency. Section~\ref{sec:results_efficiency} summarizes both, and Table~\ref{tab:epoch_breakdown} combines them into a breakdown of the epoch time.
+
+\begin{table*}[htbp]
+\caption{Single-Epoch Training Time (s, Mean $\pm$ Standard Deviation (Std) over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Email Dept 1} & \textbf{Email Dept 2} & \textbf{Email Dept 3} & \textbf{Email Dept 4} & \textbf{CollegeMsg} & \textbf{Calls} \\
+\hline
+Baseline TGN-SEAL (DGCNN + Sparse DRNL) & $173.47 \pm 0.17$ & $104.86 \pm 0.11$ & $32.52 \pm 0.04$ & $112.16 \pm 0.15$ & $369.03 \pm 3.73$ & $174.63 \pm 0.36$ \\
+\hline
+Dense Transformer + Vectorized DRNL (No Cache) & $132.88 \pm 0.12$ & $78.81 \pm 0.06$ & $25.78 \pm 0.42$ & $83.87 \pm 0.05$ & $332.51 \pm 2.31$ & $123.35 \pm 0.20$ \\
+\hline
+Dense Transformer + Vectorized DRNL + Flat Cache & $129.16 \pm 0.10$ & $76.35 \pm 0.07$ & $24.74 \pm 0.06$ & $80.11 \pm 0.13$ & -- & -- \\
+\hline
+Dense Transformer + Vectorized DRNL + Layered Cache & $131.36 \pm 0.15$ & $76.45 \pm 0.06$ & $24.57 \pm 0.07$ & $81.07 \pm 0.06$ & -- & -- \\
+\hline
+\end{tabular}%
+}
+\label{tab:epoch_time}
+\end{center}
+\end{table*}
+
+\begin{table*}[htbp]
+\caption{Per-Subgraph DRNL Latency (ms, Mean $\pm$ Std over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Email Dept 1} & \textbf{Email Dept 2} & \textbf{Email Dept 3} & \textbf{Email Dept 4} & \textbf{CollegeMsg} & \textbf{Calls} \\
+\hline
+Baseline TGN-SEAL (DGCNN + Sparse DRNL) & $0.943 \pm 0.001$ & $0.940 \pm 0.002$ & $0.956 \pm 0.001$ & $0.948 \pm 0.002$ & $1.003 \pm 0.010$ & $0.965 \pm 0.002$ \\
+\hline
+Dense Transformer + Vectorized DRNL (No Cache) & $0.375 \pm 0.000$ & $0.371 \pm 0.000$ & $0.435 \pm 0.002$ & $0.360 \pm 0.000$ & $0.452 \pm 0.004$ & $0.324 \pm 0.001$ \\
+\hline
+Dense Transformer + Vectorized DRNL + Flat Cache & $0.382 \pm 0.000$ & $0.369 \pm 0.001$ & $0.445 \pm 0.001$ & $0.365 \pm 0.000$ & -- & -- \\
+\hline
+Dense Transformer + Vectorized DRNL + Layered Cache & $0.384 \pm 0.000$ & $0.371 \pm 0.000$ & $0.425 \pm 0.001$ & $0.362 \pm 0.000$ & -- & -- \\
+\hline
+\end{tabular}%
+}
+\label{tab:drnl_latency}
+\end{center}
+\end{table*}
+
+\subsection{Time Scales of Self-Excitation}
+Table~\ref{tab:hawkes_scales} gives the half-lives, model comparisons, and drift controls of the three-exponential kernel summarized in Section~\ref{sec:results_hawkes}, and Fig.~\ref{fig:hawkes_slow} shows the profile likelihood of its slow component, from which the data-derived decay rate is taken.
+
+\begin{table*}[htbp]
+\caption{Time Scales of the Three-Exponential Kernel. Half-Lives of the Fast, Medium, and Slow Components, with the 95\% Profile-Likelihood Confidence Interval (CI) for the Slow One. $\Delta$AIC: Two versus One and Three versus Two Exponential Components. Slow Share: Fraction of Triggered Interactions Attributable to the Slow Component. Drift: $\Delta$AIC of the Slow Component When Node Baselines Are Re-Estimated Every 30 and 90 Days (Negative Values Mean That the Slow Component Remains Supported).}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{3}{c|}{\textbf{Half-life}} & \multicolumn{2}{c|}{\textbf{$\Delta$AIC}} & & \multicolumn{2}{c|}{\textbf{Drift control $\Delta$AIC}} \\
+\cline{2-6}\cline{8-9}
+\textbf{Dataset} & \textbf{Fast} & \textbf{Medium} & \textbf{Slow (95\% CI)} & \textbf{2 vs 1} & \textbf{3 vs 2} & \textbf{Slow share} & \textbf{30 days} & \textbf{90 days} \\
+\hline
+Email Dept 1 & $1.9$\,min & $49.5$\,min & $1.26$\,d ($1.09$--$1.47$) & $-6{,}337$ & $-1{,}474$ & $11\%$ & $-786$ & $-1{,}161$ \\
+\hline
+Email Dept 2 & $3.0$\,min & $44.1$\,min & $1.02$\,d ($0.87$--$1.22$) & $-2{,}827$ & $-1{,}089$ & $16\%$ & $-701$ & $-836$ \\
+\hline
+Email Dept 3 & $3.5$\,min & $57.5$\,min & $1.50$\,d ($0.75$--$2.64$) & $-1{,}456$ & $-38$ & $7\%$ & $+47$ & $+37$ \\
+\hline
+Email Dept 4 & $2.1$\,min & $55.2$\,min & $1.45$\,d ($1.07$--$1.95$) & $-5{,}897$ & $-275$ & $5\%$ & $-79$ & $-159$ \\
+\hline
+\end{tabular}
+\label{tab:hawkes_scales}
+\end{center}
+\end{table*}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hawkes_slow_component.pdf}
+\caption{Profile log-likelihood of the slow component of the three-exponential kernel as a function of its half-life, relative to the maximum of each curve. Solid: seasonal baseline, with its 95\% confidence interval shaded and its maximum-likelihood half-life annotated. Dashed and dotted: node baselines re-estimated every 30 and 90 days (drift control). The horizontal dotted line marks the 95\% confidence threshold. The vertical dashed line marks the half-life of the empirically chosen decay ($\lambda = 0.9$ per day, $t_{1/2} \approx 6.6$ days), which lies outside the interval on every benchmark. The dash-dotted line marks the data-derived decay ($\lambda = 0.55$ per day, $t_{1/2} \approx 1.16$ days), which lies inside it on every benchmark.}
+\label{fig:hawkes_slow}
+\end{figure*}
+
+\subsection{Why the Decay Uses a Single Kernel}
+\label{app:single_kernel}
+
+The decay of Eq.~\eqref{eq:decay} uses only the slow component of the three-exponential kernel (Section~\ref{sec:results_hawkes}). A weight built from the full kernel and normalized to one at zero age would be dominated by the fast component, which makes up about $90\%$ of the kernel at zero age. On Dept 1, it would give a node of age one day a weight of about $2.5 \times 10^{-4}$, compared with $0.55$ under the decay with $\lambda = 0.55$, and would thus suppress almost every node that was not active within the last few hours, including many target nodes.
+
+\end{document}
+
+
+
+0.65

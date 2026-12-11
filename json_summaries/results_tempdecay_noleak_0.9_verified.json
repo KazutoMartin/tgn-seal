@@ -1,0 +1,1418 @@
+{
+  "source_folder": "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_tempdecay_noleak_0.9",
+  "max_runs_averaged": 5,
+  "num_experiments": 6,
+  "experiments": {
+    "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 3,
+      "files_used": [
+        "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.8861730058692849,
+          "std": 0.003813298720638694
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.8828300640350061,
+          "std": 0.004961600588479419
+        },
+        "epoch_train_time_s": {
+          "mean": 344.9304724470292,
+          "std": 1.7582088208782884
+        },
+        "total_train_time_s": {
+          "mean": 15305.01896071434,
+          "std": 2827.6289287916766
+        },
+        "epochs_to_converge": {
+          "mean": 44.333333333333336,
+          "std": 8.013876853447538
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.8955649699820188,
+          "std": 0.0036295458891768004
+        },
+        "inductive_test_ap": {
+          "mean": 0.8423739880691796,
+          "std": 0.008196893496495059
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.9051160688155969,
+          "std": 0.0019097643174685061
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.9040658840351538,
+          "std": 0.0017470395849865283
+        },
+        "best_checkpoint_epoch": {
+          "mean": 40.666666666666664,
+          "std": 9.672412085697939
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 0.7897179666097128,
+            "std": 0.013776135405591385
+          },
+          "final_epoch": {
+            "mean": 0.7109497764198355,
+            "std": 0.012244293778826904
+          },
+          "min_epoch": {
+            "mean": 0.710637305711591,
+            "std": 0.01180378351104656
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 444.90449298487766,
+            "std": 2.399030379846878
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 19741.953964392345,
+            "std": 3651.829381389123
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 99.9740205378484,
+            "std": 0.6408522137230417
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.6419357174038731,
+            "std": 0.007955203901302142
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.4511549413247294,
+            "std": 0.0026766253898520874
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 2640.6666666666665,
+            "std": 7.363574011458175,
+            "max_across_runs": 2650.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 2635.6258585858586,
+            "std": 10.399504842505168
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.8812120480572528,
+          "ind_val_ap_mean": 0.8763425361004906,
+          "trans_val_ap_best": 0.9024176478074399,
+          "ind_val_ap_best": 0.9017270525867643,
+          "best_epoch": 27,
+          "test_ap": 0.8914633367015816,
+          "new_node_test_ap": 0.8342139340152189,
+          "mean_epoch_time_s": 342.6184697006688,
+          "total_train_time_s": 11306.40950012207,
+          "epochs_to_converge": 33,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.807773141467378,
+          "train_loss_final": 0.7282133159595866,
+          "train_loss_min": 0.7272759038348531,
+          "mean_total_epoch_time_s": 441.7536502679189,
+          "total_wall_clock_time_s": 14577.870458841324,
+          "val_overhead_per_epoch_s": 99.13518056725007,
+          "mean_extraction_ms": 1.63133325729994,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.4476018670985439,
+          "peak_gpu_memory_mb": 2632.0,
+          "mean_epoch_gpu_memory_mb": 2621.757575757576,
+          "run_idx": 0,
+          "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.8904847531580525,
+          "ind_val_ap_mean": 0.888389039995486,
+          "trans_val_ap_best": 0.9063668279638379,
+          "ind_val_ap_best": 0.9045456465426642,
+          "best_epoch": 47,
+          "test_ap": 0.8949431739740844,
+          "new_node_test_ap": 0.8535844942432197,
+          "mean_epoch_time_s": 345.29405356407165,
+          "total_train_time_s": 17264.702678203583,
+          "epochs_to_converge": 50,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7743515420861021,
+          "train_loss_final": 0.7011510674343553,
+          "train_loss_min": 0.7011510674343553,
+          "mean_total_epoch_time_s": 445.39034434795377,
+          "total_wall_clock_time_s": 22269.51721739769,
+          "val_overhead_per_epoch_s": 100.09629078388213,
+          "mean_extraction_ms": 1.6439782999641153,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.45180088882447306,
+          "peak_gpu_memory_mb": 2640.0,
+          "mean_epoch_gpu_memory_mb": 2638.32,
+          "run_idx": 1,
+          "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.8868222163925492,
+          "ind_val_ap_mean": 0.8837586160090418,
+          "trans_val_ap_best": 0.9065637306755132,
+          "ind_val_ap_best": 0.9059249529760329,
+          "best_epoch": 48,
+          "test_ap": 0.9002883992703905,
+          "new_node_test_ap": 0.8393235359491,
+          "mean_epoch_time_s": 346.87889407634736,
+          "total_train_time_s": 17343.944703817368,
+          "epochs_to_converge": 50,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7870292162756586,
+          "train_loss_final": 0.7034849458655645,
+          "train_loss_min": 0.7034849458655645,
+          "mean_total_epoch_time_s": 447.5694843387604,
+          "total_wall_clock_time_s": 22378.47421693802,
+          "val_overhead_per_epoch_s": 100.69059026241302,
+          "mean_extraction_ms": 1.6504955949475637,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.45406206805117144,
+          "peak_gpu_memory_mb": 2650.0,
+          "mean_epoch_gpu_memory_mb": 2646.8,
+          "run_idx": 2,
+          "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        }
+      ]
+    },
+    "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 5,
+      "files_used": [
+        "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.9355455012307508,
+          "std": 0.0043703048906730164
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.9082547861042292,
+          "std": 0.004077561324345259
+        },
+        "epoch_train_time_s": {
+          "mean": 122.68808876158334,
+          "std": 0.29494453062950926
+        },
+        "total_train_time_s": {
+          "mean": 2478.534986972809,
+          "std": 801.7074766215401
+        },
+        "epochs_to_converge": {
+          "mean": 20.2,
+          "std": 6.523802572120037
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.9729161215367256,
+          "std": 0.0013755242727780308
+        },
+        "inductive_test_ap": {
+          "mean": 0.9080869841337693,
+          "std": 0.0030561491487726953
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.9486383745081357,
+          "std": 0.003422116372518796
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.9252369363081867,
+          "std": 0.004152534454173749
+        },
+        "best_checkpoint_epoch": {
+          "mean": 14.2,
+          "std": 6.523802572120037
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 0.7246293551898437,
+            "std": 0.021391839395071947
+          },
+          "final_epoch": {
+            "mean": 0.6331025728416927,
+            "std": 0.02779048060796796
+          },
+          "min_epoch": {
+            "mean": 0.6316580129758961,
+            "std": 0.02665728995626989
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 187.36290106247196,
+            "std": 0.3117300009246223
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 3784.973049068451,
+            "std": 1223.7157179761668
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 64.6748123008886,
+            "std": 0.0287278997987784
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.1872638463726692,
+            "std": 0.001065223866232135
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.3322526910425915,
+            "std": 0.0005424410874052392
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 1158.0,
+            "std": 5.059644256269407,
+            "max_across_runs": 1162.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 1152.8,
+            "std": 14.729562111617573
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.9401333409053235,
+          "ind_val_ap_mean": 0.9099503505745008,
+          "trans_val_ap_best": 0.9528175450504416,
+          "ind_val_ap_best": 0.9265048788707926,
+          "best_epoch": 24,
+          "test_ap": 0.9727880235244063,
+          "new_node_test_ap": 0.9121135948736631,
+          "mean_epoch_time_s": 122.85902040799459,
+          "total_train_time_s": 3685.7706122398376,
+          "epochs_to_converge": 30,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.6982131908791118,
+          "train_loss_final": 0.589209126790768,
+          "train_loss_min": 0.589209126790768,
+          "mean_total_epoch_time_s": 187.55488895575206,
+          "total_wall_clock_time_s": 5626.646668672562,
+          "val_overhead_per_epoch_s": 64.69586854775747,
+          "mean_extraction_ms": 1.1872315845412331,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.33206050542506477,
+          "peak_gpu_memory_mb": 1150.0,
+          "mean_epoch_gpu_memory_mb": 1124.0,
+          "run_idx": 0,
+          "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9330186971011677,
+          "ind_val_ap_mean": 0.9084219523865876,
+          "trans_val_ap_best": 0.946651177223865,
+          "ind_val_ap_best": 0.9267271051974068,
+          "best_epoch": 9,
+          "test_ap": 0.9722772910177311,
+          "new_node_test_ap": 0.9040305178400055,
+          "mean_epoch_time_s": 122.94863231976827,
+          "total_train_time_s": 1844.229484796524,
+          "epochs_to_converge": 15,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7432048097378914,
+          "train_loss_final": 0.6594757584448393,
+          "train_loss_min": 0.656094879819657,
+          "mean_total_epoch_time_s": 187.60354658762614,
+          "total_wall_clock_time_s": 2814.053198814392,
+          "val_overhead_per_epoch_s": 64.65491426785788,
+          "mean_extraction_ms": 1.1886274257215121,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3331312840190141,
+          "peak_gpu_memory_mb": 1154.0,
+          "mean_epoch_gpu_memory_mb": 1154.0,
+          "run_idx": 1,
+          "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9317836036198226,
+          "ind_val_ap_mean": 0.903650507681362,
+          "trans_val_ap_best": 0.9451276994883991,
+          "ind_val_ap_best": 0.9196714082226534,
+          "best_epoch": 8,
+          "test_ap": 0.9713252727317233,
+          "new_node_test_ap": 0.9067290978867185,
+          "mean_epoch_time_s": 122.86639738082886,
+          "total_train_time_s": 1720.129563331604,
+          "epochs_to_converge": 14,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7485216810294387,
+          "train_loss_final": 0.6533148523212085,
+          "train_loss_min": 0.6533148523212085,
+          "mean_total_epoch_time_s": 187.58730355330877,
+          "total_wall_clock_time_s": 2626.2222497463226,
+          "val_overhead_per_epoch_s": 64.72090617247991,
+          "mean_extraction_ms": 1.1880195925874422,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3325344806296938,
+          "peak_gpu_memory_mb": 1162.0,
+          "mean_epoch_gpu_memory_mb": 1162.0,
+          "run_idx": 2,
+          "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9415177714197048,
+          "ind_val_ap_mean": 0.9148825660607444,
+          "trans_val_ap_best": 0.9527579028847701,
+          "ind_val_ap_best": 0.9315126838981048,
+          "best_epoch": 20,
+          "test_ap": 0.9754598297328888,
+          "new_node_test_ap": 0.9111499219963172,
+          "mean_epoch_time_s": 122.62829753068777,
+          "total_train_time_s": 3188.335735797882,
+          "epochs_to_converge": 26,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7000880651481446,
+          "train_loss_final": 0.611419223135498,
+          "train_loss_min": 0.611419223135498,
+          "mean_total_epoch_time_s": 187.28428686582126,
+          "total_wall_clock_time_s": 4869.3914585113525,
+          "val_overhead_per_epoch_s": 64.65598933513348,
+          "mean_extraction_ms": 1.1869497149820947,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.33200759330411445,
+          "peak_gpu_memory_mb": 1162.0,
+          "mean_epoch_gpu_memory_mb": 1162.0,
+          "run_idx": 3,
+          "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9312740931077351,
+          "ind_val_ap_mean": 0.9043685538179509,
+          "trans_val_ap_best": 0.9458375478932026,
+          "ind_val_ap_best": 0.9217686053519759,
+          "best_epoch": 10,
+          "test_ap": 0.9727301906768782,
+          "new_node_test_ap": 0.9064117880721418,
+          "mean_epoch_time_s": 122.13809616863728,
+          "total_train_time_s": 1954.2095386981964,
+          "epochs_to_converge": 16,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.7331190291546323,
+          "train_loss_final": 0.6520939035161497,
+          "train_loss_min": 0.648251982812349,
+          "mean_total_epoch_time_s": 186.7844793498516,
+          "total_wall_clock_time_s": 2988.5516695976257,
+          "val_overhead_per_epoch_s": 64.64638318121433,
+          "mean_extraction_ms": 1.185490914031065,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3315295918350703,
+          "peak_gpu_memory_mb": 1162.0,
+          "mean_epoch_gpu_memory_mb": 1162.0,
+          "run_idx": 4,
+          "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+        }
+      ]
+    },
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 5,
+      "files_used": [
+        "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.9472713241408011,
+          "std": 0.0009500216952221315
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.9207910081409155,
+          "std": 0.002779433076536207
+        },
+        "epoch_train_time_s": {
+          "mean": 135.51914511469752,
+          "std": 0.3174956517616247
+        },
+        "total_train_time_s": {
+          "mean": 3767.4188849449156,
+          "std": 198.98833674716852
+        },
+        "epochs_to_converge": {
+          "mean": 27.8,
+          "std": 1.469693845669907
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.9482360616892336,
+          "std": 0.0023680655036379355
+        },
+        "inductive_test_ap": {
+          "mean": 0.900502970658412,
+          "std": 0.004466172528493096
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.9529782379283847,
+          "std": 0.000820930172372459
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.9334759609209564,
+          "std": 0.0012357554404803513
+        },
+        "best_checkpoint_epoch": {
+          "mean": 21.8,
+          "std": 1.469693845669907
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 0.4806190192928278,
+            "std": 0.005964763417713302
+          },
+          "final_epoch": {
+            "mean": 0.4063649470775815,
+            "std": 0.0068481930682758076
+          },
+          "min_epoch": {
+            "mean": 0.4029391548306928,
+            "std": 0.0035438120261214864
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 178.04737918314152,
+            "std": 0.34774035139537474
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 4949.700177526474,
+            "std": 261.3889857387632
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 42.52823406844398,
+            "std": 0.03081523687652623
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.5861789708708889,
+            "std": 0.0018456179592930442
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.3791778117533328,
+            "std": 0.0005577201981261616
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 582.0,
+            "std": 0.0,
+            "max_across_runs": 582.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 581.8620689655172,
+            "std": 0.2758620689655345
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.9479440556163852,
+          "ind_val_ap_mean": 0.9236611906529981,
+          "trans_val_ap_best": 0.952649476055927,
+          "ind_val_ap_best": 0.935393798289176,
+          "best_epoch": 23,
+          "test_ap": 0.9510870715706495,
+          "new_node_test_ap": 0.9060772388700872,
+          "mean_epoch_time_s": 135.90287847354494,
+          "total_train_time_s": 3941.1834757328033,
+          "epochs_to_converge": 29,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.4732386364258452,
+          "train_loss_final": 0.39767560569074867,
+          "train_loss_min": 0.39767560569074867,
+          "mean_total_epoch_time_s": 178.46265024974429,
+          "total_wall_clock_time_s": 5175.416857242584,
+          "val_overhead_per_epoch_s": 42.55977177619934,
+          "mean_extraction_ms": 1.5879150314116404,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.379600121957034,
+          "peak_gpu_memory_mb": 582.0,
+          "mean_epoch_gpu_memory_mb": 581.3103448275862,
+          "run_idx": 0,
+          "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9473325457992521,
+          "ind_val_ap_mean": 0.9190466625741399,
+          "trans_val_ap_best": 0.953148310446166,
+          "ind_val_ap_best": 0.9315213161825052,
+          "best_epoch": 21,
+          "test_ap": 0.9455619784644058,
+          "new_node_test_ap": 0.8986974086063628,
+          "mean_epoch_time_s": 135.85114814617015,
+          "total_train_time_s": 3667.9809999465942,
+          "epochs_to_converge": 27,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.48243058966303204,
+          "train_loss_final": 0.4177934584644555,
+          "train_loss_min": 0.405309374891432,
+          "mean_total_epoch_time_s": 178.42017499605814,
+          "total_wall_clock_time_s": 4817.34472489357,
+          "val_overhead_per_epoch_s": 42.56902684988799,
+          "mean_extraction_ms": 1.5887689953611486,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3800207225216296,
+          "peak_gpu_memory_mb": 582.0,
+          "mean_epoch_gpu_memory_mb": 582.0,
+          "run_idx": 1,
+          "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9471618983797009,
+          "ind_val_ap_mean": 0.9243097356444944,
+          "trans_val_ap_best": 0.9529453937441427,
+          "ind_val_ap_best": 0.9336865127033409,
+          "best_epoch": 20,
+          "test_ap": 0.948966348463195,
+          "new_node_test_ap": 0.9046128388775738,
+          "mean_epoch_time_s": 135.4946259718675,
+          "total_train_time_s": 3522.8602752685547,
+          "epochs_to_converge": 26,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.48490535255451916,
+          "train_loss_final": 0.4014883799909872,
+          "train_loss_min": 0.4014883799909872,
+          "mean_total_epoch_time_s": 178.01381295460922,
+          "total_wall_clock_time_s": 4628.3591368198395,
+          "val_overhead_per_epoch_s": 42.51918698274173,
+          "mean_extraction_ms": 1.585561019563026,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3790028355165255,
+          "peak_gpu_memory_mb": 582.0,
+          "mean_epoch_gpu_memory_mb": 582.0,
+          "run_idx": 2,
+          "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9455717250298069,
+          "ind_val_ap_mean": 0.9199140838862073,
+          "trans_val_ap_best": 0.9518064871593522,
+          "ind_val_ap_best": 0.9335856792861785,
+          "best_epoch": 21,
+          "test_ap": 0.9453519348821002,
+          "new_node_test_ap": 0.8936078434063695,
+          "mean_epoch_time_s": 135.11417189350834,
+          "total_train_time_s": 3648.0826411247253,
+          "epochs_to_converge": 27,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.48836466407028795,
+          "train_loss_final": 0.40850790712119495,
+          "train_loss_min": 0.40810534762123885,
+          "mean_total_epoch_time_s": 177.6091875941665,
+          "total_wall_clock_time_s": 4795.448065042496,
+          "val_overhead_per_epoch_s": 42.49501570065817,
+          "mean_extraction_ms": 1.584163034426375,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3784886734998502,
+          "peak_gpu_memory_mb": 582.0,
+          "mean_epoch_gpu_memory_mb": 582.0,
+          "run_idx": 3,
+          "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9483463958788605,
+          "ind_val_ap_mean": 0.9170233679467376,
+          "trans_val_ap_best": 0.9543415222363353,
+          "ind_val_ap_best": 0.9331924981435813,
+          "best_epoch": 24,
+          "test_ap": 0.9502129750658171,
+          "new_node_test_ap": 0.8995195235316668,
+          "mean_epoch_time_s": 135.23290108839672,
+          "total_train_time_s": 4056.9870326519012,
+          "epochs_to_converge": 30,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.47415585375045427,
+          "train_loss_final": 0.4063593841205209,
+          "train_loss_min": 0.40211706595905755,
+          "mean_total_epoch_time_s": 177.73107012112936,
+          "total_wall_clock_time_s": 5331.932103633881,
+          "val_overhead_per_epoch_s": 42.49816903273265,
+          "mean_extraction_ms": 1.5844867735922545,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.37877670527162466,
+          "peak_gpu_memory_mb": 582.0,
+          "mean_epoch_gpu_memory_mb": 582.0,
+          "run_idx": 4,
+          "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+        }
+      ]
+    },
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 5,
+      "files_used": [
+        "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.9390681209880626,
+          "std": 0.0003411298091789216
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.9442610243362932,
+          "std": 0.0010496038042892603
+        },
+        "epoch_train_time_s": {
+          "mean": 80.564382441693,
+          "std": 0.11147361920521312
+        },
+        "total_train_time_s": {
+          "mean": 1804.1821176052094,
+          "std": 346.010423382163
+        },
+        "epochs_to_converge": {
+          "mean": 22.4,
+          "std": 4.31740662898458
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.9413169321041011,
+          "std": 0.0009655041319826174
+        },
+        "inductive_test_ap": {
+          "mean": 0.9156969678151295,
+          "std": 0.0016119642297890574
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.9411113628131377,
+          "std": 0.00038975270533697914
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.9464072264818183,
+          "std": 0.0009357977832849958
+        },
+        "best_checkpoint_epoch": {
+          "mean": 16.4,
+          "std": 4.31740662898458
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 0.4811593277637434,
+            "std": 0.009641830994748838
+          },
+          "final_epoch": {
+            "mean": 0.43719386861131,
+            "std": 0.008746392252867644
+          },
+          "min_epoch": {
+            "mean": 0.43471510136449665,
+            "std": 0.009308543194408025
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 116.7301237079486,
+            "std": 0.12707453394447094
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 2614.230624818802,
+            "std": 501.89941856822776
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 36.16574126625558,
+            "std": 0.016712950383469347
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.4818570431824576,
+            "std": 0.0018690599950039995
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.36793837824139164,
+            "std": 0.0011576023711418156
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 422.0,
+            "std": 0.0,
+            "max_across_runs": 422.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 418.2285714285714,
+            "std": 7.542857142857133
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.938816104218839,
+          "ind_val_ap_mean": 0.9458984395288714,
+          "trans_val_ap_best": 0.9404863563812706,
+          "ind_val_ap_best": 0.9475361385348808,
+          "best_epoch": 8,
+          "test_ap": 0.9395990654850801,
+          "new_node_test_ap": 0.9169200468549076,
+          "mean_epoch_time_s": 80.76526238237109,
+          "total_train_time_s": 1130.7136733531952,
+          "epochs_to_converge": 14,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.4997997022158391,
+          "train_loss_final": 0.4530659205204732,
+          "train_loss_min": 0.4530659205204732,
+          "mean_total_epoch_time_s": 116.95883202552795,
+          "total_wall_clock_time_s": 1637.4236483573914,
+          "val_overhead_per_epoch_s": 36.19356964315686,
+          "mean_extraction_ms": 1.4837028827306988,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3694678366807885,
+          "peak_gpu_memory_mb": 422.0,
+          "mean_epoch_gpu_memory_mb": 403.14285714285717,
+          "run_idx": 0,
+          "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9391709725508349,
+          "ind_val_ap_mean": 0.9439607648822084,
+          "trans_val_ap_best": 0.941321289865633,
+          "ind_val_ap_best": 0.9466086454536461,
+          "best_epoch": 19,
+          "test_ap": 0.9423232189189762,
+          "new_node_test_ap": 0.9164764154194626,
+          "mean_epoch_time_s": 80.53911412239074,
+          "total_train_time_s": 2013.4778530597687,
+          "epochs_to_converge": 25,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.47666481412208833,
+          "train_loss_final": 0.4393943156208004,
+          "train_loss_min": 0.42855316400527954,
+          "mean_total_epoch_time_s": 116.69321611404419,
+          "total_wall_clock_time_s": 2917.3304028511047,
+          "val_overhead_per_epoch_s": 36.15410199165345,
+          "mean_extraction_ms": 1.4804950941383277,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3673269372407881,
+          "peak_gpu_memory_mb": 422.0,
+          "mean_epoch_gpu_memory_mb": 422.0,
+          "run_idx": 1,
+          "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9395238147745373,
+          "ind_val_ap_mean": 0.9448142253987014,
+          "trans_val_ap_best": 0.9416434013599913,
+          "ind_val_ap_best": 0.9469729074344976,
+          "best_epoch": 20,
+          "test_ap": 0.9419880010673367,
+          "new_node_test_ap": 0.9175331048628953,
+          "mean_epoch_time_s": 80.44245143120105,
+          "total_train_time_s": 2091.5037372112274,
+          "epochs_to_converge": 26,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.4724276832157097,
+          "train_loss_final": 0.4342187661845405,
+          "train_loss_min": 0.4326660815659944,
+          "mean_total_epoch_time_s": 116.59814789661995,
+          "total_wall_clock_time_s": 3031.5518453121185,
+          "val_overhead_per_epoch_s": 36.1556964654189,
+          "mean_extraction_ms": 1.4790863872519775,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.36635370132027245,
+          "peak_gpu_memory_mb": 422.0,
+          "mean_epoch_gpu_memory_mb": 422.0,
+          "run_idx": 2,
+          "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9385591038868178,
+          "ind_val_ap_mean": 0.9438834288128006,
+          "trans_val_ap_best": 0.9409207304568645,
+          "ind_val_ap_best": 0.9461470248912736,
+          "best_epoch": 17,
+          "test_ap": 0.9409863612482413,
+          "new_node_test_ap": 0.9140511444309517,
+          "mean_epoch_time_s": 80.58669813819553,
+          "total_train_time_s": 1853.4940571784973,
+          "epochs_to_converge": 23,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.4766827809240974,
+          "train_loss_final": 0.4284377012166891,
+          "train_loss_min": 0.4284377012166891,
+          "mean_total_epoch_time_s": 116.76291251182556,
+          "total_wall_clock_time_s": 2685.546987771988,
+          "val_overhead_per_epoch_s": 36.17621437363003,
+          "mean_extraction_ms": 1.4839786168650446,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3690634448884423,
+          "peak_gpu_memory_mb": 422.0,
+          "mean_epoch_gpu_memory_mb": 422.0,
+          "run_idx": 3,
+          "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9392706095092839,
+          "ind_val_ap_mean": 0.9427482630588843,
+          "trans_val_ap_best": 0.9411850360019286,
+          "ind_val_ap_best": 0.9447714160947938,
+          "best_epoch": 18,
+          "test_ap": 0.9416880138008707,
+          "new_node_test_ap": 0.9135041275074309,
+          "mean_epoch_time_s": 80.4883861343066,
+          "total_train_time_s": 1931.7212672233582,
+          "epochs_to_converge": 24,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.48022165834098246,
+          "train_loss_final": 0.43085263951404673,
+          "train_loss_min": 0.43085263951404673,
+          "mean_total_epoch_time_s": 116.63750999172528,
+          "total_wall_clock_time_s": 2799.300239801407,
+          "val_overhead_per_epoch_s": 36.14912385741869,
+          "mean_extraction_ms": 1.482022234926239,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.36747997107666697,
+          "peak_gpu_memory_mb": 422.0,
+          "mean_epoch_gpu_memory_mb": 422.0,
+          "run_idx": 4,
+          "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+        }
+      ]
+    },
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 5,
+      "files_used": [
+        "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.7997015338281688,
+          "std": 0.0032332645511562036
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.7763115925783408,
+          "std": 0.004783189038696228
+        },
+        "epoch_train_time_s": {
+          "mean": 26.42041625127222,
+          "std": 0.07534079029486897
+        },
+        "total_train_time_s": {
+          "mean": 660.0504822254181,
+          "std": 163.22126624894688
+        },
+        "epochs_to_converge": {
+          "mean": 25.0,
+          "std": 6.260990336999411
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.7884835310022617,
+          "std": 0.0027528597574696407
+        },
+        "inductive_test_ap": {
+          "mean": 0.7456547851575144,
+          "std": 0.003910953321060943
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.8153298731327006,
+          "std": 0.0019821904311436095
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.7998957027892819,
+          "std": 0.002461571001953402
+        },
+        "best_checkpoint_epoch": {
+          "mean": 19.0,
+          "std": 6.260990336999411
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 1.0508981572693918,
+            "std": 0.020117979160888394
+          },
+          "final_epoch": {
+            "mean": 0.9697963094010073,
+            "std": 0.05324276770372878
+          },
+          "min_epoch": {
+            "mean": 0.9498097139246324,
+            "std": 0.025136232572035927
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 36.02362501184349,
+            "std": 0.07579888898441124
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 900.1240489006043,
+            "std": 223.32526531091133
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 9.603208760571277,
+            "std": 0.003842783367019955
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.6641608920578164,
+            "std": 0.0021146043359956137
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.4392141008132146,
+            "std": 0.0015251835219275663
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 561.2,
+            "std": 0.9797958971132713,
+            "max_across_runs": 562.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 554.0222222222222,
+            "std": 14.474566881939971
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.7958885691478066,
+          "ind_val_ap_mean": 0.7852237478017263,
+          "trans_val_ap_best": 0.8122811377715287,
+          "ind_val_ap_best": 0.8014385038672461,
+          "best_epoch": 12,
+          "test_ap": 0.7881926092752467,
+          "new_node_test_ap": 0.7474324513673882,
+          "mean_epoch_time_s": 26.510844310124714,
+          "total_train_time_s": 477.1951975822449,
+          "epochs_to_converge": 18,
+          "cache_hit_rate": null,
+          "train_loss_mean": 1.0724494353034137,
+          "train_loss_final": 0.9714288956978742,
+          "train_loss_min": 0.9714288956978742,
+          "mean_total_epoch_time_s": 36.11360345946418,
+          "total_wall_clock_time_s": 650.0448622703552,
+          "val_overhead_per_epoch_s": 9.602759149339466,
+          "mean_extraction_ms": 1.6676259662161836,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.44175086794872437,
+          "peak_gpu_memory_mb": 560.0,
+          "mean_epoch_gpu_memory_mb": 525.1111111111111,
+          "run_idx": 0,
+          "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.799691927395908,
+          "ind_val_ap_mean": 0.7757332695467054,
+          "trans_val_ap_best": 0.8144176751711187,
+          "ind_val_ap_best": 0.8028779593675783,
+          "best_epoch": 14,
+          "test_ap": 0.7874942629743092,
+          "new_node_test_ap": 0.7438321600666628,
+          "mean_epoch_time_s": 26.45435630083084,
+          "total_train_time_s": 529.0871260166168,
+          "epochs_to_converge": 20,
+          "cache_hit_rate": null,
+          "train_loss_mean": 1.0593272128525901,
+          "train_loss_final": 1.0648804903030396,
+          "train_loss_min": 0.964947512921165,
+          "mean_total_epoch_time_s": 36.064643478393556,
+          "total_wall_clock_time_s": 721.2928695678711,
+          "val_overhead_per_epoch_s": 9.610287177562714,
+          "mean_extraction_ms": 1.6654138679832222,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.44004430459359856,
+          "peak_gpu_memory_mb": 560.0,
+          "mean_epoch_gpu_memory_mb": 560.0,
+          "run_idx": 1,
+          "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.797699486003537,
+          "ind_val_ap_mean": 0.7756020801360154,
+          "trans_val_ap_best": 0.8155790323122492,
+          "ind_val_ap_best": 0.7959371866157655,
+          "best_epoch": 20,
+          "test_ap": 0.7935372124657296,
+          "new_node_test_ap": 0.7392773525607245,
+          "mean_epoch_time_s": 26.434198076908405,
+          "total_train_time_s": 687.2891499996185,
+          "epochs_to_converge": 26,
+          "cache_hit_rate": null,
+          "train_loss_mean": 1.0559057339823623,
+          "train_loss_final": 0.9618154466152191,
+          "train_loss_min": 0.9618154466152191,
+          "mean_total_epoch_time_s": 36.03439196256491,
+          "total_wall_clock_time_s": 936.8941910266876,
+          "val_overhead_per_epoch_s": 9.600193885656505,
+          "mean_extraction_ms": 1.6631894615336704,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.4384537254067674,
+          "peak_gpu_memory_mb": 562.0,
+          "mean_epoch_gpu_memory_mb": 561.0,
+          "run_idx": 2,
+          "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.7997190274151417,
+          "ind_val_ap_mean": 0.7709080520266164,
+          "trans_val_ap_best": 0.8160526697045691,
+          "ind_val_ap_best": 0.8008758074081063,
+          "best_epoch": 19,
+          "test_ap": 0.7880404924188663,
+          "new_node_test_ap": 0.7509517082693558,
+          "mean_epoch_time_s": 26.419603176116944,
+          "total_train_time_s": 660.4900794029236,
+          "epochs_to_converge": 25,
+          "cache_hit_rate": null,
+          "train_loss_mean": 1.0540319274453553,
+          "train_loss_final": 0.9491935652845046,
+          "train_loss_min": 0.9491935652845046,
+          "mean_total_epoch_time_s": 36.019016370773315,
+          "total_wall_clock_time_s": 900.4754092693329,
+          "val_overhead_per_epoch_s": 9.599413194656371,
+          "mean_extraction_ms": 1.66292743131133,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.4384261462583921,
+          "peak_gpu_memory_mb": 562.0,
+          "mean_epoch_gpu_memory_mb": 562.0,
+          "run_idx": 3,
+          "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.8055086591784508,
+          "ind_val_ap_mean": 0.774090813380641,
+          "trans_val_ap_best": 0.8183188507040373,
+          "ind_val_ap_best": 0.7983490566877132,
+          "best_epoch": 30,
+          "test_ap": 0.7851530778771563,
+          "new_node_test_ap": 0.7467802535234408,
+          "mean_epoch_time_s": 26.283079392380184,
+          "total_train_time_s": 946.1908581256866,
+          "epochs_to_converge": 36,
+          "cache_hit_rate": null,
+          "train_loss_mean": 1.0127764767632377,
+          "train_loss_final": 0.9016631491043988,
+          "train_loss_min": 0.9016631491043988,
+          "mean_total_epoch_time_s": 35.886469788021515,
+          "total_wall_clock_time_s": 1291.9129123687744,
+          "val_overhead_per_epoch_s": 9.60339039564133,
+          "mean_extraction_ms": 1.6616477332446769,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.4373954598585907,
+          "peak_gpu_memory_mb": 562.0,
+          "mean_epoch_gpu_memory_mb": 562.0,
+          "run_idx": 4,
+          "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+        }
+      ]
+    },
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": {
+      "num_runs_found_in_folder": 5,
+      "num_runs_used": 5,
+      "files_used": [
+        "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+      ],
+      "statistical_evaluation_metrics": {
+        "transductive_val_ap_mean_mode": {
+          "mean": 0.9129482110017916,
+          "std": 0.00075017309801927
+        },
+        "inductive_val_ap_mean_mode": {
+          "mean": 0.9000122397962291,
+          "std": 0.0019752546842751683
+        },
+        "epoch_train_time_s": {
+          "mean": 85.23421176089323,
+          "std": 0.16048972377289913
+        },
+        "total_train_time_s": {
+          "mean": 1261.2238315105437,
+          "std": 172.51286771404526
+        },
+        "epochs_to_converge": {
+          "mean": 14.8,
+          "std": 2.0396078054371136
+        },
+        "cache_hit_rate": {
+          "mean": null,
+          "std": null
+        }
+      },
+      "additional_metrics": {
+        "transductive_test_ap": {
+          "mean": 0.9176124297652015,
+          "std": 0.0013877909969225639
+        },
+        "inductive_test_ap": {
+          "mean": 0.8788177309192884,
+          "std": 0.0014276530586661983
+        },
+        "transductive_val_ap_best_mode": {
+          "mean": 0.9161121361525335,
+          "std": 0.0006481319451695315
+        },
+        "inductive_val_ap_best_mode": {
+          "mean": 0.9067940506750347,
+          "std": 0.0024494279780965054
+        },
+        "best_checkpoint_epoch": {
+          "mean": 8.8,
+          "std": 2.0396078054371136
+        },
+        "train_loss": {
+          "epoch_mean": {
+            "mean": 0.5306132534894613,
+            "std": 0.006347691795234411
+          },
+          "final_epoch": {
+            "mean": 0.477858584253197,
+            "std": 0.0062000422814946395
+          },
+          "min_epoch": {
+            "mean": 0.4761522012388605,
+            "std": 0.00670414881755568
+          }
+        },
+        "wall_clock_timing_s": {
+          "total_epoch_time_s": {
+            "mean": 119.8747311178535,
+            "std": 0.14454885043889198
+          },
+          "total_run_wall_clock_time_s": {
+            "mean": 1773.9457733631134,
+            "std": 243.41790597073853
+          },
+          "validation_overhead_per_epoch_s": {
+            "mean": 34.64051935696028,
+            "std": 0.026942664384613693
+          }
+        },
+        "operator_latency_ms": {
+          "subgraph_extraction_ms": {
+            "mean": 1.4894675305157687,
+            "std": 0.0012394241878455779
+          },
+          "cache_push_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "drnl_labeling_ms": {
+            "mean": 0.36059072912365886,
+            "std": 0.0011118006403035591
+          }
+        },
+        "gpu_memory_mb": {
+          "run_peak_memory_mb": {
+            "mean": 356.0,
+            "std": 0.0,
+            "max_across_runs": 356.0
+          },
+          "epoch_average_peak_memory_mb": {
+            "mean": 355.8545454545455,
+            "std": 0.29090909090909917
+          }
+        }
+      },
+      "per_run_breakdown": [
+        {
+          "trans_val_ap_mean": 0.9121814524260419,
+          "ind_val_ap_mean": 0.9020760211466233,
+          "trans_val_ap_best": 0.9151522252421089,
+          "ind_val_ap_best": 0.9095231232380945,
+          "best_epoch": 5,
+          "test_ap": 0.9158805107322415,
+          "new_node_test_ap": 0.8766420534007966,
+          "mean_epoch_time_s": 85.5322324145924,
+          "total_train_time_s": 940.8545565605164,
+          "epochs_to_converge": 11,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.5427199309198265,
+          "train_loss_final": 0.4853481013550718,
+          "train_loss_min": 0.4853481013550718,
+          "mean_total_epoch_time_s": 120.1293012228879,
+          "total_wall_clock_time_s": 1321.422313451767,
+          "val_overhead_per_epoch_s": 34.597068808295504,
+          "mean_extraction_ms": 1.4910160041148208,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3616964944012711,
+          "peak_gpu_memory_mb": 356.0,
+          "mean_epoch_gpu_memory_mb": 355.27272727272725,
+          "run_idx": 0,
+          "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9119353004950376,
+          "ind_val_ap_mean": 0.899973774802519,
+          "trans_val_ap_best": 0.9155151964125179,
+          "ind_val_ap_best": 0.9051731882125963,
+          "best_epoch": 9,
+          "test_ap": 0.9161686145036035,
+          "new_node_test_ap": 0.8780593348475326,
+          "mean_epoch_time_s": 85.06865162849427,
+          "total_train_time_s": 1276.029774427414,
+          "epochs_to_converge": 15,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.5311632530811505,
+          "train_loss_final": 0.4749006239267496,
+          "train_loss_min": 0.4749006239267496,
+          "mean_total_epoch_time_s": 119.6960376739502,
+          "total_wall_clock_time_s": 1795.440565109253,
+          "val_overhead_per_epoch_s": 34.627386045455935,
+          "mean_extraction_ms": 1.4898154775698849,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.36156045698264533,
+          "peak_gpu_memory_mb": 356.0,
+          "mean_epoch_gpu_memory_mb": 356.0,
+          "run_idx": 1,
+          "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9138113657286365,
+          "ind_val_ap_mean": 0.9022796736714239,
+          "trans_val_ap_best": 0.916601673097785,
+          "ind_val_ap_best": 0.9096625016567784,
+          "best_epoch": 9,
+          "test_ap": 0.9178400886202757,
+          "new_node_test_ap": 0.880954045476191,
+          "mean_epoch_time_s": 85.14255080223083,
+          "total_train_time_s": 1277.1382620334625,
+          "epochs_to_converge": 15,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.527271650048063,
+          "train_loss_final": 0.48466932034900045,
+          "train_loss_min": 0.4823532191097227,
+          "mean_total_epoch_time_s": 119.8187807559967,
+          "total_wall_clock_time_s": 1797.2817113399506,
+          "val_overhead_per_epoch_s": 34.67622995376587,
+          "mean_extraction_ms": 1.4888129896412416,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.3601858717969658,
+          "peak_gpu_memory_mb": 356.0,
+          "mean_epoch_gpu_memory_mb": 356.0,
+          "run_idx": 2,
+          "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.9135384844896765,
+          "ind_val_ap_mean": 0.897197892500573,
+          "trans_val_ap_best": 0.9165639902265194,
+          "ind_val_ap_best": 0.9034293976414549,
+          "best_epoch": 10,
+          "test_ap": 0.9188141898172865,
+          "new_node_test_ap": 0.8792260811749345,
+          "mean_epoch_time_s": 85.17304277420044,
+          "total_train_time_s": 1362.768684387207,
+          "epochs_to_converge": 16,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.5260975021295823,
+          "train_loss_final": 0.46930210457907784,
+          "train_loss_min": 0.46930210457907784,
+          "mean_total_epoch_time_s": 119.81783400475979,
+          "total_wall_clock_time_s": 1917.0853440761566,
+          "val_overhead_per_epoch_s": 34.64479123055935,
+          "mean_extraction_ms": 1.4902541536799072,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.36086401233939425,
+          "peak_gpu_memory_mb": 356.0,
+          "mean_epoch_gpu_memory_mb": 356.0,
+          "run_idx": 3,
+          "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl"
+        },
+        {
+          "trans_val_ap_mean": 0.913274451869566,
+          "ind_val_ap_mean": 0.8985338368600067,
+          "trans_val_ap_best": 0.9167275957837364,
+          "ind_val_ap_best": 0.9061820426262495,
+          "best_epoch": 11,
+          "test_ap": 0.9193587451525996,
+          "new_node_test_ap": 0.8792071396969875,
+          "mean_epoch_time_s": 85.2545811849482,
+          "total_train_time_s": 1449.3278801441193,
+          "epochs_to_converge": 17,
+          "cache_hit_rate": null,
+          "train_loss_mean": 0.5258139312686843,
+          "train_loss_final": 0.4750727710560856,
+          "train_loss_min": 0.46885695722368026,
+          "mean_total_epoch_time_s": 119.91170193167294,
+          "total_wall_clock_time_s": 2038.49893283844,
+          "val_overhead_per_epoch_s": 34.65712074672474,
+          "mean_extraction_ms": 1.4874390275729885,
+          "mean_push_ms": 0.0,
+          "mean_drnl_ms": 0.35864681009801763,
+          "peak_gpu_memory_mb": 356.0,
+          "mean_epoch_gpu_memory_mb": 356.0,
+          "run_idx": 4,
+          "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl"
+        }
+      ]
+    }
+  },
+  "selection": "First complete runs by index with distinct validation AP, loss and test AP histories. See verification.json."
+}

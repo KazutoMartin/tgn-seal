@@ -1,0 +1,2243 @@
+{
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_attention": {
+    "CollegeMsg-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": false,
+        "status": "incomplete",
+        "issues": [
+          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
+        ]
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-attaggr.pkl"
+      }
+    ],
+    "calls-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "calls-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-attaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_baseline": {
+    "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_5.pkl",
+        "run_idx": 5,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_6.pkl",
+        "run_idx": 6,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_7.pkl",
+        "run_idx": 7,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_8.pkl",
+        "run_idx": 8,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_9.pkl",
+        "run_idx": 9,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_5.pkl",
+        "run_idx": 5,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_6.pkl",
+        "run_idx": 6,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "extra": true
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_7.pkl",
+        "run_idx": 7,
+        "used": false,
+        "status": "incomplete",
+        "issues": [
+          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
+        ]
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-dgcnn-nocache-meanpool-bce-lastaggr-originaldrnl_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_combined_a": {
+    "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_combined_b": {
+    "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-flat-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_combined_c": {
+    "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-attnaggr-spatiotemporal-l0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_flat_layered": {
+    "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-flat_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-meanpool-bce-lastaggr-layered_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-flat_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-meanpool-bce-lastaggr-layered_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-flat_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-meanpool-bce-lastaggr-layered_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-flat_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-meanpool-bce-lastaggr-layered_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_focal": {
+    "CollegeMsg-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "calls-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "calls-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-focal-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_tempdecay_new_0.55": {
+    "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_2.pkl",
+        "run_idx": 2,
+        "used": false,
+        "status": "incomplete",
+        "issues": [
+          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
+        ]
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_3.pkl",
+        "run_idx": 3,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl"
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_4.pkl",
+        "run_idx": 4,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl"
+      }
+    ],
+    "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55": [
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_tempdecay_noleak_0.9": {
+    "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": false,
+        "status": "incomplete",
+        "issues": [
+          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
+        ]
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": false,
+        "status": "complete",
+        "issues": [],
+        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+      }
+    ],
+    "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  },
+  "C:\\Users\\User\\Desktop\\Research\\tgn-seal\\results_transformer": {
+    "CollegeMsg-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "calls-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "calls-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept1-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept2-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept3-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ],
+    "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr": [
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr.pkl",
+        "run_idx": 0,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr_1.pkl",
+        "run_idx": 1,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr_2.pkl",
+        "run_idx": 2,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr_3.pkl",
+        "run_idx": 3,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      },
+      {
+        "file": "email-Eu-core-temporal-Dept4-trans-nocache-meanpool-bce-lastaggr_4.pkl",
+        "run_idx": 4,
+        "used": true,
+        "status": "complete",
+        "issues": []
+      }
+    ]
+  }
+}

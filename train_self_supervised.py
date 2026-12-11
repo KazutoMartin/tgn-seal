@@ -4,7 +4,7 @@ import math
 import numpy as np
 import os
 import pickle
-import sys
+import random
 import time
 import torch
 from pathlib import Path
@@ -49,6 +49,9 @@ parser.add_argument(
     "--patience", type=int, default=5, help="Patience for early stopping"
 )
 parser.add_argument("--n_runs", type=int, default=1, help="Number of runs")
+parser.add_argument("--start_run", type=int, default=0, help="First output run index (zero-based)")
+parser.add_argument("--seed", type=int, help="First training seed (defaults to start_run), incremented for each run")
+parser.add_argument("--output_dir", type=Path, default=Path("."), help="Root for results, logs, models and checkpoints")
 parser.add_argument("--drop_out", type=float, default=0.1, help="Dropout probability")
 parser.add_argument("--gpu", type=int, default=0, help="Idx for the gpu to use")
 parser.add_argument(
@@ -220,11 +223,12 @@ parser.add_argument(
     "--ttl", type=float, default=86400.0, help="Time to live window for the cache in seconds"
 )
 
-try:
-    args = parser.parse_args()
-except:
-    parser.print_help()
-    sys.exit(0)
+args = parser.parse_args()
+first_seed = args.start_run if args.seed is None else args.seed
+if args.start_run < 0 or args.n_runs < 1:
+    parser.error("--start_run must be nonnegative and --n_runs must be positive")
+if first_seed < 0 or first_seed + args.n_runs > 2**32:
+    parser.error("All training seeds must be in [0, 2**32 - 1]")
 
 BATCH_SIZE = args.bs
 NUM_NEIGHBORS = args.n_degree
@@ -244,19 +248,14 @@ MEMORY_DIM = args.memory_dim
 USE_CACHE = args.use_cache or args.use_layered_cache
 USE_LAYERED_CACHE = args.use_layered_cache
 
-Path("./saved_models/").mkdir(parents=True, exist_ok=True)
-Path("./saved_checkpoints/").mkdir(parents=True, exist_ok=True)
-MODEL_SAVE_PATH = f"./saved_models/{args.prefix}-{args.data}.pth"
-get_checkpoint_path = (
-    lambda epoch: f"./saved_checkpoints/{args.prefix}-{args.data}-{epoch}.pth"
-)
+for subdir in ("saved_models", "saved_checkpoints", "results", "log"):
+    (args.output_dir / subdir).mkdir(parents=True, exist_ok=True)
 
 ### set up logger
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
-Path("log/").mkdir(parents=True, exist_ok=True)
-fh = logging.FileHandler("log/{}.log".format(str(time.time())))
+fh = logging.FileHandler(args.output_dir / "log" / f"{time.time_ns()}-{os.getpid()}.log")
 fh.setLevel(logging.DEBUG)
 ch = logging.StreamHandler()
 ch.setLevel(logging.WARN)
@@ -311,17 +310,6 @@ full_ngh_finder = get_neighbor_finder(
 # Initialize negative samplers. Set seeds for validation and testing so negatives are the same
 # across different runs
 # NB: in the inductive setting, negatives are sampled only amongst other new nodes
-# Initialize negative samplers
-if args.sampler == "hybrid_hard":
-    train_sampler = HybridHardEdgeSampler(
-        train_data.sources,
-        train_data.destinations,
-        neighbor_finder=train_ngh_finder,
-        hard_ratio=args.hard_ratio,
-        hop=args.n_hops,
-    )
-else:
-    train_sampler = RandEdgeSampler(train_data.sources, train_data.destinations)
 val_rand_sampler = RandEdgeSampler(full_data.sources, full_data.destinations, seed=0)
 nn_val_rand_sampler = RandEdgeSampler(
     new_node_val_data.sources, new_node_val_data.destinations, seed=1
@@ -354,13 +342,28 @@ mean_time_shift_src, std_time_shift_src, mean_time_shift_dst, std_time_shift_dst
     )
 )
 
-for i in range(args.n_runs):
-    results_path = (
-        "results/{}_{}.pkl".format(args.prefix, i)
-        if i > 0
-        else "results/{}.pkl".format(args.prefix)
-    )
-    Path("results/").mkdir(parents=True, exist_ok=True)
+for offset in range(args.n_runs):
+    i = args.start_run + offset
+    run_seed = first_seed + offset
+    random.seed(run_seed)
+    np.random.seed(run_seed)
+    torch.manual_seed(run_seed)
+    if args.sampler == "hybrid_hard":
+        train_sampler = HybridHardEdgeSampler(
+            train_data.sources, train_data.destinations, neighbor_finder=train_ngh_finder,
+            hard_ratio=args.hard_ratio, hop=args.n_hops, seed=run_seed,
+        )
+    else:
+        train_sampler = RandEdgeSampler(train_data.sources, train_data.destinations)
+
+    run_name = f"{args.prefix}_{i}" if i else args.prefix
+    results_path = args.output_dir / "results" / f"{run_name}.pkl"
+    MODEL_SAVE_PATH = args.output_dir / "saved_models" / f"{run_name}-{args.data}.pth"
+
+    def get_checkpoint_path(epoch):
+        return args.output_dir / "saved_checkpoints" / f"{run_name}-{args.data}-{epoch}.pth"
+
+    logger.info("Run %d, training seed %d, results %s", i, run_seed, results_path)
 
     # Initialize Model
     tgn = TGN(
@@ -628,6 +631,8 @@ for i in range(args.n_runs):
         # Save temporary results to disk
         pickle.dump(
             {
+                "run_idx": i,
+                "seed": run_seed,
                 "val_aps": val_aps,
                 "new_nodes_val_aps": new_nodes_val_aps,
                 "train_losses": train_losses,
@@ -715,6 +720,8 @@ for i in range(args.n_runs):
     # Save results for this run
     pickle.dump(
         {
+            "run_idx": i,
+            "seed": run_seed,
             "val_aps": val_aps,
             "new_nodes_val_aps": new_nodes_val_aps,
             "test_ap": test_ap,
