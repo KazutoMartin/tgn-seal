@@ -1,0 +1,278 @@
+\relax 
+\citation{kazemi2020representation}
+\citation{sajadi2026hybrid}
+\citation{lu2022bright}
+\citation{altman2023realistic}
+\citation{king2022euler}
+\citation{cai2024survey}
+\citation{mayers2019time}
+\citation{rossi2020temporal}
+\citation{zhang2018link}
+\citation{zhang2021labeling}
+\citation{sajadi2026hybrid}
+\citation{sajadi2026hybrid}
+\citation{zhang2018dgcnn}
+\citation{lin2017focal}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\newlabel{sec:intro}{{I}{1}{}{section.1}{}}
+\citation{perozzi2014deepwalk}
+\citation{grover2016node2vec}
+\citation{tang2015line}
+\citation{kipf2016variational}
+\citation{kipf2017semi}
+\citation{hamilton2017inductive}
+\citation{velickovic2018graph}
+\citation{srinivasan2020on}
+\citation{zhang2018link}
+\citation{liben2007link}
+\citation{barabasi1999emergence}
+\citation{adamic2003friends}
+\citation{zhou2009predicting}
+\citation{katz1953new}
+\citation{jeh2002simrank}
+\citation{zhang2021labeling}
+\citation{li2020distance}
+\citation{zhang2021labeling}
+\citation{zhu2021neural}
+\citation{yin2022algorithm}
+\citation{chamberlain2023graph}
+\citation{kazemi2020representation}
+\citation{trivedi2019dyrep}
+\citation{kumar2019jodie}
+\citation{rossi2020temporal}
+\citation{zhou2022tgl}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
+\newlabel{sec:related}{{II}{2}{}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Link Prediction on Static Graphs}{2}{}\protected@file@percent }
+\newlabel{sec:related_static}{{\mbox  {II-A}}{2}{}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}1}Node-Embedding Methods}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}2}Subgraph-Based Methods}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Link Prediction on Continuous-Time Dynamic Graphs}{2}{}\protected@file@percent }
+\newlabel{sec:related_ctdg}{{\mbox  {II-B}}{2}{}{subsection.2.2}{}}
+\newlabel{sec:related_memory}{{\mbox  {II-B}1}{2}{}{subsubsection.2.2.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}1}Memory-Based Models}{2}{}\protected@file@percent }
+\citation{xu2020inductive}
+\citation{cong2023graphmixer}
+\citation{wang2021ca}
+\citation{luo2022neighborhood}
+\citation{souza2022towards}
+\citation{yu2023dygformer}
+\citation{trivedi2017know}
+\citation{trivedi2019dyrep}
+\citation{zuo2018embedding}
+\citation{sajadi2026hybrid}
+\citation{zhang2018dgcnn}
+\citation{sajadi2026hybrid}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}2}Memory-Free and Pair-Aware Models}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}3}Temporal Point Process Models}{3}{}\protected@file@percent }
+\newlabel{sec:tgnseal}{{\mbox  {II-B}4}{3}{}{subsubsection.2.2.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}4}Subgraph-Based Temporal Models}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{3}{}\protected@file@percent }
+\newlabel{sec:methodology}{{III}{3}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Vectorized Double-Radius Node Labeling}{4}{}\protected@file@percent }
+\newlabel{sec:drnl}{{\mbox  {III-A}}{4}{}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-A}1}Vectorized Frontier Expansion}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-A}2}Equivalence and Cost}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Dense Transformer Link Scorer}{4}{}\protected@file@percent }
+\newlabel{sec:transformer}{{\mbox  {III-B}}{4}{}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-B}1}Dense Self-Attention over the Subgraph}{4}{}\protected@file@percent }
+\newlabel{eq:node_input}{{4}{4}{}{equation.4}{}}
+\citation{dwivedi2020generalization}
+\citation{zhang2018link}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of ReSEAL\xspace  . At the beginning of each batch, Stage 1 aggregates only messages buffered from previously processed interactions and produces the memory states $\mathbf  {s}_i$ used by Stage 3. The current candidate links and sampled negatives enter Stage 2, which retrieves their temporal enclosing subgraphs and passes the edge sets $E$ to Stage 3. Blue boxes are systems components, orange boxes are learning components, and dashed boxes are standard pipeline steps that ReSEAL\xspace  keeps. Stages 2 and 3 run once per candidate link on the CPU and dominate the training time (Section~\ref {sec:results_efficiency}), while the neural computation of stages 1, 4, and 5 runs batched on the GPU. Raw messages generated from the current batch are buffered for a subsequent memory update only after the current-batch node embeddings have been computed, so they do not affect predictions for that batch. After each batch, new edges are also pushed into the caches used by Stage 2.}}{5}{}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{5}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-B}2}Pooling and Local Interaction Intensity}{5}{}\protected@file@percent }
+\newlabel{eq:dlocal}{{5}{5}{}{equation.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The dense Transformer link scorer. Each node input combines the memory state and the DRNL embedding and is scaled by the decay weight $w_i$. The subgraphs of a batch are padded to $N_{\max }$ nodes and passed through $L$ self-attention layers in which every node attends to every valid node of its subgraph. Masked mean pooling and an MLP give the link logit. The local edge density $D_{\text  {local}}$ of each subgraph sets the focusing strength of the focal loss.}}{5}{}\protected@file@percent }
+\newlabel{fig:transformer}{{2}{5}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Recency Decay}{5}{}\protected@file@percent }
+\newlabel{sec:recency}{{\mbox  {III-C}}{5}{}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}1}The Link Scorer Cannot Observe Elapsed Time}{6}{}\protected@file@percent }
+\newlabel{eq:node_time}{{6}{6}{}{equation.6}{}}
+\newlabel{eq:age}{{7}{6}{}{equation.7}{}}
+\newlabel{prop:invariance}{{1}{6}{}{equation.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}2}Formulation}{6}{}\protected@file@percent }
+\newlabel{eq:decay}{{9}{6}{}{equation.9}{}}
+\newlabel{eq:decayed_input}{{10}{6}{}{equation.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}3}Effect on the Encoder}{6}{}\protected@file@percent }
+\newlabel{prop:observable}{{2}{6}{}{subsubsection.3.3.3}{}}
+\citation{hawkes1971spectra}
+\citation{ozaki1979maximum}
+\citation{malmgren2008poissonian}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}4}Self-Exciting Process Interpretation}{7}{}\protected@file@percent }
+\newlabel{eq:hawkes}{{12}{7}{}{equation.12}{}}
+\newlabel{prop:markov}{{3}{7}{}{equation.12}{}}
+\newlabel{prop:truncation}{{4}{7}{}{equation.13}{}}
+\newlabel{sec:hawkes_test}{{\mbox  {III-C}5}{7}{}{subsubsection.3.3.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}5}Testing for Self-Excitation}{7}{}\protected@file@percent }
+\newlabel{eq:profile}{{15}{7}{}{equation.15}{}}
+\newlabel{eq:m0}{{16}{7}{}{equation.16}{}}
+\newlabel{eq:m1}{{17}{7}{}{equation.17}{}}
+\newlabel{eq:m2}{{18}{7}{}{equation.18}{}}
+\citation{brown2002time}
+\citation{goh2008burstiness}
+\citation{lin2017focal}
+\newlabel{eq:multiexp}{{19}{8}{}{equation.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Density-Aware Focal Loss}{8}{}\protected@file@percent }
+\newlabel{sec:focal}{{\mbox  {III-D}}{8}{}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}1}Motivation}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}2}Formulation}{8}{}\protected@file@percent }
+\newlabel{eq:focal}{{20}{8}{}{equation.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Attention-Based Memory Message Aggregation}{8}{}\protected@file@percent }
+\newlabel{sec:attn_aggr}{{\mbox  {III-E}}{8}{}{subsection.3.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Mapping from the local subgraph edge density $D_{\text  {local}}$ to the focal parameter $\gamma $ ($d_0 = 0.5$, $s = 10$). Sparse subgraphs receive strong focusing, while dense subgraphs fall back to BCE ($\gamma \approx 0$).}}{9}{}\protected@file@percent }
+\newlabel{fig:gamma_mapping}{{3}{9}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Reciprocity-Aware Online Subgraph Caching}{9}{}\protected@file@percent }
+\newlabel{sec:caching}{{\mbox  {III-F}}{9}{}{subsection.3.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}1}Intuition: Reciprocity and Temporal Locality}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}2}Problem Formulation}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}3}Flat Time-To-Live Cache}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}3a}Inactivity-Based Time-To-Live}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}3b}Cache Bloat}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}4}Hop-Partitioned Layered Cache}{10}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Cache-assisted enclosing subgraph retrieval. Each endpoint is looked up independently, and a fresh cache counts as a hit even if it is empty. $\textsc  {Extract}_k$ is the $k$-hop temporal extraction ($n$ most recent neighbors per hop), and edges are deduplicated by edge index before scoring. Section~\ref {sec:buffer_mgmt} describes cache maintenance after each batch.}}{10}{}\protected@file@percent }
+\newlabel{fig:cache_retrieval}{{4}{10}{}{figure.4}{}}
+\newlabel{sec:buffer_mgmt}{{\mbox  {III-F}5}{10}{}{subsubsection.3.6.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}5}Cache Maintenance}{10}{}\protected@file@percent }
+\newlabel{sec:cache_calibration}{{\mbox  {III-F}6}{10}{}{subsubsection.3.6.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}6}Calibrating Cache Lifetime and Capacity}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}6a}Limitations of a Fixed Horizon}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}6b}Dynamic Median (P50) Pair Reply Time}{10}{}\protected@file@percent }
+\citation{paranjape2017motifs}
+\citation{snapnets}
+\citation{sajadi2026hybrid}
+\citation{sajadi2026hybrid}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}6c}Capacity Selection}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-F}7}Flat versus Layered Caching}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{11}{}\protected@file@percent }
+\newlabel{sec:results}{{IV}{11}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Experimental Setup}{11}{}\protected@file@percent }
+\newlabel{sec:setup}{{\mbox  {IV-A}}{11}{}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Computational Efficiency}{11}{}\protected@file@percent }
+\newlabel{sec:results_efficiency}{{\mbox  {IV-B}}{11}{}{subsection.4.2}{}}
+\citation{sajadi2026hybrid}
+\citation{sajadi2026hybrid}
+\citation{dao2022flashattention}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Self-Excitation of the Interaction Streams}{12}{}\protected@file@percent }
+\newlabel{sec:results_hawkes}{{\mbox  {IV-C}}{12}{}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}1}The Streams Are Self-Exciting Beyond Their Weekly Rhythm}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}2}Excitation Operates on Three Consistent Time Scales}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}3}Implications for the Recency Decay}{12}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Epoch-Time Breakdown (s per Epoch, Share of the Epoch in Parentheses). \emph  {Per-Link Preprocessing} Is the Per-Link Latency of Table~\ref {tab:extraction_latency} Times $400$ Links per Step and the Number of Steps per Epoch ($177$, $111$, $34$, $117$, $172$, and $197$, in Column Order). \emph  {DRNL} Is the Corresponding Part of Table~\ref {tab:drnl_latency} (Appendix~\ref {app:extra}). \emph  {Rest} Is the Remainder of the Epoch (TGN Embeddings, Memory Updates, Link Scorer, and Optimizer Step).}}{13}{}\protected@file@percent }
+\newlabel{tab:epoch_breakdown}{{I}{13}{}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Per-Link Structural Preprocessing Latency (ms, Mean $\pm $ Std over 5 Runs) and Cache Hit Rate (\% of Endpoint Lookups). \emph  {Total} Is the Measured Time to Build One Labeled Enclosing Subgraph, Including Neighborhood Retrieval (On-the-Fly BFS or Cache Lookup), Subgraph Construction (Edge Deduplication, Node Relabeling, and Node Timestamps), and DRNL Labeling. \emph  {Excluding DRNL} Subtracts the DRNL Latency of Table~\ref {tab:drnl_latency} (Appendix~\ref {app:extra}) Measured in the Same Runs. A Dash Indicates a Configuration That Was Not Evaluated.}}{13}{}\protected@file@percent }
+\newlabel{tab:extraction_latency}{{II}{13}{}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Nested Model Comparison on the Training Split. $B$: Burstiness of Node Inter-Event Times ($0$ for a Poisson Process). $\Delta $AIC (Rhythm): Seasonal Poisson M1 versus Constant-Rate Poisson M0. $\Delta $AIC (Kernel): Hawkes M2 versus Seasonal Poisson M1, Which Differ Only by the Exponential Kernel. Negative Values Favor the Richer Model. KS: Kolmogorov--Smirnov Distance of the Rescaled Inter-Event Times from $\operatorname  {Exp}(1)$ ($0$ Is a Perfect Fit) for M0, M1, M2, and the Three-Exponential Kernel. $t_{1/2}$ and $\bar  {\eta }$: Half-Life and Event-Weighted Mean Branching Ratio of M2.}}{13}{}\protected@file@percent }
+\newlabel{tab:hawkes_nested}{{III}{13}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Median Node and Edge Ages in the Enclosing Subgraphs (Days) and Share of Nodes Whose Decay Weight Is Below $0.01$, Measured on $5{,}000$ Training Events per Benchmark and Their Negatives}}{13}{}\protected@file@percent }
+\newlabel{tab:node_ages}{{IV}{13}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Ablation Study on Predictive Performance}{14}{}\protected@file@percent }
+\newlabel{sec:results_ablation}{{\mbox  {IV-D}}{14}{}{subsection.4.4}{}}
+\citation{panzarasa2009patterns}
+\citation{eagle2006reality}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Convergence Dynamics}{15}{}\protected@file@percent }
+\newlabel{sec:results_convergence}{{\mbox  {IV-E}}{15}{}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{15}{}\protected@file@percent }
+\newlabel{sec:discussion}{{V}{15}{}{section.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Predictive Performance: Average Precision (AP, Mean $\pm $ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. Rows (B) and (C) Use $\lambda = 0.55$. Bold Marks the Best Value per Column. Each Estimate Uses Five Distinct Completed Runs. The Lower Panel Lists Only Evaluated Configurations.}}{16}{}\protected@file@percent }
+\newlabel{tab:ap_ablation}{{V}{16}{}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Epochs Until Early Stopping or the Epoch Limit (Mean $\pm $ Std). Single-Component Rows Add Only That Component to the Dense Transformer Base. Rows (A)--(C) Are the Combinations of Table~\ref {tab:ap_ablation}, with $\lambda = 0.55$ for the Decay. Bold Marks the Fewest Epochs per Column. Each Estimate Uses Five Distinct Completed Runs. A Dash Indicates a Configuration That Was Not Evaluated.}}{16}{}\protected@file@percent }
+\newlabel{tab:convergence_epochs}{{VI}{16}{}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{16}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{VI}{16}{}{section.6}{}}
+\bibstyle{IEEEtran}
+\bibdata{references-v2}
+\bibcite{kazemi2020representation}{1}
+\bibcite{sajadi2026hybrid}{2}
+\bibcite{lu2022bright}{3}
+\bibcite{altman2023realistic}{4}
+\bibcite{king2022euler}{5}
+\bibcite{cai2024survey}{6}
+\bibcite{mayers2019time}{7}
+\bibcite{rossi2020temporal}{8}
+\bibcite{zhang2018link}{9}
+\bibcite{zhang2021labeling}{10}
+\bibcite{zhang2018dgcnn}{11}
+\bibcite{lin2017focal}{12}
+\bibcite{perozzi2014deepwalk}{13}
+\bibcite{grover2016node2vec}{14}
+\bibcite{tang2015line}{15}
+\bibcite{kipf2016variational}{16}
+\bibcite{kipf2017semi}{17}
+\bibcite{hamilton2017inductive}{18}
+\bibcite{velickovic2018graph}{19}
+\bibcite{srinivasan2020on}{20}
+\bibcite{liben2007link}{21}
+\bibcite{barabasi1999emergence}{22}
+\bibcite{adamic2003friends}{23}
+\bibcite{zhou2009predicting}{24}
+\bibcite{katz1953new}{25}
+\bibcite{jeh2002simrank}{26}
+\bibcite{li2020distance}{27}
+\bibcite{zhu2021neural}{28}
+\bibcite{yin2022algorithm}{29}
+\bibcite{chamberlain2023graph}{30}
+\bibcite{trivedi2019dyrep}{31}
+\bibcite{kumar2019jodie}{32}
+\bibcite{zhou2022tgl}{33}
+\bibcite{xu2020inductive}{34}
+\bibcite{cong2023graphmixer}{35}
+\@writefile{toc}{\contentsline {section}{References}{17}{}\protected@file@percent }
+\bibcite{wang2021ca}{36}
+\bibcite{luo2022neighborhood}{37}
+\bibcite{souza2022towards}{38}
+\bibcite{yu2023dygformer}{39}
+\bibcite{trivedi2017know}{40}
+\bibcite{zuo2018embedding}{41}
+\bibcite{dwivedi2020generalization}{42}
+\bibcite{hawkes1971spectra}{43}
+\bibcite{ozaki1979maximum}{44}
+\bibcite{malmgren2008poissonian}{45}
+\bibcite{brown2002time}{46}
+\bibcite{goh2008burstiness}{47}
+\bibcite{paranjape2017motifs}{48}
+\bibcite{snapnets}{49}
+\bibcite{dao2022flashattention}{50}
+\bibcite{panzarasa2009patterns}{51}
+\bibcite{eagle2006reality}{52}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Double-Radius Node Labeling}{18}{}\protected@file@percent }
+\newlabel{app:drnl}{{A}{18}{}{section.Appendix.A}{}}
+\newlabel{eq:drnl_dist}{{28}{18}{}{equation.28}{}}
+\newlabel{eq:drnl_closed_form}{{29}{18}{}{equation.29}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  B: Proofs of the Propositions}{18}{}\protected@file@percent }
+\newlabel{app:proofs}{{B}{18}{}{section.Appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Effect of the Decay on the Self-Attention Layer}{18}{}\protected@file@percent }
+\newlabel{app:encoder}{{C}{18}{}{section.Appendix.C}{}}
+\citation{ozaki1979maximum}
+\citation{brown2002time}
+\citation{goh2008burstiness}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  D: Details of the Self-Excitation Test}{19}{}\protected@file@percent }
+\newlabel{app:hawkes}{{D}{19}{}{section.Appendix.D}{}}
+\newlabel{eq:loglik}{{31}{19}{}{equation.31}{}}
+\newlabel{eq:rescaled}{{32}{19}{}{equation.32}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  E: Cache Implementation Details}{19}{}\protected@file@percent }
+\newlabel{app:cache_impl}{{E}{19}{}{section.Appendix.E}{}}
+\citation{sajadi2026hybrid}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  F: Cache Calibration Details}{20}{}\protected@file@percent }
+\newlabel{app:cache}{{F}{20}{}{section.Appendix.F}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  G: Experimental Details}{20}{}\protected@file@percent }
+\newlabel{app:details}{{G}{20}{}{section.Appendix.G}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Capacity sweeps on Email Dept 1 under the dynamic P50 horizon ($\tau _{\text  {TTL}} = 74{,}919$\,s). The panels show, as a function of capacity, the structural fidelity ($F_2$), the edge-level intersection over union (IoU) between cached and reference subgraphs, the cache hit rate, recall, precision, and the extraction latency. Red dashed lines mark the plateau onset, which is the selected capacity, and orange dotted lines mark the peak $F_2$.}}{21}{}\protected@file@percent }
+\newlabel{fig:plateau}{{5}{21}{}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Selected Cache Parameters and Structural Fidelity Under the Dynamic P50 Horizon. Precision, Recall, and $F_2$ Are Means of Per-Subgraph Values}}{21}{}\protected@file@percent }
+\newlabel{tab:optimal_capacity_sweeps}{{VII}{21}{}{table.7}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  H: Additional Results}{22}{}\protected@file@percent }
+\newlabel{app:extra}{{H}{22}{}{section.Appendix.H}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-A}}Training and Labeling Time}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-B}}Time Scales of Self-Excitation}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-C}}Why the Decay Uses a Single Kernel}{22}{}\protected@file@percent }
+\newlabel{app:single_kernel}{{\mbox  {H-C}}{22}{}{subsection.Appendix.H.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Single-Epoch Training Time (s, Mean $\pm $ Standard Deviation (Std) over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}}{23}{}\protected@file@percent }
+\newlabel{tab:epoch_time}{{VIII}{23}{}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Per-Subgraph DRNL Latency (ms, Mean $\pm $ Std over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}}{23}{}\protected@file@percent }
+\newlabel{tab:drnl_latency}{{IX}{23}{}{table.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Time Scales of the Three-Exponential Kernel. Half-Lives of the Fast, Medium, and Slow Components, with the 95\% Profile-Likelihood Confidence Interval (CI) for the Slow One. $\Delta $AIC: Two versus One and Three versus Two Exponential Components. Slow Share: Fraction of Triggered Interactions Attributable to the Slow Component. Drift: $\Delta $AIC of the Slow Component When Node Baselines Are Re-Estimated Every 30 and 90 Days (Negative Values Mean That the Slow Component Remains Supported).}}{23}{}\protected@file@percent }
+\newlabel{tab:hawkes_scales}{{X}{23}{}{table.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Profile log-likelihood of the slow component of the three-exponential kernel as a function of its half-life, relative to the maximum of each curve. Solid: seasonal baseline, with its 95\% confidence interval shaded and its maximum-likelihood half-life annotated. Dashed and dotted: node baselines re-estimated every 30 and 90 days (drift control). The horizontal dotted line marks the 95\% confidence threshold. The vertical dashed line marks the half-life of the empirically chosen decay ($\lambda = 0.9$ per day, $t_{1/2} \approx 6.6$ days), which lies outside the interval on every benchmark. The dash-dotted line marks the data-derived decay ($\lambda = 0.55$ per day, $t_{1/2} \approx 1.16$ days), which lies inside it on every benchmark.}}{23}{}\protected@file@percent }
+\newlabel{fig:hawkes_slow}{{6}{23}{}{figure.6}{}}
+\gdef \@abspage@last{23}

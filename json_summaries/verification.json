@@ -11,11 +11,12 @@
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_1.pkl",
         "run_idx": 1,
-        "used": false,
-        "status": "incomplete",
-        "issues": [
-          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
-        ]
+        "used": true,
+        "status": "complete",
+        "issues": [],
+        "seed": 100,
+        "sha256": "40870805a711bcc2bc53225392dd00f97d2b0e4a46a17e1343b49cac61e3d5ad",
+        "shared_gpu": true
       },
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_2.pkl",
@@ -34,10 +35,12 @@
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-attaggr_4.pkl",
         "run_idx": 4,
-        "used": false,
+        "used": true,
         "status": "complete",
         "issues": [],
-        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-attaggr.pkl"
+        "seed": 101,
+        "sha256": "2ad3dfe991e54cfae1729443802282962e9b44f22980b333962b75c94fa7386c",
+        "shared_gpu": true
       }
     ],
     "calls-trans-nocache-meanpool-bce-attaggr": [
@@ -1580,27 +1583,32 @@
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_2.pkl",
         "run_idx": 2,
-        "used": false,
-        "status": "incomplete",
-        "issues": [
-          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
-        ]
+        "used": true,
+        "status": "complete",
+        "issues": [],
+        "seed": 102,
+        "sha256": "7892c815d7f4b2231731e2615d3ca6dd4a834cd1ea3ae725d05c5469507b350a",
+        "shared_gpu": true
       },
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_3.pkl",
         "run_idx": 3,
-        "used": false,
+        "used": true,
         "status": "complete",
         "issues": [],
-        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl"
+        "seed": 103,
+        "sha256": "6226e3045071493ddd0845706e01438091c9056d2797099932a3d1ce5eb6a06b",
+        "shared_gpu": true
       },
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55_4.pkl",
         "run_idx": 4,
-        "used": false,
+        "used": true,
         "status": "complete",
         "issues": [],
-        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55.pkl"
+        "seed": 104,
+        "sha256": "764566dbc1695310875c8ebd997ab9d939a390dcfbad89de3c671a9ec9d359c0",
+        "shared_gpu": true
       }
     ],
     "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal-0.55": [
@@ -1815,19 +1823,22 @@
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_3.pkl",
         "run_idx": 3,
-        "used": false,
-        "status": "incomplete",
-        "issues": [
-          "missing final fields: test_ap, new_node_test_ap, max_gpu_memory_mb"
-        ]
+        "used": true,
+        "status": "complete",
+        "issues": [],
+        "seed": 105,
+        "sha256": "d1c3724cd6b7f2d283288bc075b0f2065da209c9b27436f9bbcfb21c4b6b22e7",
+        "shared_gpu": true
       },
       {
         "file": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal_4.pkl",
         "run_idx": 4,
-        "used": false,
+        "used": true,
         "status": "complete",
         "issues": [],
-        "same_scores_and_losses_as": "CollegeMsg-trans-nocache-meanpool-bce-lastaggr-spatiotemporal.pkl"
+        "seed": 106,
+        "sha256": "ad1f1ea3c6c4865a64df11837097c700c03c494e0d4ba66d36c350d9da1069e1",
+        "shared_gpu": true
       }
     ],
     "calls-trans-nocache-meanpool-bce-lastaggr-spatiotemporal": [

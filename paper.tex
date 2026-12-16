@@ -1,171 +1,3 @@
-
-(
-u
-,
-v
-,
-t
-)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-(
-u
-,
-v
-,
-t
-)
-
-s
-i
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-u
-t
-
-
-
-m
-ˉ
-u
-(
-t
-)
-  
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-(
-u
-,
-v
-,
-t
-)
-
-
-
-
-
-
-
-
-
-
-
-2
-d
-m
-e
-m
-+
-d
-e
-d
-g
-e
-+
-d
-t
-i
-m
-e
-  
-  
- 
-
-
-
-
-
-
-ϕ
-T
-G
-N
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Δ
-t
-j
- 
-
-
-
-
-
-
-
-
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
@@ -1001,7 +833,7 @@ The data-derived setting ($\lambda = 0.55$) matches or beats $\lambda = 0.9$ in 
 \textbf{Combinations of components.} We evaluate three combinations, all with $\lambda = 0.55$: (A) the Flat Cache, the attention aggregator, and the focal loss, (B) the same plus the decay, and (C) the attention aggregator, the focal loss, and the decay, without the cache. The gains of the Flat Cache do not carry over to these combinations. Combination (A) is below the Flat Cache alone in inductive AP on Dept 2, 3, and 4, and on Dept 3 it even falls below the base in both settings. Adding the decay to (A) raises inductive AP on all four benchmarks, but the result, (B), is still below (C) on Dept 1, 2, and 3 in both settings, most clearly on Dept 3. On Dept 4, the two are within $0.004$. Combination (C) gives the best inductive AP on Dept 1 and beats the DGCNN baseline in seven of the eight columns, in transductive AP by $0.014$ to $0.020$ on all four benchmarks and in inductive AP on Dept 1, 2, and 3. It is below the baseline only in inductive AP on Dept 4. Several of these margins, notably inductive AP on Dept 3, are within one standard deviation. Combination (C) is within $0.005$ of the decay alone in every column, so most of its gain over the base comes from the decay. We therefore recommend (C), together with the vectorized DRNL, as the default configuration of \swift.
 
 \begin{table*}[htbp]
-\caption{Predictive Performance: Average Precision (AP, Mean $\pm$ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. Rows (B) and (C) Use $\lambda = 0.55$. Bold Marks the Best Value per Column. CollegeMsg Uses Three Distinct Completed Runs for Attention Alone and Decay at $\lambda=0.9$, and Two for Decay at $\lambda=0.55$ Alone. All Other Estimates Use Five Runs. The Lower Panel Lists Only Evaluated Configurations.}
+\caption{Predictive Performance: Average Precision (AP, Mean $\pm$ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. Rows (B) and (C) Use $\lambda = 0.55$. Bold Marks the Best Value per Column. Each Estimate Uses Five Distinct Completed Runs. The Lower Panel Lists Only Evaluated Configurations.}
 \begin{center}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -1051,13 +883,13 @@ Baseline TGN-SEAL & $0.772 \pm 0.014$ & $0.744 \pm 0.015$ & $\mathbf{0.965} \pm 
 \hline
 Dense Transformer Base & $0.823 \pm 0.005$ & $0.795 \pm 0.008$ & $0.905 \pm 0.006$ & $0.839 \pm 0.010$ \\
 \hline
-Attention Aggregator & $0.824 \pm 0.003$ & $0.798 \pm 0.001$ & $0.909 \pm 0.005$ & $0.846 \pm 0.010$ \\
+Attention Aggregator & $0.824 \pm 0.003$ & $0.796 \pm 0.004$ & $0.909 \pm 0.005$ & $0.846 \pm 0.010$ \\
 \hline
 Density-Aware Focal Loss & $0.823 \pm 0.011$ & $0.790 \pm 0.014$ & $0.900 \pm 0.005$ & $0.840 \pm 0.010$ \\
 \hline
-Recency Decay ($\lambda = 0.9$) & $\mathbf{0.886} \pm 0.004$ & $\mathbf{0.883} \pm 0.005$ & $0.936 \pm 0.004$ & $0.908 \pm 0.004$ \\
+Recency Decay ($\lambda = 0.9$) & $\mathbf{0.880} \pm 0.008$ & $0.876 \pm 0.010$ & $0.936 \pm 0.004$ & $0.908 \pm 0.004$ \\
 \hline
-Recency Decay ($\lambda = 0.55$) & $0.881 \pm 0.001$ & $0.878 \pm 0.002$ & $0.922 \pm 0.004$ & $0.895 \pm 0.004$ \\
+Recency Decay ($\lambda = 0.55$) & $0.877 \pm 0.005$ & $\mathbf{0.878} \pm 0.004$ & $0.922 \pm 0.004$ & $0.895 \pm 0.004$ \\
 \hline
 (C) Attention Aggregator + Focal Loss + Decay ($\lambda = 0.55$) & $0.877 \pm 0.007$ & $0.876 \pm 0.006$ & $0.914 \pm 0.004$ & $0.897 \pm 0.005$ \\
 \hline
@@ -1082,7 +914,7 @@ We also compare the number of epochs each configuration needs to converge, as de
 \textbf{Combinations of components.} On Dept 1, all three combinations converge more slowly than the base but faster than the attention aggregator alone. On Dept 4, all three converge faster than the base. On Dept 2, the two combinations that include the decay, (B) and (C), converge faster than the base, and (B) is the fastest of all configurations.
 
 \begin{table*}[htbp]
-\caption{Epochs Until Early Stopping or the Epoch Limit (Mean $\pm$ Std). Single-Component Rows Add Only That Component to the Dense Transformer Base. Rows (A)--(C) Are the Combinations of Table~\ref{tab:ap_ablation}, with $\lambda = 0.55$ for the Decay. Bold Marks the Fewest Epochs per Column. CollegeMsg Uses Three Distinct Completed Runs for Attention Alone and Decay at $\lambda=0.9$, and Two for Decay at $\lambda=0.55$ Alone. All Other Estimates Use Five Runs. A Dash Indicates a Configuration That Was Not Evaluated.}
+\caption{Epochs Until Early Stopping or the Epoch Limit (Mean $\pm$ Std). Single-Component Rows Add Only That Component to the Dense Transformer Base. Rows (A)--(C) Are the Combinations of Table~\ref{tab:ap_ablation}, with $\lambda = 0.55$ for the Decay. Bold Marks the Fewest Epochs per Column. Each Estimate Uses Five Distinct Completed Runs. A Dash Indicates a Configuration That Was Not Evaluated.}
 \begin{center}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -1100,13 +932,13 @@ Flat Cache & $29.4 \pm 7.66$ & $23.6 \pm 10.07$ & $\mathbf{15.4} \pm 3.07$ & $19
 \hline
 Layered Cache & $26.4 \pm 8.01$ & $22.0 \pm 7.07$ & $19.0 \pm 3.10$ & $18.4 \pm 3.38$ & -- & -- \\
 \hline
-Attention Aggregator & $37.2 \pm 9.91$ & $27.6 \pm 12.75$ & $20.8 \pm 5.84$ & $28.4 \pm 4.32$ & $45.0 \pm 4.55$ & $18.6 \pm 6.15$ \\
+Attention Aggregator & $37.2 \pm 9.91$ & $27.6 \pm 12.75$ & $20.8 \pm 5.84$ & $28.4 \pm 4.32$ & $42.4 \pm 5.89$ & $18.6 \pm 6.15$ \\
 \hline
 Density-Aware Focal Loss & $27.0 \pm 6.54$ & $16.2 \pm 5.49$ & $19.0 \pm 4.24$ & $17.0 \pm 3.52$ & $38.4 \pm 8.64$ & $\mathbf{18.0} \pm 4.38$ \\
 \hline
-Recency Decay ($\lambda = 0.9$) & $27.8 \pm 1.47$ & $22.4 \pm 4.32$ & $25.0 \pm 6.26$ & $\mathbf{14.8} \pm 2.04$ & $44.3 \pm 8.01$ & $20.2 \pm 6.52$ \\
+Recency Decay ($\lambda = 0.9$) & $27.8 \pm 1.47$ & $22.4 \pm 4.32$ & $25.0 \pm 6.26$ & $\mathbf{14.8} \pm 2.04$ & $38.6 \pm 11.67$ & $20.2 \pm 6.52$ \\
 \hline
-Recency Decay ($\lambda = 0.55$) & $33.4 \pm 9.05$ & $14.6 \pm 0.80$ & $23.0 \pm 7.24$ & $23.0 \pm 3.79$ & $46.5 \pm 3.50$ & $18.2 \pm 3.25$ \\
+Recency Decay ($\lambda = 0.55$) & $33.4 \pm 9.05$ & $14.6 \pm 0.80$ & $23.0 \pm 7.24$ & $23.0 \pm 3.79$ & $45.2 \pm 4.26$ & $18.2 \pm 3.25$ \\
 \hline
 \multicolumn{7}{|l|}{\textit{Combinations of components (decay with $\lambda = 0.55$)}} \\
 \hline
@@ -1425,7 +1257,3 @@ Email Dept 4 & $2.1$\,min & $55.2$\,min & $1.45$\,d ($1.07$--$1.95$) & $-5{,}897
 The decay of Eq.~\eqref{eq:decay} uses only the slow component of the three-exponential kernel (Section~\ref{sec:results_hawkes}). A weight built from the full kernel and normalized to one at zero age would be dominated by the fast component, which makes up about $90\%$ of the kernel at zero age. On Dept 1, it would give a node of age one day a weight of about $2.5 \times 10^{-4}$, compared with $0.55$ under the decay with $\lambda = 0.55$, and would thus suppress almost every node that was not active within the last few hours, including many target nodes.
 
 \end{document}
-
-
-
-0.65

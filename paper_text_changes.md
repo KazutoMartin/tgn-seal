@@ -20,9 +20,8 @@ Use the existing CollegeMsg citation after checking the source. Confirm the prov
 
 Replace the sentence about 220 runs and the appendix claim of five independent runs throughout.
 
-> We report the mean and population standard deviation across up to five completed runs per configuration and dataset. We counted identical validation AP histories, training loss histories and final test AP values once within a configuration. CollegeMsg contributed three distinct runs for attention alone, three for decay at λ = 0.9 and two for decay at λ = 0.55. All other cells used five runs. Twelve of 283 included runs reached the 50-epoch limit, ten on CollegeMsg and two on email.
+> We report the mean and population standard deviation across five completed runs with distinct predictive histories per evaluated configuration and dataset. Thirteen of 290 runs reached the 50-epoch limit, eleven on CollegeMsg and two on email.
 
-Describe the smaller samples as provisional. Distinct trajectories alone cannot establish independent seeds. If the missing runs are replaced, update these counts and the two table captions.
 
 ## Computational efficiency
 
@@ -38,29 +37,21 @@ In the methods, results, figure captions and appendix, scope “every benchmark�
 
 ## Predictive performance
 
-> The Dense Transformer Base improved both T and I on CollegeMsg and lowered both on Calls relative to TGN-SEAL. Decay at λ = 0.9 achieved the highest mean AP on CollegeMsg (0.886 T, 0.883 I). On Calls it was the strongest Transformer variant (0.936 T, 0.908 I), while TGN-SEAL led overall (0.965 T, 0.957 I). Both decay rates improved both measures over the Transformer Base on the two added streams. The empirical rate of 0.9 exceeded the email-derived rate of 0.55 in all four new comparisons.
+> The Dense Transformer Base improved both T and I on CollegeMsg and lowered both on Calls relative to TGN-SEAL. Decay at λ = 0.9 achieved the highest transductive AP on CollegeMsg (0.880), and λ = 0.55 achieved the highest inductive AP (0.878). On Calls, decay at λ = 0.9 was the strongest Transformer variant (0.936 T, 0.908 I), while TGN-SEAL led overall (0.965 T, 0.957 I). Both decay rates improved both measures over the Transformer Base on the two added streams. The empirical rate of 0.9 exceeded the email-derived rate of 0.55 in three of the four new comparisons.
 
-Attention alone improved both measures slightly on each new stream. Focal loss alone had mixed effects. Combination (C) reached 0.877 T and 0.876 I on CollegeMsg and 0.914 T and 0.897 I on Calls. Remove the claim that (C) lies within 0.005 of decay at 0.55 in every column. The Calls transductive gap is approximately 0.008. Avoid claims of statistical significance from these descriptive comparisons.
+Attention alone improved both measures slightly on each new stream using unrounded means. Focal loss alone had mixed effects. Combination (C) reached 0.877 T and 0.876 I on CollegeMsg and 0.914 T and 0.897 I on Calls. Remove the claim that (C) lies within 0.005 of decay at 0.55 in every column. The Calls transductive gap is approximately 0.008. Avoid claims of statistical significance from these descriptive comparisons.
 
 ## Convergence, discussion and limitations
 
-> The Transformer Base ran for 47.2 epochs on CollegeMsg compared with 35.0 for TGN-SEAL. On Calls the corresponding means were 19.8 and 20.4. Focal loss reduced the Transformer mean to 38.4 epochs on CollegeMsg and 18.0 on Calls. Because ten CollegeMsg runs reached the epoch cap, the observed training lengths provide limited evidence about convergence beyond 50 epochs.
+> The Transformer Base ran for 47.2 epochs on CollegeMsg compared with 35.0 for TGN-SEAL. On Calls the corresponding means were 19.8 and 20.4. Focal loss reduced the Transformer mean to 38.4 epochs on CollegeMsg and 18.0 on Calls. Because eleven CollegeMsg runs reached the epoch cap, the observed training lengths provide limited evidence about convergence beyond 50 epochs.
 
 Replace the paragraph presenting CollegeMsg and phone networks as future work. The extended evaluation tests predictive performance and timing on those streams. The generality of the Hawkes calibration and cache behavior remains open. In the conclusion, distinguish gains over the Transformer Base from gains over TGN-SEAL, especially on Calls.
 
 ## Verification and reruns
 
-Run `.venv\Scripts\python verify_results.py results_attention` for one trusted folder or `.venv\Scripts\python verify_results.py --all --export json_summaries` to refresh both copies of the verified summaries. Exit code 1 flags issues for review even if export succeeds. The detailed [audit](json_summaries/verification.json) records every file. The unsuffixed pickle is run 0.
+The final CollegeMsg results include seven verified replacements. Attention runs 1 and 4 used seeds 100 and 101. Decay 0.55 runs 2, 3 and 4 used seeds 102–104, and decay 0.9 runs 3 and 4 used seeds 105 and 106. The [audit](json_summaries/verification.json) records the seeds and SHA-256 checksums. The superseded pickles are archived in the corresponding configuration folders.
 
-| CollegeMsg configuration | Kept indices | Incomplete | Same predictive history as run 0 | New distinct runs needed |
-|---|---|---|---|---:|
-| Attention alone | 0, 2, 3 | 1 | 4 | 2 |
-| Decay 0.9 alone | 0, 1, 2 | 3 | 4 | 2 |
-| Decay 0.55 alone | 0, 1 | 2 | 3, 4 | 3 |
-
-The repeated histories differ in timing or memory records. No two files were byte-identical. Use distinct recorded seeds for the seven replacement runs. Email Dept 2 baseline run 7 was incomplete but outside the first five. Seven extra completed email baseline runs were also outside the five-run limit.
-
-The ten `*_verified.json` files use the existing exporter's aggregation functions after filtering. Older JSON files remain unchanged. The AP, convergence, epoch breakdown, preprocessing latency, training time and DRNL tables contain the new results.
+The replacements ran concurrently on one GPU. Use their AP histories and epoch counts for the ablation. Use completed isolated runs from results_v1 for timing. The three refreshed CollegeMsg JSON entries identify their timing source and flag raw per-run measurements from the shared GPU.
 
 ## Source cleanup before publication
 
