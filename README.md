@@ -99,6 +99,10 @@ python -m plots.plot_results
 
 ## Evaluation
 
+**Manuscript scope.** The paper covers the four Email-Eu-core departments and CollegeMsg. Omit the Calls (Reality Mining CDR) dataset entirely from the manuscript, including tables, figures, comparisons, and aggregate statistics.
+
+**CollegeMsg timing exclusion.** Multiple CollegeMsg runs shared one GPU concurrently. GPU contention makes their elapsed times unsuitable for performance comparisons. Exclude these runs' training times, per-epoch timings, component latencies, and derived speedups from tables, figures, and performance claims. Validation AP, epoch counts, and Hawkes estimates based on dataset timestamps remain usable.
+
 To compare **TGN-SEAL** with baseline models:
 
 1. First, train the TGN or baseline models as described in the **Model Training** section.

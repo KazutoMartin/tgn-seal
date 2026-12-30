@@ -174,12 +174,10 @@
 \newlabel{sec:results_convergence}{{\mbox  {IV-E}}{15}{}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{15}{}\protected@file@percent }
 \newlabel{sec:discussion}{{V}{15}{}{section.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Predictive Performance: Average Precision (AP, Mean $\pm $ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. Rows (B) and (C) Use $\lambda = 0.55$. Bold Marks the Best Value per Column. Each Estimate Uses Five Distinct Completed Runs. The Lower Panel Lists Only Evaluated Configurations.}}{16}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Predictive Performance: Average Precision (AP, Mean $\pm $ Std across Runs) on the Validation Split, Averaged over the Training Epochs of Each Run (the Protocol of TGN-SEAL), for Transductive (T) and Inductive (I) Link Prediction. The Baseline Is TGN-SEAL with DGCNN, Sparse DRNL, Last-Message Aggregation, and BCE. Each Single-Component Row Adds Only That Component to the Dense Transformer Base, and the Components Are Not Stacked. Rows (A)--(C) Combine the Listed Components on the Dense Transformer Base. CollegeMsg Also Includes Its Hawkes-Derived Daily Decay Factor ($\lambda = 0.25$). Bold Marks the Best Value per Column. Each Estimate Uses Five Distinct Completed Runs. A Dash Indicates a Configuration That Was Not Evaluated.}}{16}{}\protected@file@percent }
 \newlabel{tab:ap_ablation}{{V}{16}{}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Epochs Until Early Stopping or the Epoch Limit (Mean $\pm $ Std). Single-Component Rows Add Only That Component to the Dense Transformer Base. Rows (A)--(C) Are the Combinations of Table~\ref {tab:ap_ablation}, with $\lambda = 0.55$ for the Decay. Bold Marks the Fewest Epochs per Column. Each Estimate Uses Five Distinct Completed Runs. A Dash Indicates a Configuration That Was Not Evaluated.}}{16}{}\protected@file@percent }
 \newlabel{tab:convergence_epochs}{{VI}{16}{}{table.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{16}{}\protected@file@percent }
-\newlabel{sec:conclusion}{{VI}{16}{}{section.6}{}}
 \bibstyle{IEEEtran}
 \bibdata{references-v2}
 \bibcite{kazemi2020representation}{1}
@@ -213,11 +211,13 @@
 \bibcite{yin2022algorithm}{29}
 \bibcite{chamberlain2023graph}{30}
 \bibcite{trivedi2019dyrep}{31}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{17}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{VI}{17}{}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{References}{17}{}\protected@file@percent }
 \bibcite{kumar2019jodie}{32}
 \bibcite{zhou2022tgl}{33}
 \bibcite{xu2020inductive}{34}
 \bibcite{cong2023graphmixer}{35}
-\@writefile{toc}{\contentsline {section}{References}{17}{}\protected@file@percent }
 \bibcite{wang2021ca}{36}
 \bibcite{luo2022neighborhood}{37}
 \bibcite{souza2022towards}{38}
@@ -241,32 +241,32 @@
 \newlabel{eq:drnl_closed_form}{{29}{18}{}{equation.29}{}}
 \@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  B: Proofs of the Propositions}{18}{}\protected@file@percent }
 \newlabel{app:proofs}{{B}{18}{}{section.Appendix.B}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Effect of the Decay on the Self-Attention Layer}{18}{}\protected@file@percent }
-\newlabel{app:encoder}{{C}{18}{}{section.Appendix.C}{}}
 \citation{ozaki1979maximum}
 \citation{brown2002time}
 \citation{goh2008burstiness}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Effect of the Decay on the Self-Attention Layer}{19}{}\protected@file@percent }
+\newlabel{app:encoder}{{C}{19}{}{section.Appendix.C}{}}
 \@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  D: Details of the Self-Excitation Test}{19}{}\protected@file@percent }
 \newlabel{app:hawkes}{{D}{19}{}{section.Appendix.D}{}}
 \newlabel{eq:loglik}{{31}{19}{}{equation.31}{}}
 \newlabel{eq:rescaled}{{32}{19}{}{equation.32}{}}
 \@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  E: Cache Implementation Details}{19}{}\protected@file@percent }
 \newlabel{app:cache_impl}{{E}{19}{}{section.Appendix.E}{}}
-\citation{sajadi2026hybrid}
 \@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  F: Cache Calibration Details}{20}{}\protected@file@percent }
 \newlabel{app:cache}{{F}{20}{}{section.Appendix.F}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  G: Experimental Details}{20}{}\protected@file@percent }
-\newlabel{app:details}{{G}{20}{}{section.Appendix.G}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Capacity sweeps on Email Dept 1 under the dynamic P50 horizon ($\tau _{\text  {TTL}} = 74{,}919$\,s). The panels show, as a function of capacity, the structural fidelity ($F_2$), the edge-level intersection over union (IoU) between cached and reference subgraphs, the cache hit rate, recall, precision, and the extraction latency. Red dashed lines mark the plateau onset, which is the selected capacity, and orange dotted lines mark the peak $F_2$.}}{21}{}\protected@file@percent }
-\newlabel{fig:plateau}{{5}{21}{}{figure.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Selected Cache Parameters and Structural Fidelity Under the Dynamic P50 Horizon. Precision, Recall, and $F_2$ Are Means of Per-Subgraph Values}}{21}{}\protected@file@percent }
-\newlabel{tab:optimal_capacity_sweeps}{{VII}{21}{}{table.7}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  H: Additional Results}{22}{}\protected@file@percent }
-\newlabel{app:extra}{{H}{22}{}{section.Appendix.H}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-A}}Training and Labeling Time}{22}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-B}}Time Scales of Self-Excitation}{22}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-C}}Why the Decay Uses a Single Kernel}{22}{}\protected@file@percent }
-\newlabel{app:single_kernel}{{\mbox  {H-C}}{22}{}{subsection.Appendix.H.3}{}}
+\citation{sajadi2026hybrid}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  G: Experimental Details}{21}{}\protected@file@percent }
+\newlabel{app:details}{{G}{21}{}{section.Appendix.G}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  H: Additional Results}{21}{}\protected@file@percent }
+\newlabel{app:extra}{{H}{21}{}{section.Appendix.H}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-A}}Training and Labeling Time}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-B}}Time Scales of Self-Excitation}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {H-C}}Why the Decay Uses a Single Kernel}{21}{}\protected@file@percent }
+\newlabel{app:single_kernel}{{\mbox  {H-C}}{21}{}{subsection.Appendix.H.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Capacity sweeps on Email Dept 1 under the dynamic P50 horizon ($\tau _{\text  {TTL}} = 74{,}919$\,s). The panels show, as a function of capacity, the structural fidelity ($F_2$), the edge-level intersection over union (IoU) between cached and reference subgraphs, the cache hit rate, recall, precision, and the extraction latency. Red dashed lines mark the plateau onset, which is the selected capacity, and orange dotted lines mark the peak $F_2$.}}{22}{}\protected@file@percent }
+\newlabel{fig:plateau}{{5}{22}{}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Selected Cache Parameters and Structural Fidelity Under the Dynamic P50 Horizon. Precision, Recall, and $F_2$ Are Means of Per-Subgraph Values}}{22}{}\protected@file@percent }
+\newlabel{tab:optimal_capacity_sweeps}{{VII}{22}{}{table.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Single-Epoch Training Time (s, Mean $\pm $ Standard Deviation (Std) over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}}{23}{}\protected@file@percent }
 \newlabel{tab:epoch_time}{{VIII}{23}{}{table.8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Per-Subgraph DRNL Latency (ms, Mean $\pm $ Std over 5 Runs) A Dash Indicates a Configuration That Was Not Evaluated.}}{23}{}\protected@file@percent }
